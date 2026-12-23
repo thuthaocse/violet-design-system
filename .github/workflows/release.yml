@@ -1,8 +1,12 @@
 name: Release
 
+# main: keep the "Version Packages" PR up to date. Nothing is published from main.
+# v* tag: publish to npm. Release by merging the Version Packages PR, then:
+#   git tag v<violet-kit version> && git push origin v<violet-kit version>
 on:
   push:
     branches: [main]
+    tags: ["v*"]
 
 concurrency:
   group: release-${{ github.ref }}
@@ -10,6 +14,7 @@ concurrency:
 
 jobs:
   version:
+    if: github.ref_type == 'branch'
     name: Version PR
     runs-on: ubuntu-latest
     permissions:
@@ -36,22 +41,27 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
   publish:
-    name: Publish (gated)
-    needs: version
-    # Runs after the Version Packages PR is merged (no changesets left). Publishing needs the
-    # repository secret NPM_TOKEN (a granular npm token with publish rights on violet-kit and
-    # violet-tokens); without it the job skips the publish step.
-    if: needs.version.outputs.has_changesets == 'false'
+    name: Publish
+    # Only a tag pushed by the repository owner publishes.
+    if: github.ref_type == 'tag' && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     environment: npm
-    # Job-level so the steps' `if` can see whether the secret is set.
     env:
       NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     permissions:
       contents: write
-      id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the tag
+        run: |
+          test -n "$NODE_AUTH_TOKEN" || { echo "::error::The NPM_TOKEN secret is not set."; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main."; exit 1; }
+          pending=$(find .changeset -name '*.md' ! -name README.md | wc -l)
+          test "$pending" -eq 0 || { echo "::error::$pending changeset(s) not versioned yet. Merge the Version Packages PR first."; exit 1; }
+          expected="v$(node -p 'require("./packages/react/package.json").version')"
+          test "$GITHUB_REF_NAME" = "$expected" || { echo "::error::Tag $GITHUB_REF_NAME does not match violet-kit's version; use $expected."; exit 1; }
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -60,13 +70,11 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm turbo run build
-      # npm provenance needs a public repository; this one is private, so it is off.
+      # Publishes every package version not yet on npm. Provenance needs a public repository.
       - name: Publish
-        if: env.NODE_AUTH_TOKEN != ''
         run: pnpm changeset publish
-      # Creates the version tags and GitHub Releases (with changelog notes) for what was published.
+      # Creates the per-package tags and GitHub Releases (with changelog notes).
       - name: GitHub releases
-        if: env.NODE_AUTH_TOKEN != ''
         run: node scripts/github-releases.mjs
         env:
           GH_TOKEN: ${{ github.token }}

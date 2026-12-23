@@ -25,5 +25,6 @@ Conventional Commits: `type(scope): summary`, e.g. `feat(tokens): add contrast s
 
 ## Releases
 
-Changesets opens a "Version Packages" PR on `main`. Publishing runs only from CI, with
-the `NPM_TOKEN` repository secret. See `.agents/rules/release.md`.
+Changesets opens a "Version Packages" PR on `main`; merging it bumps versions but publishes
+nothing. The repository owner publishes by pushing a tag that matches violet-kit's version
+(`git tag v0.1.3 && git push origin v0.1.3`); CI then publishes with the `NPM_TOKEN` secret. See `.agents/rules/release.md`.
