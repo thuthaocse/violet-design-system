@@ -1,6 +1,6 @@
 {
   "name": "violet-tokens",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "OKLCH color engine for the Violet design system: palettes, contrast solver, roles, gradients and CSS",
   "license": "MIT",
   "type": "module",
