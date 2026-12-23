@@ -1,0 +1,38 @@
+.lds-calendar { display: inline-flex; flex-direction: column; gap: var(--lds-space-2); color: var(--lds-text); }
+.lds-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: var(--lds-space-2); }
+.lds-calendar__title { order: 1; margin: 0; font-size: var(--lds-text-md); font-weight: var(--lds-weight-semibold); }
+.lds-calendar__nav {
+  display: grid; place-items: center; inline-size: var(--lds-size-sm); block-size: var(--lds-size-sm); padding: 0;
+  border: 0; border-radius: var(--lds-radius-md); background: none; color: var(--lds-text); cursor: pointer; outline: none;
+}
+.lds-calendar__nav svg { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lds-calendar__nav[data-hovered] { background-color: var(--lds-surface-2); background-image: var(--lds-gradient-button); }
+.lds-calendar__nav[data-focus-visible] { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+.lds-calendar__nav[data-disabled] { color: var(--lds-muted); cursor: not-allowed; }
+.lds-calendar__grid { border-collapse: collapse; }
+.lds-calendar__grid td { padding: 0; }
+.lds-calendar__weekday { block-size: 32px; font-size: var(--lds-text-xs); font-weight: var(--lds-weight-semibold); color: var(--lds-muted); }
+.lds-calendar__day {
+  display: grid; place-items: center; inline-size: var(--lds-size-sm); block-size: var(--lds-size-sm);
+  border: var(--lds-border-width) solid transparent; border-radius: var(--lds-radius-md);
+  font-size: var(--lds-text-sm); font-variant-numeric: tabular-nums; color: var(--lds-text); cursor: pointer; outline: none;
+}
+.lds-calendar__day[data-outside-month] { display: none; }
+.lds-calendar__day[data-hovered] { background-color: var(--lds-surface-2); background-image: var(--lds-gradient-button); }
+.lds-calendar__day[data-today] { border-color: var(--lds-primary-text); font-weight: var(--lds-weight-semibold); }
+.lds-calendar__day[data-selected] {
+  color: var(--lds-on-primary); font-weight: var(--lds-weight-semibold);
+  background-color: var(--lds-primary); background-image: var(--lds-gradient-primary); box-shadow: var(--lds-shadow-primary);
+}
+.lds-calendar__day[data-focus-visible] { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+.lds-calendar__day[data-disabled], .lds-calendar__day[data-unavailable] { color: var(--lds-muted); text-decoration: line-through; cursor: not-allowed; background: none; }
+.lds-calendar__day[data-invalid] { color: var(--lds-danger-text); }
+
+.lds-date-picker__group { padding-inline-end: var(--lds-space-1); }
+.lds-date-picker__input { display: flex; flex: 1; align-items: center; min-inline-size: 0; font-variant-numeric: tabular-nums; }
+.lds-date-picker__segment { padding: 0 2px; border-radius: var(--lds-radius-xs); outline: none; }
+.lds-date-picker__segment[data-placeholder] { color: var(--lds-muted); }
+.lds-date-picker__segment[data-type="literal"] { padding: 0; color: var(--lds-muted); }
+.lds-date-picker__segment[data-focused] { color: var(--lds-on-primary); background-color: var(--lds-primary); }
+.lds-date-picker__group > .lds-button { margin-inline-end: 0; }
+.lds-date-picker__dialog { padding: var(--lds-space-3); outline: none; }

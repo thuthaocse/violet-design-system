@@ -38,3 +38,5 @@ export * from "./components/dialog/index.js";
 export * from "./components/drawer/index.js";
 export * from "./components/accordion/index.js";
 export * from "./components/stepper/index.js";
+export * from "./components/table/index.js";
+export * from "./components/calendar/index.js";
