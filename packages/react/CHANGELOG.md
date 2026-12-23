@@ -1,5 +1,13 @@
 # violet-kit
 
+## 0.1.2
+
+### Patch Changes
+
+- 34df32f: Add a README and keywords to each package, so the npm pages show how to install and use them. The cascade layers are renamed from `lds.reset`, `lds.tokens` and `lds.components` to `vds.*`, finishing the rename to Violet.
+- Updated dependencies [34df32f]
+  - violet-tokens@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes
