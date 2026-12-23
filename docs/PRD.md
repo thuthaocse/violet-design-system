@@ -51,7 +51,7 @@ AGENTS.md, rules, skills and docs that keep it clean.
 - Every component that paints a background has a solid fallback under its gradient.
 - Clean Vite app and clean Next.js app: install, import CSS, set primary via one config → recolored.
 - ESM with `exports` + types, `sideEffects: ["*.css"]`, no hashed class names (prefix `lds-`).
-- Publishing only from CI via Changesets with npm provenance (OIDC trusted publishing).
+- Publishing only from CI via Changesets, with an `NPM_TOKEN` repository secret (provenance once the repository is public).
 
 ## Architecture
 - **Color engine** (`packages/tokens`, framework-agnostic TS): `generatePalette` in OKLCH → 12 steps

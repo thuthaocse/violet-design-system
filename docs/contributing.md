@@ -25,5 +25,5 @@ Conventional Commits: `type(scope): summary`, e.g. `feat(tokens): add contrast s
 
 ## Releases
 
-Changesets opens a "Version Packages" PR on `main`. Publishing runs only from CI with npm
-provenance, once trusted publishing is configured. See `.agents/rules/release.md`.
+Changesets opens a "Version Packages" PR on `main`. Publishing runs only from CI, with
+the `NPM_TOKEN` repository secret. See `.agents/rules/release.md`.

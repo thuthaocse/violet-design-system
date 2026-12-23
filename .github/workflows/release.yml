@@ -38,12 +38,15 @@ jobs:
   publish:
     name: Publish (gated)
     needs: version
-    # Gated until npm trusted publishing (OIDC) is configured for each package on npmjs.com.
-    # The owner enables it by setting the repository variable NPM_TRUSTED_PUBLISHING=true.
-    # No npm token secret is used.
-    if: needs.version.outputs.has_changesets == 'false' && vars.NPM_TRUSTED_PUBLISHING == 'true'
+    # Runs after the Version Packages PR is merged (no changesets left). Publishing needs the
+    # repository secret NPM_TOKEN (a granular npm token with publish rights on violet-ui and
+    # violet-tokens); without it the job skips the publish step.
+    if: needs.version.outputs.has_changesets == 'false'
     runs-on: ubuntu-latest
     environment: npm
+    # Job-level so the steps' `if` can see whether the secret is set.
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     permissions:
       contents: write
       id-token: write
@@ -58,8 +61,10 @@ jobs:
       - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm turbo run build
-      - name: Publish with provenance
+      # npm provenance needs a public repository; this one is private, so it is off.
+      - name: Publish
+        if: env.NODE_AUTH_TOKEN != ''
         run: pnpm changeset publish
-        env:
-          NPM_CONFIG_PROVENANCE: "true"
-      - run: git push --follow-tags
+      - name: Push release tags
+        if: env.NODE_AUTH_TOKEN != ''
+        run: git push --follow-tags
