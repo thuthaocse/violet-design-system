@@ -24,4 +24,4 @@
 .lds-table__row[data-href], .lds-table__row[data-selection-mode] { cursor: pointer; }
 .lds-table__row[data-disabled] { color: var(--lds-muted); }
 .lds-table__cell { padding: var(--lds-space-2) var(--lds-space-3); vertical-align: middle; outline: none; }
-.lds-table__body[data-empty] td { padding: var(--lds-space-8) var(--lds-space-4); text-align: center; color: var(--lds-muted); }
+.lds-table__body[data-empty] td { padding: var(--lds-space-8) var(--lds-space-3); text-align: start; color: var(--lds-muted); }
