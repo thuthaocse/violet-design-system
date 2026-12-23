@@ -20,7 +20,7 @@ export const Intents: Story = {
       <Alert intent="info" title="The theme follows your system" actions={<Button size="sm" intent="info" variant="outlined">Choose theme</Button>}>
         Choose Light or Dark to keep one theme after reload.
       </Alert>
-      <Alert intent="success" title="violet-ui 0.1.0-beta.0 is on npm" onDismiss={() => {}}>Published from CI with provenance.</Alert>
+      <Alert intent="success" title="violet-kit 0.1.0-beta.0 is on npm" onDismiss={() => {}}>Published from CI with provenance.</Alert>
       <Alert intent="warning" title="Part of your button gradient moved lighter">
         With primary #808080 the darker end was too dark for black text, so it moved lighter to keep 4.5:1.
       </Alert>

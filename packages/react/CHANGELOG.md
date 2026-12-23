@@ -1,4 +1,4 @@
-# violet-ui
+# violet-kit
 
 ## 0.1.0
 

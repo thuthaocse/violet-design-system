@@ -20,14 +20,14 @@ All three paths call the same pure `createTheme({ primary })`:
 1. **Zero config** — import the prebuilt `styles.css` (Lilac `#6B49E9`).
 2. **Config file** — put `{ "primary": "#C8A2C8" }` in `lilac.config.json`, then
    `npx lilac-tokens --out theme.css` (`--config <file>` reads another file; `--primary` overrides
-   it). Import `theme.css` after `violet-ui/styles.css`. See [Vite](./frameworks/vite.md).
+   it). Import `theme.css` after `violet-kit/styles.css`. See [Vite](./frameworks/vite.md).
 3. **Runtime** — `<ThemeProvider primary="#C8A2C8" defaultTheme="system">` renders an SSR-safe
    inline `<style>` generated during render. See [Next.js](./frameworks/next.md).
 
 ## Persistence
 
 `useTheme().setTheme()` sets or removes `data-theme` and stores `lds-theme` in localStorage.
-`<ThemeScript />` (from `violet-ui` or the hook-free `violet-ui/server`) is a blocking head script
+`<ThemeScript />` (from `violet-kit` or the hook-free `violet-kit/server`) is a blocking head script
 so pages paint the stored theme first; in Next.js add `suppressHydrationWarning` to `<html>`. The
 raw text is exported as `themeScript` for non-React pages. `storage="cookie"` with
 `getThemeFromCookie(request.headers.get("cookie"))` lets the server render `data-theme` itself.

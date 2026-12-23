@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "violet-tokens": "workspace:*",
-    "violet-ui": "workspace:*",
+    "violet-kit": "workspace:*",
     "@playwright/test": "^1.49.1"
   }
 }

@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Stack, Switch, Text } from "violet-ui";
+import { Button, Checkbox, Input, Stack, Switch, Text } from "violet-kit";
 import { ThemePicker } from "./ThemePicker";
 
 export default function Page() {

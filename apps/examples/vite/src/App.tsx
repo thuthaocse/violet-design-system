@@ -9,7 +9,7 @@ import {
   Text,
   ThemeProvider,
   useTheme,
-} from "violet-ui";
+} from "violet-kit";
 
 function ThemePicker() {
   const { theme, setTheme } = useTheme();

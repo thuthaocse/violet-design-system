@@ -34,7 +34,7 @@ jobs:
         run: pnpm turbo run build
       - name: Browser tests
         run: |
-          pnpm --filter violet-ui exec playwright install --with-deps chromium
+          pnpm --filter violet-kit exec playwright install --with-deps chromium
           pnpm turbo run e2e
       - name: Example apps from packed tarballs
         run: pnpm turbo run smoke

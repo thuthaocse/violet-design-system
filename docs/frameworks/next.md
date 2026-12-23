@@ -3,15 +3,15 @@
 Working app: [`apps/examples/next`](../../apps/examples/next). It sets its color at runtime.
 
 ```sh
-npm i violet-ui react react-dom
+npm i violet-kit react react-dom
 ```
 
 `app/layout.tsx`:
 
 ```tsx
-import "violet-ui/styles.css";
-import { ThemeProvider } from "violet-ui";
-import { ThemeScript } from "violet-ui/server";
+import "violet-kit/styles.css";
+import { ThemeProvider } from "violet-kit";
+import { ThemeScript } from "violet-kit/server";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -33,5 +33,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 - Components ship with `"use client"`, so server components can render them directly. Hooks such
   as `useTheme` need a client component of your own (see `app/ThemePicker.tsx`).
 - To render `data-theme` on the server without the script, use `storage="cookie"` and
-  `getThemeFromCookie((await cookies()).toString())` from `violet-ui/server`. This makes the page
+  `getThemeFromCookie((await cookies()).toString())` from `violet-kit/server`. This makes the page
   dynamic.

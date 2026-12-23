@@ -1,4 +1,4 @@
-import { themeScript } from "violet-ui/server";
+import { themeScript } from "violet-kit/server";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 

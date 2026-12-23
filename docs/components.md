@@ -3,8 +3,8 @@
 Install and import the stylesheet once:
 
 ```tsx
-import "violet-ui/styles.css";
-import { Button, ThemeProvider } from "violet-ui";
+import "violet-kit/styles.css";
+import { Button, ThemeProvider } from "violet-kit";
 
 <ThemeProvider primary="#6B49E9">
   <Button>Publish</Button>

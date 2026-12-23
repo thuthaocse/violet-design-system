@@ -29,7 +29,7 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
-      violet-ui:
+      violet-kit:
         specifier: workspace:*
         version: link:../../../packages/react
     devDependencies:
@@ -51,12 +51,12 @@ importers:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.66.1
+      violet-kit:
+        specifier: workspace:*
+        version: link:../../../packages/react
       violet-tokens:
         specifier: workspace:*
         version: link:../../../packages/tokens
-      violet-ui:
-        specifier: workspace:*
-        version: link:../../../packages/react
 
   apps/examples/vite:
     dependencies:
@@ -66,12 +66,12 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
+      violet-kit:
+        specifier: workspace:*
+        version: link:../../../packages/react
       violet-tokens:
         specifier: workspace:*
         version: link:../../../packages/tokens
-      violet-ui:
-        specifier: workspace:*
-        version: link:../../../packages/react
     devDependencies:
       '@types/react':
         specifier: ^19.0.2
@@ -94,7 +94,7 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
-      violet-ui:
+      violet-kit:
         specifier: workspace:*
         version: link:../../packages/react
     devDependencies:

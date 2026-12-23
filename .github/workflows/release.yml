@@ -39,7 +39,7 @@ jobs:
     name: Publish (gated)
     needs: version
     # Runs after the Version Packages PR is merged (no changesets left). Publishing needs the
-    # repository secret NPM_TOKEN (a granular npm token with publish rights on violet-ui and
+    # repository secret NPM_TOKEN (a granular npm token with publish rights on violet-kit and
     # violet-tokens); without it the job skips the publish step.
     if: needs.version.outputs.has_changesets == 'false'
     runs-on: ubuntu-latest

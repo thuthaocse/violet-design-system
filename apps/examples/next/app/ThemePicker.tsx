@@ -1,6 +1,6 @@
 "use client";
 
-import { Radio, RadioGroup, useTheme } from "violet-ui";
+import { Radio, RadioGroup, useTheme } from "violet-kit";
 
 export function ThemePicker() {
   const { theme, setTheme } = useTheme();

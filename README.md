@@ -12,7 +12,7 @@ light themes, comes from one base color. The default base is Lilac `#6B49E9`.
 | Package | What it is |
 |---|---|
 | `violet-tokens` | OKLCH color engine, contrast solver, CSS writer and `lilac-tokens` CLI |
-| `violet-ui` | React components, theme runtime and the prebuilt `styles.css` ([guide](docs/components.md)) |
+| `violet-kit` | React components, theme runtime and the prebuilt `styles.css` ([guide](docs/components.md)) |
 | `@lilac/config-ts`, `@lilac/config-eslint` | Shared TypeScript and ESLint config |
 
 ## Commands
