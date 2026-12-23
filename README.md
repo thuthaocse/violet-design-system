@@ -1,11 +1,31 @@
 # violet-design-system
 
+[![violet-kit on npm](https://img.shields.io/npm/v/violet-kit?label=violet-kit)](https://www.npmjs.com/package/violet-kit)
+[![violet-tokens on npm](https://img.shields.io/npm/v/violet-tokens?label=violet-tokens)](https://www.npmjs.com/package/violet-tokens)
+
 A React design system where every surface uses a gradient and the whole palette, in dark and
 light themes, comes from one base color. The default base is Violet `#6B49E9`.
 
 - Spec: [`docs/PRD.md`](docs/PRD.md)
 - Visual reference: [`docs/design/mockup-a.html`](docs/design/mockup-a.html)
 - Agent and contributor rules: [`AGENTS.md`](AGENTS.md), [`docs/contributing.md`](docs/contributing.md)
+
+## Install
+
+```sh
+npm i violet-kit
+```
+
+```tsx
+import "violet-kit/styles.css";
+import { Button, ThemeProvider } from "violet-kit";
+
+<ThemeProvider primary="#6B49E9">
+  <Button>Publish</Button>
+</ThemeProvider>;
+```
+
+Releases and changelogs: [GitHub Releases](https://github.com/thuthaocse/violet-design-system/releases).
 
 ## Packages
 

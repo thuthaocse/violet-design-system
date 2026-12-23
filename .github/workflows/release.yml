@@ -64,6 +64,9 @@ jobs:
       - name: Publish
         if: env.NODE_AUTH_TOKEN != ''
         run: pnpm changeset publish
-      - name: Push release tags
+      # Creates the version tags and GitHub Releases (with changelog notes) for what was published.
+      - name: GitHub releases
         if: env.NODE_AUTH_TOKEN != ''
-        run: git push --follow-tags
+        run: node scripts/github-releases.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
