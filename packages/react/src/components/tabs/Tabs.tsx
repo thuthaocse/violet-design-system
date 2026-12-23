@@ -1,0 +1,33 @@
+import {
+  Tab as AriaTab,
+  TabList as AriaTabList,
+  TabPanel as AriaTabPanel,
+  Tabs as AriaTabs,
+  type TabListProps as AriaTabListProps,
+  type TabPanelProps as AriaTabPanelProps,
+  type TabProps as AriaTabProps,
+  type TabsProps as AriaTabsProps,
+} from "react-aria-components";
+import { cx } from "../../utils/cx.js";
+
+type Classed<P> = Omit<P, "className"> & { className?: string };
+
+/** Switches between views of the same content. Arrow keys move between tabs. */
+export function Tabs({ className, ...rest }: Classed<AriaTabsProps>) {
+  return <AriaTabs {...rest} className={cx("lds-tabs", className)} />;
+}
+
+/** Holds the `Tab`s. Needs `aria-label`. Scrolls sideways when tabs don't fit. */
+export function TabList<T extends object>({ className, ...rest }: Classed<AriaTabListProps<T>>) {
+  return <AriaTabList {...rest} className={cx("lds-tabs__list", className)} />;
+}
+
+export function Tab({ className, ...rest }: Classed<AriaTabProps>) {
+  return <AriaTab {...rest} className={cx("lds-tabs__tab", className)} />;
+}
+
+export function TabPanel({ className, ...rest }: Classed<AriaTabPanelProps>) {
+  return <AriaTabPanel {...rest} className={cx("lds-tabs__panel", className)} />;
+}
+
+export type { AriaTabsProps as TabsProps, AriaTabProps as TabProps, AriaTabPanelProps as TabPanelProps };

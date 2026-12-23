@@ -1,0 +1,20 @@
+.lds-segmented {
+  align-self: flex-start;
+  display: inline-flex; gap: var(--lds-space-1); max-inline-size: 100%; padding: var(--lds-space-1);
+  border: var(--lds-border-width) solid var(--lds-line); border-radius: var(--lds-radius-md);
+  background-color: var(--lds-surface-2); background-image: var(--lds-gradient-button);
+}
+.lds-segmented__item {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-space-2);
+  min-block-size: var(--lds-size-sm); padding-inline: var(--lds-space-4); border: 0; border-radius: var(--lds-radius-sm);
+  background: none; color: var(--lds-text); font-size: var(--lds-text-sm); font-weight: var(--lds-weight-medium);
+  white-space: nowrap; cursor: pointer; outline: none;
+}
+.lds-segmented__item > svg { inline-size: var(--lds-icon-sm); block-size: var(--lds-icon-sm); }
+.lds-segmented__item[data-hovered] { background-color: var(--lds-surface-3); background-image: var(--lds-gradient-button-hover); }
+.lds-segmented__item[data-selected] {
+  color: var(--lds-on-primary); font-weight: var(--lds-weight-semibold);
+  background-color: var(--lds-primary); background-image: var(--lds-gradient-primary); box-shadow: var(--lds-shadow-primary);
+}
+.lds-segmented__item[data-focus-visible] { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+.lds-segmented__item[data-disabled] { color: var(--lds-muted); cursor: not-allowed; }
