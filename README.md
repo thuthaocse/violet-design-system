@@ -7,6 +7,7 @@ A React design system where every surface uses a gradient and the whole palette,
 light themes, comes from one base color. The default base is Violet `#6B49E9`.
 
 - Spec: [`docs/PRD.md`](docs/PRD.md)
+- Live Storybook: https://violet-storybook.vercel.app
 - Visual reference: [`docs/design/mockup-a.html`](docs/design/mockup-a.html)
 - Agent and contributor rules: [`AGENTS.md`](AGENTS.md), [`docs/contributing.md`](docs/contributing.md)
 

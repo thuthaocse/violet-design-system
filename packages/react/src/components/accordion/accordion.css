@@ -9,7 +9,7 @@
   min-block-size: var(--vds-size-md); padding-inline: var(--vds-space-4); border: 0; background: none; color: var(--vds-text);
   font-weight: var(--vds-weight-semibold); text-align: start; cursor: pointer; outline: none;
 }
-.vds-collapse__trigger[data-hovered] { background-color: var(--vds-primary-subtle-bg); background-image: var(--vds-gradient-primary-subtle); }
+.vds-collapse__trigger[data-hovered] { background-color: var(--vds-surface-2); background-image: var(--vds-gradient-button); }
 .vds-collapse__trigger[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: -2px; }
 .vds-collapse__trigger svg { inline-size: var(--vds-icon-md); block-size: var(--vds-icon-md); flex: none; fill: none; stroke: var(--vds-muted); stroke-width: 2; stroke-linecap: round; }
 .vds-collapse[data-expanded] .vds-collapse__trigger svg { rotate: 180deg; }

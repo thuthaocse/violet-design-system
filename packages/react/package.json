@@ -71,5 +71,13 @@
     "react-aria",
     "accessibility"
   ],
-  "homepage": "https://www.npmjs.com/package/violet-kit"
+  "homepage": "https://violet-storybook.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thuthaocse/violet-design-system.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/thuthaocse/violet-design-system/issues"
+  }
 }

@@ -43,7 +43,7 @@ pnpm changeset          # describe a public change
 
 ## Definition of done (component)
 
-Story in both themes × 3 sample primaries (Violet `#6B49E9`, Orchid `#C8A2C8`, Blue `#0000FF`),
+Story in both themes × 3 sample primaries (Violet `#6B49E9`, Orchid `#C8A2C8`, Orange `#F97316`),
 axe test, keyboard test, docs entry, changeset, checked against `docs/design/mockup-a.html`.
 
 ## Rules index

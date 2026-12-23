@@ -9,7 +9,7 @@ const root = new URL("..", import.meta.url).pathname;
 const componentsDir = join(root, "src/components");
 const parts = [
   readFileSync(join(root, "src/styles/base.css"), "utf8"),
-  emitCss({ primaries: { violet: "#6B49E9", orchid: "#C8A2C8", blue: "#0000FF" } }),
+  emitCss({ primaries: { violet: "#6B49E9", orchid: "#C8A2C8", orange: "#F97316" } }),
   ...readdirSync(componentsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .sort((a, b) => a.name.localeCompare(b.name))

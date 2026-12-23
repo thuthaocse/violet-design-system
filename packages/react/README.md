@@ -8,6 +8,8 @@ Every surface is a gradient over a solid fallback, text is always solid, and tex
 npm i violet-kit
 ```
 
+**See every component live:** [Storybook](https://violet-storybook.vercel.app) — switch theme and main color in the toolbar.
+
 React 18 or 19. Behavior and accessibility (keyboard, focus, screen readers) come from
 [React Aria](https://react-spectrum.adobe.com/react-aria/).
 

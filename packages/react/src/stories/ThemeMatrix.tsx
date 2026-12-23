@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 const PRIMARIES = [
   ["violet", "Violet #6B49E9"],
   ["orchid", "Orchid #C8A2C8"],
-  ["blue", "Blue #0000FF"],
+  ["orange", "Orange #F97316"],
 ] as const;
 
 /** Renders `children` in every theme × sample primary, each a scoped theme subtree. Story-only. */

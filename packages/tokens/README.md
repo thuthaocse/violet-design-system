@@ -9,6 +9,8 @@ from the command line.
 npm i violet-tokens
 ```
 
+**See the generated themes live:** [Storybook](https://violet-storybook.vercel.app) — switch the main color in the toolbar.
+
 ## What it guarantees
 
 - **Readable text:** text on the primary gradient keeps at least 4.5:1 contrast on every stop

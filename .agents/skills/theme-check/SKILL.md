@@ -6,7 +6,7 @@ description: Use after any visual change to verify both themes and several prima
 # Theme check
 
 1. Open Storybook (`apps/storybook`) and the reference `docs/design/mockup-a.html`.
-2. For each of dark and light, and each primary `#6B49E9`, `#C8A2C8`, `#0000FF`:
+2. For each of dark and light, and each primary `#6B49E9`, `#C8A2C8`, `#F97316`:
    - surfaces, page and buttons show gradients; each has a solid fallback;
    - text is solid and passes the contrast thresholds in `.agents/rules/a11y.md`;
    - selected rows use the tinted surface with the focus-color border (dark ≈ `#B79CF0`);

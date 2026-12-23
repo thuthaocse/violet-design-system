@@ -6,7 +6,7 @@ export const DEFAULT_PRIMARY = "#6B49E9";
 export const DEFAULT_PRIMARY_NAME = "violet";
 
 export interface EmitCssOptions {
-  /** Named primaries, e.g. `{ violet: "#6B49E9", blue: "#0000FF" }`. Each gets `data-primary` blocks. */
+  /** Named primaries, e.g. `{ violet: "#6B49E9", orange: "#F97316" }`. Each gets `data-primary` blocks. */
   primaries?: Record<string, string>;
   /** Which entry of `primaries` the unscoped `:root` uses. Defaults to the first one. */
   defaultPrimary?: string;

@@ -5,7 +5,7 @@
   border-radius: var(--vds-radius-sm) var(--vds-radius-sm) 0 0; color: var(--vds-text); white-space: nowrap;
   font-weight: var(--vds-weight-medium); cursor: pointer; outline: none;
 }
-.vds-tabs__tab[data-hovered] { background-color: var(--vds-primary-subtle-bg); background-image: var(--vds-gradient-primary-subtle); }
+.vds-tabs__tab[data-hovered] { background-color: var(--vds-surface-2); background-image: var(--vds-gradient-button); }
 .vds-tabs__tab[data-selected] { color: var(--vds-primary-text); font-weight: var(--vds-weight-semibold); }
 .vds-tabs__tab[data-selected]::after {
   content: ""; position: absolute; inset-inline: var(--vds-space-2); inset-block-end: 0; block-size: 3px; border-radius: var(--vds-radius-pill);
