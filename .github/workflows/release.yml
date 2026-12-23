@@ -58,7 +58,6 @@ jobs:
           node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
-      - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm turbo run build
       # npm provenance needs a public repository; this one is private, so it is off.
