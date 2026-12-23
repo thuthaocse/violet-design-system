@@ -2,10 +2,10 @@ import { clipChroma, oklchToHex, type Oklch } from "./color.js";
 import { solveStops } from "./contrast-solver.js";
 
 /**
- * Three-stop sweep around a solid color, measured from the approved mockup (Lilac
+ * Three-stop sweep around a solid color, measured from the approved mockup (Violet
  * `#5E42E2 → #6B49E9 → #865FF5`, Blue `#0043B2 → #0000FF → #3243FF`): the top stop is slightly
  * darker and turned back in hue, the bottom stop lighter, a touch less chromatic and turned
- * forward. The hue turn stays within a few degrees so the base's hue family holds (lilac never
+ * forward. The hue turn stays within a few degrees so the base's hue family holds (violet never
  * drifts to pink).
  */
 export const SWEEP = {

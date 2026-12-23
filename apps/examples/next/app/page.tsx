@@ -6,7 +6,7 @@ export default function Page() {
     <main style={{ maxInlineSize: 560, margin: "0 auto", padding: "48px 16px" }}>
       <Stack gap={6}>
         <Stack gap={2}>
-          <Text as="h1" size="2xl">Lilac + Next.js</Text>
+          <Text as="h1" size="2xl">Violet + Next.js</Text>
           <Text tone="muted">Every color on this page comes from the primary passed to ThemeProvider.</Text>
         </Stack>
         <ThemePicker />

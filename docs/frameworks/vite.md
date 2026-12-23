@@ -6,7 +6,7 @@ Working app: [`apps/examples/vite`](../../apps/examples/vite). It sets its color
 npm i violet-kit violet-tokens react react-dom
 ```
 
-1. Put the base color in `lilac.config.json`:
+1. Put the base color in `violet.config.json`:
 
    ```json
    { "primary": "#0F766E" }
@@ -16,8 +16,8 @@ npm i violet-kit violet-tokens react react-dom
 
    ```json
    "scripts": {
-     "dev": "lilac-tokens --out src/theme.css && vite",
-     "build": "lilac-tokens --out src/theme.css && vite build"
+     "dev": "violet-tokens --out src/theme.css && vite",
+     "build": "violet-tokens --out src/theme.css && vite build"
    }
    ```
 
@@ -36,7 +36,7 @@ npm i violet-kit violet-tokens react react-dom
 
    plugins: [
      react(),
-     { name: "lilac-theme-script", transformIndexHtml: () => [{ tag: "script", children: themeScript, injectTo: "head-prepend" }] },
+     { name: "violet-theme-script", transformIndexHtml: () => [{ tag: "script", children: themeScript, injectTo: "head-prepend" }] },
    ],
    ```
 

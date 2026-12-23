@@ -1,4 +1,4 @@
-// Builds dist/styles.css: layer order + base tokens/reset + generated default Lilac theme + every
+// Builds dist/styles.css: layer order + base tokens/reset + generated default Violet theme + every
 // component stylesheet. Components stay in source order so later parts can refine earlier ones.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -9,7 +9,7 @@ const root = new URL("..", import.meta.url).pathname;
 const componentsDir = join(root, "src/components");
 const parts = [
   readFileSync(join(root, "src/styles/base.css"), "utf8"),
-  emitCss({ primaries: { lilac: "#6B49E9", orchid: "#C8A2C8", blue: "#0000FF" } }),
+  emitCss({ primaries: { violet: "#6B49E9", orchid: "#C8A2C8", blue: "#0000FF" } }),
   ...readdirSync(componentsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .sort((a, b) => a.name.localeCompare(b.name))

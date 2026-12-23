@@ -21,7 +21,7 @@ import { ThemeMatrix } from "./ThemeMatrix.js";
 
 const meta: Meta = {
   title: "Use cases/Theme matrix",
-  parameters: { docs: { description: { component: "Each panel sets its own data-theme and data-primary, so one view shows dark and light × Lilac, Orchid and Blue." } } },
+  parameters: { docs: { description: { component: "Each panel sets its own data-theme and data-primary, so one view shows dark and light × Violet, Orchid and Blue." } } },
 };
 export default meta;
 type Story = StoryObj;

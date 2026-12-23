@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** Lilac's default primary as the browser reports it; a recolored button must not use it. */
-const DEFAULT_LILAC = "rgb(107, 73, 233)";
+/** Violet's default primary as the browser reports it; a recolored button must not use it. */
+const DEFAULT_VIOLET = "rgb(107, 73, 233)";
 
 const pageBackground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 
@@ -11,7 +11,7 @@ test("the whole palette comes from the app's one configured base color", async (
   const publish = page.getByRole("button", { name: "Publish" });
   await expect(publish).toBeVisible();
 
-  const brand = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--lds-brand").trim());
+  const brand = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--vds-brand").trim());
   expect(brand.toUpperCase()).toBe(primary); // minifiers may lowercase hex
   const button = await publish.evaluate((el) => {
     const style = getComputedStyle(el);
@@ -19,7 +19,7 @@ test("the whole palette comes from the app's one configured base color", async (
   });
   expect(button.image).toContain("linear-gradient");
   expect(button.color).not.toBe("rgba(0, 0, 0, 0)");
-  expect(button.color).not.toBe(DEFAULT_LILAC);
+  expect(button.color).not.toBe(DEFAULT_VIOLET);
 });
 
 test("a theme choice applies without reload and paints first on the next load, before any app JS runs", async ({ page }) => {
@@ -39,7 +39,7 @@ test("a theme choice applies without reload and paints first on the next load, b
   let held = 0;
   await page.route(/\.m?js(\?|$)/, () => void held++);
   await page.reload({ waitUntil: "commit" });
-  await page.waitForFunction(() => getComputedStyle(document.documentElement).getPropertyValue("--lds-bg").trim() !== "");
+  await page.waitForFunction(() => getComputedStyle(document.documentElement).getPropertyValue("--vds-bg").trim() !== "");
   expect(held).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("light");
   expect(await pageBackground(page)).toBe(light);

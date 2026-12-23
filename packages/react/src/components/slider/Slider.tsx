@@ -17,16 +17,16 @@ export interface SliderProps extends Omit<AriaSliderProps<number>, "children" | 
 /** Pick a number in a range. The value is always shown as text; `formatOptions` sets units. */
 export function Slider({ label, className, ...rest }: SliderProps) {
   return (
-    <AriaSlider {...rest} className={cx("lds-slider", className)}>
-      <div className="lds-slider__head">
-        <Label className="lds-field__label">{label}</Label>
-        <SliderOutput className="lds-slider__output" />
+    <AriaSlider {...rest} className={cx("vds-slider", className)}>
+      <div className="vds-slider__head">
+        <Label className="vds-field__label">{label}</Label>
+        <SliderOutput className="vds-slider__output" />
       </div>
-      <SliderTrack className="lds-slider__track">
+      <SliderTrack className="vds-slider__track">
         {({ state }) => (
           <>
-            <span className="lds-slider__fill" style={{ inlineSize: `${state.getThumbPercent(0) * 100}%` }} />
-            <SliderThumb className="lds-slider__thumb" />
+            <span className="vds-slider__fill" style={{ inlineSize: `${state.getThumbPercent(0) * 100}%` }} />
+            <SliderThumb className="vds-slider__thumb" />
           </>
         )}
       </SliderTrack>

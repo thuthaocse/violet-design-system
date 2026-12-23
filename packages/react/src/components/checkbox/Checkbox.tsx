@@ -11,15 +11,15 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, "children" | "cla
 /** A yes/no choice. Checked and indeterminate marks use the primary gradient. */
 export function Checkbox({ children, className, ...rest }: CheckboxProps) {
   return (
-    <AriaCheckbox {...rest} className={cx("lds-check", className)}>
+    <AriaCheckbox {...rest} className={cx("vds-check", className)}>
       {({ isIndeterminate }) => (
         <>
-          <span className="lds-check__box" aria-hidden="true">
+          <span className="vds-check__box" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
               <path d={isIndeterminate ? "M6 12h12" : "M20 6 9 17l-5-5"} />
             </svg>
           </span>
-          {children !== undefined && <span className="lds-check__label">{children}</span>}
+          {children !== undefined && <span className="vds-check__label">{children}</span>}
         </>
       )}
     </AriaCheckbox>

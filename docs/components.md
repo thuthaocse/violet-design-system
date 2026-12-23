@@ -11,12 +11,12 @@ import { Button, ThemeProvider } from "violet-kit";
 </ThemeProvider>;
 ```
 
-Every component has a stable `lds-<name>` class, states as `data-*` attributes (React Aria's
+Every component has a stable `vds-<name>` class, states as `data-*` attributes (React Aria's
 `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-invalid`,
 `data-selected`) and variants as `data-intent` / `data-variant` / `data-size`. Override with any
 CSS that targets those; never rely on generated class names.
 
-Storybook (`pnpm --filter @lilac/storybook dev`) shows each one in both themes × the three sample
+Storybook (`pnpm --filter @violet/storybook dev`) shows each one in both themes × the three sample
 primaries, with Theme and Primary in the toolbar.
 
 ## Foundations (M1)

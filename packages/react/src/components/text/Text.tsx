@@ -15,12 +15,12 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 
-/** Typography on the Lilac type scale. Headings: `<Text as="h2" size="xl">`. */
+/** Typography on the Violet type scale. Headings: `<Text as="h2" size="xl">`. */
 export function Text({ as: Component = "p", size = "md", tone = "default", weight, mono, className, ...rest }: TextProps) {
   return (
     <Component
       {...rest}
-      className={cx("lds-text", className)}
+      className={cx("vds-text", className)}
       data-size={size}
       data-tone={tone}
       data-weight={weight}

@@ -1,7 +1,7 @@
 {
   "name": "violet-tokens",
   "version": "0.1.0",
-  "description": "OKLCH color engine for the Lilac design system: palettes, contrast solver, roles, gradients and CSS",
+  "description": "OKLCH color engine for the Violet design system: palettes, contrast solver, roles, gradients and CSS",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -16,7 +16,7 @@
     }
   },
   "bin": {
-    "lilac-tokens": "./bin/lilac-tokens.js"
+    "violet-tokens": "./bin/violet-tokens.js"
   },
   "engines": {
     "node": ">=20"
@@ -28,8 +28,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "@lilac/config-eslint": "workspace:*",
-    "@lilac/config-ts": "workspace:*",
+    "@violet/config-eslint": "workspace:*",
+    "@violet/config-ts": "workspace:*",
     "@types/node": "^22.10.2",
     "eslint": "^9.17.0",
     "typescript": "^5.7.2",

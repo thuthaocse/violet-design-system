@@ -41,7 +41,7 @@ describe("Button", () => {
   it("exposes intent, variant and size as data attributes for styling", () => {
     render(<Button intent="danger" variant="outlined" size="sm">Delete</Button>);
     const button = screen.getByRole("button");
-    expect(button.className).toContain("lds-button");
+    expect(button.className).toContain("vds-button");
     expect([button.dataset.intent, button.dataset.variant, button.dataset.size]).toEqual(["danger", "outlined", "sm"]);
   });
 

@@ -26,7 +26,7 @@ export const Scale: Story = {
       <Text>Buttons use the primary gradient. Their text stays solid and keeps at least 4.5:1 on every stop.</Text>
       <Text size="sm" tone="muted">Helper text sits under its field.</Text>
       <Text size="xs" tone="muted">Updated 22 Dec 2026</Text>
-      <Text size="sm" mono>--lds-gradient-primary</Text>
+      <Text size="sm" mono>--vds-gradient-primary</Text>
     </Stack>
   ),
 };

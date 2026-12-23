@@ -37,7 +37,7 @@ export function SegmentedControl({ value, defaultValue, onChange, className, ...
         setUncontrolled(next);
         onChange?.(next);
       }}
-      className={cx("lds-segmented", className)}
+      className={cx("vds-segmented", className)}
     />
   );
 }
@@ -49,5 +49,5 @@ export interface SegmentedItemProps extends Omit<ToggleButtonProps, "className" 
 }
 
 export function SegmentedItem({ className, ...rest }: SegmentedItemProps) {
-  return <ToggleButton {...rest} className={cx("lds-segmented__item", className)} />;
+  return <ToggleButton {...rest} className={cx("vds-segmented__item", className)} />;
 }

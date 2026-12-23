@@ -14,7 +14,7 @@ const preview: Preview = {
         title: "Primary",
         icon: "paintbrush",
         items: [
-          { value: "lilac", title: "Lilac #6B49E9" },
+          { value: "violet", title: "Violet #6B49E9" },
           { value: "orchid", title: "Orchid #C8A2C8" },
           { value: "blue", title: "Blue #0000FF" },
         ],
@@ -22,7 +22,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: "dark", primary: "lilac" },
+  initialGlobals: { theme: "dark", primary: "violet" },
   parameters: {
     layout: "padded",
     a11y: { test: "error" },

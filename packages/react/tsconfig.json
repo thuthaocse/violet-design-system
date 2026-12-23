@@ -1,5 +1,5 @@
 {
-  "extends": "@lilac/config-ts/react-library.json",
+  "extends": "@violet/config-ts/react-library.json",
   "compilerOptions": {
     "types": ["node", "vitest/globals"]
   },

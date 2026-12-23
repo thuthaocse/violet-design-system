@@ -4,6 +4,6 @@
     "color-named": "never",
     "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "oklch", "oklab", "lab", "lch", "hwb", "color"],
     "declaration-no-important": true,
-    "selector-class-pattern": ["^lds-[a-z0-9-]+(__[a-z0-9-]+)?$", { "message": "Use lds-<name> or lds-<name>__<part>; variants go in data-* attributes" }]
+    "selector-class-pattern": ["^vds-[a-z0-9-]+(__[a-z0-9-]+)?$", { "message": "Use vds-<name> or vds-<name>__<part>; variants go in data-* attributes" }]
   }
 }

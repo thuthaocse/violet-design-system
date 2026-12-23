@@ -19,7 +19,7 @@ function ReleaseForm() {
   return (
     <Stack gap={6} style={{ maxInlineSize: 560 }}>
       <Breadcrumbs>
-        <Breadcrumb href="#repo">lilac-design-system</Breadcrumb>
+        <Breadcrumb href="#repo">violet-design-system</Breadcrumb>
         <Breadcrumb href="#releases">Releases</Breadcrumb>
         <Breadcrumb>New release</Breadcrumb>
       </Breadcrumbs>

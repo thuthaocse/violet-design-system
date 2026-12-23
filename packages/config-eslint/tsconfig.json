@@ -1,5 +1,5 @@
 {
-  "extends": "@lilac/config-ts/base.json",
+  "extends": "@violet/config-ts/base.json",
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,

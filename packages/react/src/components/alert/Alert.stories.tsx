@@ -25,7 +25,7 @@ export const Intents: Story = {
         With primary #808080 the darker end was too dark for black text, so it moved lighter to keep 4.5:1.
       </Alert>
       <Alert intent="danger" title="Couldn't generate theme.css" actions={<Button size="sm" intent="danger">Open config</Button>}>
-        "#6B49E" in lilac.config.json is not a hex color. Use 6 digits, like #6B49E9.
+        "#6B49E" in violet.config.json is not a hex color. Use 6 digits, like #6B49E9.
       </Alert>
     </Stack>
   ),

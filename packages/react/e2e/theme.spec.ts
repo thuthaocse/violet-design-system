@@ -11,7 +11,7 @@ async function open(page: Page, { script = true } = {}) {
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html><head>${script ? `<script>${themeScript}</script>` : ""}<style>${styles}</style></head>
-        <body><button class="lds-button" data-intent="primary" data-variant="solid-gradient">Publish</button></body></html>`,
+        <body><button class="vds-button" data-intent="primary" data-variant="solid-gradient">Publish</button></body></html>`,
     }),
   );
   await page.goto(ORIGIN);
@@ -27,7 +27,7 @@ test("toggling data-theme swaps page and button gradients without reload, over s
   await page.emulateMedia({ colorScheme: "dark" });
   await open(page);
   const darkPage = await paint(page, "body");
-  const darkButton = await paint(page, ".lds-button");
+  const darkButton = await paint(page, ".vds-button");
   expect(darkPage.image).toContain("linear-gradient");
   expect(darkButton.image).toContain("linear-gradient");
 
@@ -53,7 +53,7 @@ test("a stored choice opposite to the OS paints on first load, before any app sc
     document.documentElement.setAttribute("data-theme", "light");
   });
   const light = await paint(page, "body");
-  await page.evaluate(() => localStorage.setItem("lds-theme", "light"));
+  await page.evaluate(() => localStorage.setItem("vds-theme", "light"));
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.getAttribute("data-theme"))).toBe("light");
   expect((await paint(page, "body")).color).toBe(light.color);
@@ -61,7 +61,7 @@ test("a stored choice opposite to the OS paints on first load, before any app sc
 
 test("data-primary recolors the button gradient", async ({ page }) => {
   await open(page);
-  const lilac = await paint(page, ".lds-button");
+  const violet = await paint(page, ".vds-button");
   await page.evaluate(() => document.documentElement.setAttribute("data-primary", "blue"));
-  expect((await paint(page, ".lds-button")).image).not.toBe(lilac.image);
+  expect((await paint(page, ".vds-button")).image).not.toBe(violet.image);
 });

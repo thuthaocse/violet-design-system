@@ -3,7 +3,7 @@ import { onColor } from "./contrast-solver.js";
 import { generateNeutral, generatePalette, type Step, type Theme } from "./generate-palette.js";
 import { STATE_SHIFT, shift, solvedStops, threeStopGradient, twoStopGradient } from "./gradients.js";
 
-/** Custom-property name (without `--lds-`) → CSS value, in emit order. */
+/** Custom-property name (without `--vds-`) → CSS value, in emit order. */
 export type Roles = Record<string, string>;
 
 /** Fixed seeds for status intents; they go through the same generator as `primary`. */
@@ -73,7 +73,7 @@ export function primaryRoles(input: string, theme: Theme): Roles {
   const primary = intent.primary as string;
   const dark = theme === "dark";
   const tint = (hex: string, amount: number) => mix(hex, primary, amount);
-  // Dark: the page is the Lilac app's #262624 (n-2); the rail sits one step darker (n-1, #1F1E1D).
+  // Dark: the page is #262624 (n-2); the rail sits one step darker (n-1, #1F1E1D).
   const bg = dark ? hexAt(n, 2) : hexAt(n, 1);
   const rail = dark ? hexAt(n, 1) : hexAt(n, 2);
   const surface = oklchToHex(shift(hexToOklch(bg), dark ? 0.016 : 0.012));

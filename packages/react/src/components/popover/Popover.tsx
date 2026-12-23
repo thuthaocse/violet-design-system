@@ -24,14 +24,14 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "className" | "chil
  */
 export function Popover({ title, children, placement = "bottom start", "aria-label": ariaLabel, className, ...rest }: PopoverProps) {
   return (
-    <AriaPopover {...rest} placement={placement} offset={10} className={cx("lds-popover", "lds-popover--dialog", className)}>
-      <OverlayArrow className="lds-popover__arrow">
+    <AriaPopover {...rest} placement={placement} offset={10} className={cx("vds-popover", "vds-popover--dialog", className)}>
+      <OverlayArrow className="vds-popover__arrow">
         <svg width={12} height={8} viewBox="0 0 12 8" aria-hidden="true">
           <path d="M0 0 6 8 12 0" />
         </svg>
       </OverlayArrow>
-      <Dialog className="lds-popover__dialog" {...(ariaLabel === undefined ? {} : { "aria-label": ariaLabel })}>
-        {title && <Heading slot="title" className="lds-popover__title">{title}</Heading>}
+      <Dialog className="vds-popover__dialog" {...(ariaLabel === undefined ? {} : { "aria-label": ariaLabel })}>
+        {title && <Heading slot="title" className="vds-popover__title">{title}</Heading>}
         {children}
       </Dialog>
     </AriaPopover>

@@ -12,7 +12,7 @@ export const Default: Story = {
     <DialogTrigger>
       <IconButton aria-label="Brand color details">{InfoIcon}</IconButton>
       <Popover title="Brand color">
-        Your exact input stays in --lds-brand for logos and illustrations. Text never sits on it; buttons use --lds-primary.
+        Your exact input stays in --vds-brand for logos and illustrations. Text never sits on it; buttons use --vds-primary.
         <div><Button size="sm" variant="plain">Copy hex</Button></div>
       </Popover>
     </DialogTrigger>

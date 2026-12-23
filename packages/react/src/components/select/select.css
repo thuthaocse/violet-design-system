@@ -1,26 +1,26 @@
-.lds-select__trigger { inline-size: 100%; cursor: pointer; text-align: start; font-size: var(--lds-text-md); line-height: var(--lds-leading-md); }
-.lds-select__trigger > svg { fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.lds-select__value { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lds-select__value[data-placeholder] { color: var(--lds-muted); }
-.lds-select__trigger[data-disabled] { cursor: not-allowed; color: var(--lds-muted); border-color: var(--lds-line); background-color: var(--lds-surface-2); background-image: var(--lds-gradient-button); }
+.vds-select__trigger { inline-size: 100%; cursor: pointer; text-align: start; font-size: var(--vds-text-md); line-height: var(--vds-leading-md); }
+.vds-select__trigger > svg { fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vds-select__value { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vds-select__value[data-placeholder] { color: var(--vds-muted); }
+.vds-select__trigger[data-disabled] { cursor: not-allowed; color: var(--vds-muted); border-color: var(--vds-line); background-color: var(--vds-surface-2); background-image: var(--vds-gradient-button); }
 
 /* Shared raised surface for popovers, listboxes and menus. */
-.lds-popover {
+.vds-popover {
   min-inline-size: var(--trigger-width);
-  padding: var(--lds-space-1);
-  border: var(--lds-border-width) solid var(--lds-line); border-radius: var(--lds-radius-md);
-  background-color: var(--lds-surface); background-image: var(--lds-gradient-surface); box-shadow: var(--lds-shadow-2);
-  color: var(--lds-text); outline: none;
+  padding: var(--vds-space-1);
+  border: var(--vds-border-width) solid var(--vds-line); border-radius: var(--vds-radius-md);
+  background-color: var(--vds-surface); background-image: var(--vds-gradient-surface); box-shadow: var(--vds-shadow-2);
+  color: var(--vds-text); outline: none;
 }
-.lds-listbox { display: flex; flex-direction: column; outline: none; max-block-size: inherit; overflow: auto; }
-.lds-listbox__item {
-  display: flex; align-items: center; gap: var(--lds-space-3);
-  min-block-size: var(--lds-size-sm); padding-inline: var(--lds-space-3);
-  border-radius: var(--lds-radius-sm); cursor: pointer; outline: none; color: var(--lds-text);
+.vds-listbox { display: flex; flex-direction: column; outline: none; max-block-size: inherit; overflow: auto; }
+.vds-listbox__item {
+  display: flex; align-items: center; gap: var(--vds-space-3);
+  min-block-size: var(--vds-size-sm); padding-inline: var(--vds-space-3);
+  border-radius: var(--vds-radius-sm); cursor: pointer; outline: none; color: var(--vds-text);
 }
-.lds-listbox__label { flex: 1; }
-.lds-listbox__item > svg { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; fill: none; stroke: var(--lds-primary-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.lds-listbox__item[data-hovered], .lds-listbox__item[data-focused] { background-color: var(--lds-primary-subtle-bg); background-image: var(--lds-gradient-primary-subtle); }
-.lds-listbox__item[data-focus-visible] { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: -2px; }
-.lds-listbox__item[data-selected] { font-weight: var(--lds-weight-semibold); background-color: var(--lds-selected-bg); background-image: var(--lds-gradient-selected); }
-.lds-listbox__item[data-disabled] { color: var(--lds-muted); cursor: not-allowed; background: none; }
+.vds-listbox__label { flex: 1; }
+.vds-listbox__item > svg { inline-size: var(--vds-icon-md); block-size: var(--vds-icon-md); flex: none; fill: none; stroke: var(--vds-primary-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vds-listbox__item[data-hovered], .vds-listbox__item[data-focused] { background-color: var(--vds-primary-subtle-bg); background-image: var(--vds-gradient-primary-subtle); }
+.vds-listbox__item[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: -2px; }
+.vds-listbox__item[data-selected] { font-weight: var(--vds-weight-semibold); background-color: var(--vds-selected-bg); background-image: var(--vds-gradient-selected); }
+.vds-listbox__item[data-disabled] { color: var(--vds-muted); cursor: not-allowed; background: none; }

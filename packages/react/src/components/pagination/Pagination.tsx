@@ -51,7 +51,7 @@ const nextIcon = (
 export function Pagination({ page, pageCount, onPageChange, getPageHref, label = "Pagination", summary, className }: PaginationProps) {
   const control = (target: number, name: string, content: ReactNode, current = false) => {
     const disabled = target < 1 || target > pageCount;
-    const common = { className: "lds-pagination__page", "aria-label": name, isDisabled: disabled, ...(current ? { "aria-current": "page" as const } : {}) };
+    const common = { className: "vds-pagination__page", "aria-label": name, isDisabled: disabled, ...(current ? { "aria-current": "page" as const } : {}) };
     return getPageHref && !disabled ? (
       <Link {...common} href={getPageHref(target)}>{content}</Link>
     ) : (
@@ -59,13 +59,13 @@ export function Pagination({ page, pageCount, onPageChange, getPageHref, label =
     );
   };
   return (
-    <nav aria-label={label} className={cx("lds-pagination", className)}>
-      <ul className="lds-pagination__list">
+    <nav aria-label={label} className={cx("vds-pagination", className)}>
+      <ul className="vds-pagination__list">
         <li>{control(page - 1, "Previous page", previousIcon)}</li>
         {paginationItems(page, pageCount).map((item, index) => (
           <li key={item === "gap" ? `gap-${index}` : item}>
             {item === "gap" ? (
-              <span className="lds-pagination__gap" aria-hidden="true">…</span>
+              <span className="vds-pagination__gap" aria-hidden="true">…</span>
             ) : (
               control(item, `Page ${item}`, item, item === page)
             )}
@@ -73,7 +73,7 @@ export function Pagination({ page, pageCount, onPageChange, getPageHref, label =
         ))}
         <li>{control(page + 1, "Next page", nextIcon)}</li>
       </ul>
-      {summary && <p className="lds-pagination__summary">{summary}</p>}
+      {summary && <p className="vds-pagination__summary">{summary}</p>}
     </nav>
   );
 }

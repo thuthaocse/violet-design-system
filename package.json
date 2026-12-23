@@ -1,7 +1,7 @@
 {
-  "name": "lilac-design-system",
+  "name": "violet-design-system",
   "private": true,
-  "description": "Lilac gradient design system monorepo",
+  "description": "Violet gradient design system monorepo",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@9.15.0",

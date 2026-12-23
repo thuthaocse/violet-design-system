@@ -24,8 +24,8 @@ export interface MenuProps<T extends object> extends Omit<AriaMenuProps<T>, "cla
  */
 export function Menu<T extends object>({ placement = "bottom start", className, ...rest }: MenuProps<T>) {
   return (
-    <Popover className="lds-popover" placement={placement} offset={6}>
-      <AriaMenu {...rest} className={cx("lds-menu", className)} />
+    <Popover className="vds-popover" placement={placement} offset={6}>
+      <AriaMenu {...rest} className={cx("vds-menu", className)} />
     </Popover>
   );
 }
@@ -43,16 +43,16 @@ export interface MenuItemProps extends Omit<AriaMenuItemProps, "className" | "ch
 export function MenuItem({ children, icon, shortcut, intent, textValue, ...rest }: MenuItemProps) {
   const text = textValue ?? (typeof children === "string" ? children : undefined);
   return (
-    <AriaMenuItem {...rest} {...(text === undefined ? {} : { textValue: text })} className="lds-menu__item" data-intent={intent}>
+    <AriaMenuItem {...rest} {...(text === undefined ? {} : { textValue: text })} className="vds-menu__item" data-intent={intent}>
       {icon}
-      <span className="lds-menu__label">{children}</span>
-      {shortcut && <Keyboard className="lds-menu__shortcut">{shortcut}</Keyboard>}
+      <span className="vds-menu__label">{children}</span>
+      {shortcut && <Keyboard className="vds-menu__shortcut">{shortcut}</Keyboard>}
     </AriaMenuItem>
   );
 }
 
 export function MenuSeparator() {
-  return <Separator className="lds-menu__separator" />;
+  return <Separator className="vds-menu__separator" />;
 }
 
 export { MenuTrigger, type MenuTriggerProps };

@@ -12,5 +12,5 @@ description: Use after any visual change to verify both themes and several prima
    - selected rows use the tinted surface with the focus-color border (dark ≈ `#B79CF0`);
    - solid primary buttons glow; outlined, plain and disabled do not.
 3. Toggle `data-theme` at runtime: backgrounds and gradients swap without reload.
-4. Compare against `docs/design/contrast-report.txt` for the Lilac numbers.
+4. Compare against `docs/design/contrast-report.txt` for the Violet numbers.
 5. Record mismatches as issues or fix them before calling the change done.

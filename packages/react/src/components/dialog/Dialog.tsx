@@ -28,19 +28,19 @@ export interface DialogProps extends Omit<ModalOverlayProps, "className" | "chil
 export function ModalPanel({ kind, "data-placement": placement, title, children, footer, role = "dialog", isDismissable = true, className, ...rest }: DialogProps & { kind: "dialog" | "drawer"; "data-placement"?: string }) {
   const render = (content: Content | undefined, close: () => void) => (typeof content === "function" ? content({ close }) : content);
   return (
-    <ModalOverlay {...rest} isDismissable={isDismissable} className="lds-modal-overlay" data-kind={kind}>
-      <Modal className={cx(`lds-${kind}`, className)} data-placement={placement}>
-        <AriaDialog role={role} className="lds-modal-panel">
+    <ModalOverlay {...rest} isDismissable={isDismissable} className="vds-modal-overlay" data-kind={kind}>
+      <Modal className={cx(`vds-${kind}`, className)} data-placement={placement}>
+        <AriaDialog role={role} className="vds-modal-panel">
           {({ close }) => (
             <>
-              <div className="lds-modal-panel__head">
-                <Heading slot="title" className="lds-modal-panel__title">{title}</Heading>
+              <div className="vds-modal-panel__head">
+                <Heading slot="title" className="vds-modal-panel__title">{title}</Heading>
                 <IconButton aria-label="Close" variant="plain" size="sm" onPress={close}>
                   <CloseIcon />
                 </IconButton>
               </div>
-              <div className="lds-modal-panel__body">{render(children, close)}</div>
-              {footer && <div className="lds-modal-panel__footer">{render(footer, close)}</div>}
+              <div className="vds-modal-panel__body">{render(children, close)}</div>
+              {footer && <div className="vds-modal-panel__footer">{render(footer, close)}</div>}
             </>
           )}
         </AriaDialog>

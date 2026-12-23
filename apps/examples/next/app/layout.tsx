@@ -3,7 +3,7 @@ import { ThemeProvider } from "violet-kit";
 import { ThemeScript } from "violet-kit/server";
 import type { ReactNode } from "react";
 
-export const metadata = { title: "Lilac + Next.js" };
+export const metadata = { title: "Violet + Next.js" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

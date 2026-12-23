@@ -67,7 +67,7 @@ function SessionsList({ initial }: { initial: Session[] }) {
           <Column id="status">Status</Column>
           <Column id="files" allowsSorting align="end">Files</Column>
           <Column id="updated">Updated</Column>
-          <Column id="actions"><span className="lds-visually-hidden">Actions</span></Column>
+          <Column id="actions"><span className="vds-visually-hidden">Actions</span></Column>
         </TableHeader>
         <TableBody items={visible} renderEmptyState={() => "No sessions yet. Start one with New session."}>
           {(row) => (

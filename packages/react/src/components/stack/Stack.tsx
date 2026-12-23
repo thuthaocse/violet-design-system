@@ -19,7 +19,7 @@ export function Box({ as: Component = "div", padding, paddingInline, paddingBloc
   return (
     <Component
       {...rest}
-      className={cx("lds-box", className)}
+      className={cx("vds-box", className)}
       data-p={padding}
       data-px={paddingInline}
       data-py={paddingBlock}
@@ -43,7 +43,7 @@ export function Stack({ as: Component = "div", gap = 3, direction = "column", al
   return (
     <Component
       {...rest}
-      className={cx("lds-stack", className)}
+      className={cx("vds-stack", className)}
       data-gap={gap}
       data-direction={direction}
       data-align={align}

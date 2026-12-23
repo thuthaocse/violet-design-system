@@ -1,7 +1,7 @@
-# lilac-design-system
+# violet-design-system
 
 A React design system where every surface uses a gradient and the whole palette, in dark and
-light themes, comes from one base color. The default base is Lilac `#6B49E9`.
+light themes, comes from one base color. The default base is Violet `#6B49E9`.
 
 - Spec: [`docs/PRD.md`](docs/PRD.md)
 - Visual reference: [`docs/design/mockup-a.html`](docs/design/mockup-a.html)
@@ -11,9 +11,9 @@ light themes, comes from one base color. The default base is Lilac `#6B49E9`.
 
 | Package | What it is |
 |---|---|
-| `violet-tokens` | OKLCH color engine, contrast solver, CSS writer and `lilac-tokens` CLI |
+| `violet-tokens` | OKLCH color engine, contrast solver, CSS writer and `violet-tokens` CLI |
 | `violet-kit` | React components, theme runtime and the prebuilt `styles.css` ([guide](docs/components.md)) |
-| `@lilac/config-ts`, `@lilac/config-eslint` | Shared TypeScript and ESLint config |
+| `@violet/config-ts`, `@violet/config-eslint` | Shared TypeScript and ESLint config |
 
 ## Commands
 
@@ -28,7 +28,7 @@ pnpm changeset
 
 ## Example apps
 
-- [`apps/examples/vite`](apps/examples/vite): color from `lilac.config.json` ([guide](docs/frameworks/vite.md))
+- [`apps/examples/vite`](apps/examples/vite): color from `violet.config.json` ([guide](docs/frameworks/vite.md))
 - [`apps/examples/next`](apps/examples/next): color from `<ThemeProvider primary>` ([guide](docs/frameworks/next.md))
 - `pnpm turbo run smoke` installs the packed tarballs into fresh copies of both, builds them and
   checks recoloring, theme switching and first paint in a browser.

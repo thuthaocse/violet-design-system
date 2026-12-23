@@ -1,1 +1,1 @@
-export { default } from "@lilac/config-eslint";
+export { default } from "@violet/config-eslint";

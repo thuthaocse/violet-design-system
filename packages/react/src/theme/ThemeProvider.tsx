@@ -27,7 +27,7 @@ export interface ThemeProviderProps {
   children?: ReactNode;
   /**
    * One base color; every color role is generated from it. Omit it to keep the prebuilt
-   * default Lilac palette from `violet-kit/styles.css`.
+   * default Violet palette from `violet-kit/styles.css`.
    */
   primary?: string;
   /** Theme used until the person picks one. Defaults to `system`. */
@@ -75,7 +75,7 @@ export function ThemeProvider({ children, primary, defaultTheme = "system", stor
 
   return (
     <ThemeContext.Provider value={value}>
-      {css && <style nonce={nonce} data-lds-theme="" dangerouslySetInnerHTML={{ __html: css }} />}
+      {css && <style nonce={nonce} data-vds-theme="" dangerouslySetInnerHTML={{ __html: css }} />}
       {children}
     </ThemeContext.Provider>
   );

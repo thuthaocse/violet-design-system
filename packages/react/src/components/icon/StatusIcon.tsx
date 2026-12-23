@@ -12,7 +12,7 @@ const PATHS: Record<StatusIntent, string> = {
 /** Decorative icon for a status intent. Status is never color alone: pair it with a title. */
 export function StatusIcon({ intent }: { intent: StatusIntent }) {
   return (
-    <svg className="lds-status-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg className="vds-status-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d={PATHS[intent]} />
     </svg>
   );

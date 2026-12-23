@@ -13,9 +13,9 @@ export interface LoaderProps {
 /** Spinner with a status message, for short waits whose layout is unknown. */
 export function Loader({ label = "Loading…", hideLabel = false, className }: LoaderProps) {
   return (
-    <span role="status" className={cx("lds-loader", className)}>
+    <span role="status" className={cx("vds-loader", className)}>
       <Spinner />
-      <span className={hideLabel ? "lds-visually-hidden" : "lds-loader__label"}>{label}</span>
+      <span className={hideLabel ? "vds-visually-hidden" : "vds-loader__label"}>{label}</span>
     </span>
   );
 }
@@ -37,7 +37,7 @@ export function Skeleton({ width, height, shape = "rect", className, style, ...r
     <span
       {...rest}
       aria-hidden="true"
-      className={cx("lds-skeleton", className)}
+      className={cx("vds-skeleton", className)}
       data-shape={shape}
       style={{ inlineSize: width, blockSize: height, ...style }}
     />

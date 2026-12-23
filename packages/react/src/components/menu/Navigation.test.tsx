@@ -168,7 +168,7 @@ describe("Popover", () => {
     render(
       <DialogTrigger>
         <Button intent="secondary">Brand color</Button>
-        <Popover title="Brand color">Your exact input stays in --lds-brand.</Popover>
+        <Popover title="Brand color">Your exact input stays in --vds-brand.</Popover>
       </DialogTrigger>,
     );
     await userEvent.click(screen.getByRole("button", { name: "Brand color" }));

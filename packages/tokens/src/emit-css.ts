@@ -3,10 +3,10 @@ import type { Theme } from "./generate-palette.js";
 import { primaryRoles, statusRoles, type Roles } from "./roles.js";
 
 export const DEFAULT_PRIMARY = "#6B49E9";
-export const DEFAULT_PRIMARY_NAME = "lilac";
+export const DEFAULT_PRIMARY_NAME = "violet";
 
 export interface EmitCssOptions {
-  /** Named primaries, e.g. `{ lilac: "#6B49E9", blue: "#0000FF" }`. Each gets `data-primary` blocks. */
+  /** Named primaries, e.g. `{ violet: "#6B49E9", blue: "#0000FF" }`. Each gets `data-primary` blocks. */
   primaries?: Record<string, string>;
   /** Which entry of `primaries` the unscoped `:root` uses. Defaults to the first one. */
   defaultPrimary?: string;
@@ -15,7 +15,7 @@ export interface EmitCssOptions {
 const NAME_RE = /^[a-z][a-z0-9-]*$/;
 
 function block(selector: string, roles: Roles, colorScheme?: Theme, indent = ""): string {
-  const lines = Object.entries(roles).map(([name, value]) => `${indent}  --lds-${name}: ${value};`);
+  const lines = Object.entries(roles).map(([name, value]) => `${indent}  --vds-${name}: ${value};`);
   if (colorScheme) lines.unshift(`${indent}  color-scheme: ${colorScheme};`);
   return `${indent}${selector} {\n${lines.join("\n")}\n${indent}}`;
 }
@@ -27,7 +27,7 @@ function block(selector: string, roles: Roles, colorScheme?: Theme, indent = "")
  *   `:root:not([data-theme])` follows `prefers-color-scheme: light`.
  * - `[data-theme="…"][data-primary="<name>"]` — a subtree recolored to a named primary; set both
  *   attributes on the same element. `:root[data-primary="<name>"]` recolors the page.
- * - Status roles live in the theme blocks; primary-derived roles (including `--lds-brand`, the
+ * - Status roles live in the theme blocks; primary-derived roles (including `--vds-brand`, the
  *   input color unchanged) live in every block.
  */
 export function emitCss(options: EmitCssOptions = {}): string {

@@ -4,7 +4,7 @@ export type ResolvedTheme = "light" | "dark";
 export type ThemeStorage = "local" | "cookie";
 
 /** localStorage key and cookie name that hold an explicit choice. */
-export const THEME_STORAGE_KEY = "lds-theme";
+export const THEME_STORAGE_KEY = "vds-theme";
 
 const isExplicit = (value: unknown): value is ResolvedTheme => value === "light" || value === "dark";
 

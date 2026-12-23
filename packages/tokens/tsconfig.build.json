@@ -1,5 +1,5 @@
 {
-  "extends": "@lilac/config-ts/library.json",
+  "extends": "@violet/config-ts/library.json",
   "compilerOptions": {
     "noEmit": false,
     "outDir": "dist",

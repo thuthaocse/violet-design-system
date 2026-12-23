@@ -23,11 +23,11 @@ export interface InputProps extends TextFieldBaseProps {
 /** Single-line text field with a visible label, help text and an error that says how to fix it. */
 export function Input({ label, description, errorMessage, startIcon, endSlot, placeholder, className, ...rest }: InputProps) {
   return (
-    <TextField {...rest} className={cx("lds-field", className)}>
+    <TextField {...rest} className={cx("vds-field", className)}>
       <FieldParts label={label} description={description} errorMessage={errorMessage}>
-        <div className="lds-control">
+        <div className="vds-control">
           {startIcon}
-          <AriaInput className="lds-control__input" {...(placeholder === undefined ? {} : { placeholder })} />
+          <AriaInput className="vds-control__input" {...(placeholder === undefined ? {} : { placeholder })} />
           {endSlot}
         </div>
       </FieldParts>
@@ -50,13 +50,13 @@ export function Textarea({ label, description, errorMessage, placeholder, rows =
         setUncontrolledLength(value.length);
         onChange?.(value);
       }}
-      className={cx("lds-field", className)}
+      className={cx("vds-field", className)}
     >
       <FieldParts label={label} description={description} errorMessage={errorMessage}>
-        <div className="lds-control" data-multiline="">
-          <AriaTextArea className="lds-control__input" {...(placeholder === undefined ? {} : { placeholder })} rows={rows} />
+        <div className="vds-control" data-multiline="">
+          <AriaTextArea className="vds-control__input" {...(placeholder === undefined ? {} : { placeholder })} rows={rows} />
           {rest.maxLength !== undefined && (
-            <span className="lds-control__count">
+            <span className="vds-control__count">
               {length} / {rest.maxLength}
             </span>
           )}

@@ -8,6 +8,6 @@ css.escape ??= (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, (char) => `\\
 afterEach(() => {
   cleanup();
   localStorage.clear();
-  document.cookie = "lds-theme=; Path=/; Max-Age=0";
+  document.cookie = "vds-theme=; Path=/; Max-Age=0";
   document.documentElement.removeAttribute("data-theme");
 });

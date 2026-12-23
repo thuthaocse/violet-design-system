@@ -16,7 +16,7 @@ const panel = (placement: "start" | "end") => (
     placement={placement}
     footer={({ close }) => (
       <>
-        <Button intent="secondary" variant="plain" onPress={close}>Reset to Lilac</Button>
+        <Button intent="secondary" variant="plain" onPress={close}>Reset to Violet</Button>
         <Button onPress={close}>Save theme</Button>
       </>
     )}

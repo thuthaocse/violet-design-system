@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 
 /**
  * Shared flat config for every package and app in the monorepo.
- * Usage in a workspace: `export { default } from "@lilac/config-eslint";`
+ * Usage in a workspace: `export { default } from "@violet/config-eslint";`
  */
 export default tseslint.config(
   {

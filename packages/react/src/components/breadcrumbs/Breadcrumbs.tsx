@@ -17,8 +17,8 @@ export interface BreadcrumbsProps<T extends object> extends Omit<AriaBreadcrumbs
 /** Where you are. The last item is the current page and is not a link. */
 export function Breadcrumbs<T extends object>({ label = "Breadcrumb", className, ...rest }: BreadcrumbsProps<T>) {
   return (
-    <nav aria-label={label} className={cx("lds-breadcrumbs", className)}>
-      <AriaBreadcrumbs {...rest} className="lds-breadcrumbs__list" />
+    <nav aria-label={label} className={cx("vds-breadcrumbs", className)}>
+      <AriaBreadcrumbs {...rest} className="vds-breadcrumbs__list" />
     </nav>
   );
 }
@@ -31,16 +31,16 @@ export interface BreadcrumbProps extends Omit<AriaBreadcrumbProps, "className" |
 
 export function Breadcrumb({ href, children, ...rest }: BreadcrumbProps) {
   return (
-    <AriaBreadcrumb {...rest} className="lds-breadcrumbs__item">
+    <AriaBreadcrumb {...rest} className="vds-breadcrumbs__item">
       {({ isCurrent }) =>
         isCurrent ? (
-          <span className="lds-breadcrumbs__current" aria-current="page">{children}</span>
+          <span className="vds-breadcrumbs__current" aria-current="page">{children}</span>
         ) : (
           <>
-            <Link className="lds-breadcrumbs__link" {...(href === undefined ? {} : { href })}>
+            <Link className="vds-breadcrumbs__link" {...(href === undefined ? {} : { href })}>
               {children}
             </Link>
-            <svg className="lds-breadcrumbs__separator" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <svg className="vds-breadcrumbs__separator" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="m9 18 6-6-6-6" />
             </svg>
           </>

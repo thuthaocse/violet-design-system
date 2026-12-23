@@ -13,7 +13,7 @@ import {
   type Theme,
 } from "../src/index.js";
 
-/** The plan's matrix: Lilac (default), Orchid (light base), Blue (out-of-gamut-adjacent), and edge cases. */
+/** The plan's matrix: Violet (default), Orchid (light base), Blue (out-of-gamut-adjacent), and edge cases. */
 const BASES = ["#6B49E9", "#C8A2C8", "#0000FF", "#FFFF00", "#808080", "#767676", "#000000"] as const;
 const NAME = "sample";
 
@@ -21,7 +21,7 @@ function declarations(css: string, selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
   if (start < 0) throw new Error(`No block for ${selector}`);
   const body = css.slice(start + selector.length + 2, css.indexOf("}", start));
-  return Object.fromEntries([...body.matchAll(/--lds-([\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2]]));
+  return Object.fromEntries([...body.matchAll(/--vds-([\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2]]));
 }
 
 const hexes = (value: string | undefined) => value?.match(/#[0-9A-F]{6}\b/g) ?? [];
@@ -84,7 +84,7 @@ describe.each(BASES)("primary %s", (base) => {
       }
     });
 
-    it("emits --lds-brand equal to the input in every block", () => {
+    it("emits --vds-brand equal to the input in every block", () => {
       for (const roles of blocks) expect(roles.brand).toBe(base);
     });
 
@@ -100,7 +100,7 @@ describe.each(BASES)("primary %s", (base) => {
 });
 
 describe("step 9 pinning", () => {
-  it.each(["#6B49E9", "#0000FF"])("uses %s itself as --lds-primary when it fits the table", (base) => {
+  it.each(["#6B49E9", "#0000FF"])("uses %s itself as --vds-primary when it fits the table", (base) => {
     const css = emitCss({ primaries: { [NAME]: base } });
     for (const theme of THEMES) for (const roles of blocksFor(css, theme)) expect(roles.primary).toBe(base);
   });
@@ -114,7 +114,7 @@ describe("step 9 pinning", () => {
   });
 });
 
-describe("Lilac reference from docs/design/mockup-a.html", () => {
+describe("Violet reference from docs/design/mockup-a.html", () => {
   it("matches the restyled stops #5E42E2 → #6B49E9 → #8058EE within one byte per channel", () => {
     const roles = declarations(emitCss(), ':root, [data-theme="dark"]');
     const stops = hexes(roles["gradient-primary"]);

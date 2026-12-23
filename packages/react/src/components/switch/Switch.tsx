@@ -11,9 +11,9 @@ export interface SwitchProps extends Omit<AriaSwitchProps, "children" | "classNa
 /** For a setting that applies at once. */
 export function Switch({ children, className, ...rest }: SwitchProps) {
   return (
-    <AriaSwitch {...rest} className={cx("lds-switch", className)}>
-      <span className="lds-switch__track" aria-hidden="true" />
-      <span className="lds-switch__label">{children}</span>
+    <AriaSwitch {...rest} className={cx("vds-switch", className)}>
+      <span className="vds-switch__track" aria-hidden="true" />
+      <span className="vds-switch__label">{children}</span>
     </AriaSwitch>
   );
 }

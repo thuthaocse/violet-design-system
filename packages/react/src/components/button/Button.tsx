@@ -42,13 +42,13 @@ export function Button({
     <AriaButton
       {...rest}
       isPending={loading}
-      className={cx("lds-button", className)}
+      className={cx("vds-button", className)}
       data-intent={intent}
       data-variant={variant}
       data-size={size}
     >
       {loading ? <Spinner /> : startIcon}
-      <span className="lds-button__label">{children}</span>
+      <span className="vds-button__label">{children}</span>
       {endIcon}
     </AriaButton>
   );
@@ -77,7 +77,7 @@ export function IconButton({
     <AriaButton
       {...rest}
       isPending={loading}
-      className={cx("lds-button", className)}
+      className={cx("vds-button", className)}
       data-icon-only=""
       data-intent={intent}
       data-variant={variant}

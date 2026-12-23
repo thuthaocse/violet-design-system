@@ -10,7 +10,7 @@ export default defineConfig({
   // Locally use the installed Chrome; CI installs Playwright's Chromium.
   use: process.env.CI ? {} : { channel: "chrome" },
   projects: [
-    // `primary` is what each app configures: lilac.config.json (Vite) and <ThemeProvider primary> (Next).
+    // `primary` is what each app configures: violet.config.json (Vite) and <ThemeProvider primary> (Next).
     { name: "vite", use: { baseURL: VITE }, metadata: { primary: "#0F766E" } },
     { name: "next", use: { baseURL: NEXT }, metadata: { primary: "#E11D48" } },
   ],

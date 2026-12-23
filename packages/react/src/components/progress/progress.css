@@ -1,18 +1,18 @@
-.lds-progress { display: flex; flex-direction: column; gap: var(--lds-space-2); min-inline-size: 0; }
-.lds-progress__head { display: flex; justify-content: space-between; gap: var(--lds-space-3); font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); color: var(--lds-text); }
-.lds-progress__value { color: var(--lds-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lds-progress__track {
-  position: relative; block-size: 8px; overflow: hidden; border-radius: var(--lds-radius-pill);
-  background-color: var(--lds-surface-3); background-image: var(--lds-gradient-button-hover);
+.vds-progress { display: flex; flex-direction: column; gap: var(--vds-space-2); min-inline-size: 0; }
+.vds-progress__head { display: flex; justify-content: space-between; gap: var(--vds-space-3); font-size: var(--vds-text-sm); line-height: var(--vds-leading-sm); color: var(--vds-text); }
+.vds-progress__value { color: var(--vds-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vds-progress__track {
+  position: relative; block-size: 8px; overflow: hidden; border-radius: var(--vds-radius-pill);
+  background-color: var(--vds-surface-3); background-image: var(--vds-gradient-button-hover);
 }
-.lds-progress__fill {
-  block-size: 100%; border-radius: var(--lds-radius-pill);
+.vds-progress__fill {
+  block-size: 100%; border-radius: var(--vds-radius-pill);
   background-color: var(--i-solid); background-image: linear-gradient(90deg, var(--i-solid), var(--i-solid-hover));
 }
-.lds-progress:not([aria-valuenow]) .lds-progress__fill { inline-size: 40%; }
+.vds-progress:not([aria-valuenow]) .vds-progress__fill { inline-size: 40%; }
 @media (prefers-reduced-motion: no-preference) {
-  .lds-progress:not([aria-valuenow]) .lds-progress__fill { animation: lds-progress-sweep 1.4s var(--lds-ease) infinite; }
+  .vds-progress:not([aria-valuenow]) .vds-progress__fill { animation: vds-progress-sweep 1.4s var(--vds-ease) infinite; }
 }
-@keyframes lds-progress-sweep { from { translate: -100% 0; } to { translate: 250% 0; } }
-.lds-progress__description { margin: 0; font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); color: var(--lds-muted); }
-.lds-progress[data-intent="danger"] .lds-progress__description { color: var(--lds-danger-text); }
+@keyframes vds-progress-sweep { from { translate: -100% 0; } to { translate: 250% 0; } }
+.vds-progress__description { margin: 0; font-size: var(--vds-text-sm); line-height: var(--vds-leading-sm); color: var(--vds-muted); }
+.vds-progress[data-intent="danger"] .vds-progress__description { color: var(--vds-danger-text); }

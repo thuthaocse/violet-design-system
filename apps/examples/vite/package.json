@@ -1,11 +1,11 @@
 {
-  "name": "@lilac/example-vite",
+  "name": "@violet/example-vite",
   "private": true,
   "type": "module",
   "scripts": {
-    "theme": "lilac-tokens --out src/theme.css",
-    "dev": "lilac-tokens --out src/theme.css && vite",
-    "build": "lilac-tokens --out src/theme.css && vite build",
+    "theme": "violet-tokens --out src/theme.css",
+    "dev": "violet-tokens --out src/theme.css && vite",
+    "build": "violet-tokens --out src/theme.css && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

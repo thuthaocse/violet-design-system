@@ -1,12 +1,12 @@
-.lds-card {
-  display: flex; flex-direction: column; gap: var(--lds-space-3); min-inline-size: 0;
-  padding: var(--lds-space-5); color: var(--lds-text); text-decoration: none;
-  border: var(--lds-border-width) solid var(--lds-line); border-radius: var(--lds-radius-lg);
-  background-color: var(--lds-surface); background-image: var(--lds-gradient-surface);
+.vds-card {
+  display: flex; flex-direction: column; gap: var(--vds-space-3); min-inline-size: 0;
+  padding: var(--vds-space-5); color: var(--vds-text); text-decoration: none;
+  border: var(--vds-border-width) solid var(--vds-line); border-radius: var(--vds-radius-lg);
+  background-color: var(--vds-surface); background-image: var(--vds-gradient-surface);
 }
-.lds-card[data-elevation="raised"] { box-shadow: var(--lds-shadow-2); }
-.lds-card[data-interactive]:hover { border-color: var(--lds-primary-text); }
-.lds-card[data-interactive]:focus-visible { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+.vds-card[data-elevation="raised"] { box-shadow: var(--vds-shadow-2); }
+.vds-card[data-interactive]:hover { border-color: var(--vds-primary-text); }
+.vds-card[data-interactive]:focus-visible { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
 @media (prefers-reduced-motion: no-preference) {
-  .lds-card[data-interactive] { transition: border-color var(--lds-duration-fast) var(--lds-ease); }
+  .vds-card[data-interactive] { transition: border-color var(--vds-duration-fast) var(--vds-ease); }
 }

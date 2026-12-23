@@ -1,15 +1,15 @@
 # Overview
 
-Lilac is a React design system where every surface — buttons, page background, rail, surfaces,
+Violet is a React design system where every surface — buttons, page background, rail, surfaces,
 fields, accents — is a gradient, and text is always solid. Dark and light themes are both
-first-class. One config value, `primary` (default Lilac `#6B49E9`), derives the whole palette.
+first-class. One config value, `primary` (default Violet `#6B49E9`), derives the whole palette.
 
 ## Packages
 
 | Package | Status | Purpose |
 | --- | --- | --- |
-| `@lilac/config-ts` | ready (private) | Shared tsconfig bases |
-| `@lilac/config-eslint` | ready (private) | Shared ESLint flat config |
+| `@violet/config-ts` | ready (private) | Shared tsconfig bases |
+| `@violet/config-eslint` | ready (private) | Shared ESLint flat config |
 | `violet-tokens` | ready (unpublished) | Color engine, contrast solver, CSS writer, CLI |
 | `violet-kit` | theme runtime + all M1–M5 components; `0.1.0-beta` prepared | React components and theme runtime |
 

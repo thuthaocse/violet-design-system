@@ -28,7 +28,7 @@ function ThemeSettings() {
             title="Theme settings"
             footer={({ close }) => (
               <>
-                <Button intent="secondary" variant="plain" onPress={() => setPrimary("#6B49E9")}>Reset to Lilac</Button>
+                <Button intent="secondary" variant="plain" onPress={() => setPrimary("#6B49E9")}>Reset to Violet</Button>
                 <Button isDisabled={!valid} onPress={() => { close(); toast({ title: "Theme saved", description: `${primary}, ${String(theme)} theme.`, intent: "success" }); }}>
                   Save theme
                 </Button>
@@ -38,7 +38,7 @@ function ThemeSettings() {
             <Input label="Primary color" value={primary} onChange={setPrimary} isInvalid={!valid}
               errorMessage="Use 6 hex digits, like #6B49E9." description="One hex color. Scales, gradients and text colors follow it." />
             <Stack gap={2}>
-              <span className="lds-field__label" id="theme-label">Theme</span>
+              <span className="vds-field__label" id="theme-label">Theme</span>
               <SegmentedControl aria-labelledby="theme-label" value={theme} onChange={setTheme}>
                 <SegmentedItem id="light">Light</SegmentedItem>
                 <SegmentedItem id="dark">Dark</SegmentedItem>

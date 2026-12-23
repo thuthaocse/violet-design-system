@@ -1,7 +1,7 @@
 {
   "name": "violet-kit",
   "version": "0.1.0",
-  "description": "Gradient React components for the Lilac design system, recolored from one base color",
+  "description": "Gradient React components for the Violet design system, recolored from one base color",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -39,8 +39,8 @@
     "react-aria-components": "^1.23.0"
   },
   "devDependencies": {
-    "@lilac/config-eslint": "workspace:*",
-    "@lilac/config-ts": "workspace:*",
+    "@violet/config-eslint": "workspace:*",
+    "@violet/config-ts": "workspace:*",
     "@playwright/test": "^1.49.1",
     "@storybook/react-vite": "^11.1.0",
     "@testing-library/dom": "^10.4.0",

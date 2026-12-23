@@ -1,22 +1,22 @@
 # Tokens
 
-All custom properties use the `--lds-` prefix. Components consume roles, never raw colors.
+All custom properties use the `--vds-` prefix. Components consume roles, never raw colors.
 
-## Reference values (Lilac, from `docs/design/mockup-a.html`)
+## Reference values (Violet, from `docs/design/mockup-a.html`)
 
 | Token | Dark value |
 | --- | --- |
-| `--lds-brand` / default primary | `#6B49E9` |
-| `--lds-gradient-primary` | `linear-gradient(180deg, #5E42E2, #6B49E9 45%, #865FF5)` |
-| `--lds-bg` | `#1F1E1D` |
-| `--lds-surface`, `--lds-field` | `#262624` |
-| `--lds-surface-2` | `#2F2E2C` |
-| `--lds-line` | `#3A3936` |
+| `--vds-brand` / default primary | `#6B49E9` |
+| `--vds-gradient-primary` | `linear-gradient(180deg, #5E42E2, #6B49E9 45%, #865FF5)` |
+| `--vds-bg` | `#1F1E1D` |
+| `--vds-surface`, `--vds-field` | `#262624` |
+| `--vds-surface-2` | `#2F2E2C` |
+| `--vds-line` | `#3A3936` |
 | selected / focus border | `#B79CF0` |
 
-The contrast solver may move an outer stop so `on-primary` keeps ≥ 4.6:1; for Lilac the bottom stop
+The contrast solver may move an outer stop so `on-primary` keeps ≥ 4.6:1; for Violet the bottom stop
 becomes `#8058EE` in the mockup and `#7F58EE` from `violet-tokens` (one byte of rounding apart, see
-`docs/design/contrast-report.txt`). `--lds-brand` always keeps the input.
+`docs/design/contrast-report.txt`). `--vds-brand` always keeps the input.
 
 ## Palette
 
@@ -64,7 +64,7 @@ order holds. Hover and active shift the solid 0.035 / 0.07 L away from the text,
 
 Intent gradients have three stops, `linear-gradient(180deg, top, solid 45%, bottom)`: top is
 0.027 L darker and turned −3° in hue, bottom 0.065 L lighter, 6% less chromatic and turned +4.5°.
-The turn is small on purpose: the base keeps its hue family (lilac never drifts to pink).
+The turn is small on purpose: the base keeps its hue family (violet never drifts to pink).
 Neutral gradients mix 6–10% primary. Every gradient has a solid fallback role.
 
 ## CSS output
@@ -81,7 +81,7 @@ Neutral gradients mix 6–10% primary. Every gradient has a solid fallback role.
 Everything sits in `@layer lds.tokens`. CLI:
 
 ```sh
-npx lilac-tokens --primary "#6B49E9" --name lilac --out theme.css   # stdout without --out
+npx violet-tokens --primary "#6B49E9" --name violet --out theme.css   # stdout without --out
 ```
 
 ## Scale

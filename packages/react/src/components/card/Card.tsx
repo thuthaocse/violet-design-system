@@ -17,7 +17,7 @@ export function Card({ as, elevation = "flat", href, className, ...rest }: CardP
     <Component
       {...rest}
       href={href}
-      className={cx("lds-card", className)}
+      className={cx("vds-card", className)}
       data-elevation={elevation}
       data-interactive={href ? "" : undefined}
     />

@@ -20,12 +20,12 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 /** An inline message tied to the page. */
 export function Alert({ intent = "info", title, children, actions, onDismiss, className, ...rest }: AlertProps) {
   return (
-    <div {...rest} role={intent === "danger" ? "alert" : "status"} className={cx("lds-alert", className)} data-intent={intent}>
+    <div {...rest} role={intent === "danger" ? "alert" : "status"} className={cx("vds-alert", className)} data-intent={intent}>
       <StatusIcon intent={intent} />
-      <div className="lds-alert__body">
-        <p className="lds-alert__title">{title}</p>
-        {children && <div className="lds-alert__text">{children}</div>}
-        {actions && <div className="lds-alert__actions">{actions}</div>}
+      <div className="vds-alert__body">
+        <p className="vds-alert__title">{title}</p>
+        {children && <div className="vds-alert__text">{children}</div>}
+        {actions && <div className="vds-alert__actions">{actions}</div>}
       </div>
       {onDismiss && (
         <IconButton aria-label="Dismiss" variant="plain" size="sm" onPress={onDismiss}>

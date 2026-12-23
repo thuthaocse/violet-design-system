@@ -1,4 +1,4 @@
-# PRD: Lilac gradient design system (`lilac-design-system`)
+# PRD: Violet gradient design system (`violet-design-system`)
 
 Source: the approved plan from the Violet session (22 Dec 2026), plus the approved visual mockup
 `mockup-a.html` (copy it into this repo as `docs/design/mockup-a.html`; it is the design reference
@@ -11,11 +11,11 @@ first-class themes. The whole palette derives from one configurable base color. 
 AGENTS.md, rules, skills and docs that keep it clean.
 
 ## Approved visual direction (from the mockup)
-- Default primary (Lilac): `#6B49E9`. Sample recolors: Orchid `#C8A2C8`, Blue `#0000FF`.
+- Default primary (Violet): `#6B49E9`. Sample recolors: Orchid `#C8A2C8`, Blue `#0000FF`.
 - Primary gradient: vertical (180deg), darker top → base at 45% → lighter bottom. Reference stops for
-  Lilac: `#5E42E2` → `#6B49E9` → `#865FF5`; the contrast solver may move an outer stop (Lilac bottom
+  Violet: `#5E42E2` → `#6B49E9` → `#865FF5`; the contrast solver may move an outer stop (Violet bottom
   becomes `#8058EE` so white text keeps ≥ 4.5:1).
-- Solid primary elements carry `--lds-shadow-primary`: 1 px inner top highlight + soft glow below in
+- Solid primary elements carry `--vds-shadow-primary`: 1 px inner top highlight + soft glow below in
   the primary hue. Outlined, plain and disabled buttons have no glow.
 - Dark neutrals are warm gray: bg `#1F1E1D`, surface/field `#262624`, surface-2 `#2F2E2C`,
   line `#3A3936`. Light neutrals use the same hue at low chroma.
@@ -30,7 +30,7 @@ AGENTS.md, rules, skills and docs that keep it clean.
 ## Requirements
 1. Gradients on buttons, backgrounds and accent elements; every gradient has a solid
    `background-color` fallback; text never a gradient.
-2. Default base color = Lilac `#6B49E9`.
+2. Default base color = Violet `#6B49E9`.
 3. One config value (`primary`) derives the 12-step scale per theme, intent states, gradients,
    shadows and the on-color for text.
 4. Dark and light themes; switching changes backgrounds and gradients too.
@@ -42,7 +42,7 @@ AGENTS.md, rules, skills and docs that keep it clean.
 - Contrast beats exact brand reproduction, in both themes, for any sRGB X:
   text on step 1–2 ≥ 4.5:1 (3:1 large); `on-primary` on every primary gradient stop (rest, hover,
   active) ≥ 4.5:1 (generator target 4.6); focus ring vs background ≥ 3:1.
-- X is always emitted unchanged as `--lds-brand` (non-text use only). Step 9 / `--lds-primary` = X
+- X is always emitted unchanged as `--vds-brand` (non-text use only). Step 9 / `--vds-primary` = X
   only when X passes the rule.
 - Changing only `primary` changes every primary-derived var and nothing else.
 - Toggling `data-theme` on `<html>` swaps page gradient, surfaces and button gradients without
@@ -50,7 +50,7 @@ AGENTS.md, rules, skills and docs that keep it clean.
 - Explicit theme choice persists across reloads; SSR pages paint the chosen theme first, no flash.
 - Every component that paints a background has a solid fallback under its gradient.
 - Clean Vite app and clean Next.js app: install, import CSS, set primary via one config → recolored.
-- ESM with `exports` + types, `sideEffects: ["*.css"]`, no hashed class names (prefix `lds-`).
+- ESM with `exports` + types, `sideEffects: ["*.css"]`, no hashed class names (prefix `vds-`).
 - Publishing only from CI via Changesets, with an `NPM_TOKEN` repository secret (provenance once the repository is public).
 
 ## Architecture
@@ -60,7 +60,7 @@ AGENTS.md, rules, skills and docs that keep it clean.
   hue; status colors via fixed seeds.
 - **Contrast solver**: `on-primary` = black if Y(X) ≥ 0.179 else white; move any stop that misses
   4.6:1 away from the text color in OKLCH L, keeping hue, clipping chroma, preserving stop order.
-- **Roles** (prefix `--lds-`): `brand`, `primary`, `-hover`, `-active`, `-focus`, `-subtle-bg`,
+- **Roles** (prefix `--vds-`): `brand`, `primary`, `-hover`, `-active`, `-focus`, `-subtle-bg`,
   `-border`, `-text`, `on-primary`; app roles `bg`, `rail`, `surface`, `surface-2..4`, `field`,
   `text`, `muted`, `line`, `line-strong`, `code`, `selected-bg`, `focus-halo`, `inverse`,
   `on-inverse`, `backdrop`; shadows `shadow-1`, `shadow-2`, `shadow-primary(-hover)`,
@@ -70,10 +70,10 @@ AGENTS.md, rules, skills and docs that keep it clean.
   `-info/-success/-warning/-danger` (+ subtle); neutral gradients mix 6–10% primary.
 - **Output CSS**: `:root,[data-theme=dark]{color-scheme:dark;…}`, `[data-theme=light]{…}`,
   `@media (prefers-color-scheme: light){:root:not([data-theme]){…}}`; scoped themes on any subtree.
-- **Ways to set primary** (same pure function): zero-config `styles.css` (default Lilac, prebuilt);
-  `lilac.config.json` + `npx <pkg> theme` CLI writing `theme.css`; runtime
+- **Ways to set primary** (same pure function): zero-config `styles.css` (default Violet, prebuilt);
+  `violet.config.json` + `npx <pkg> theme` CLI writing `theme.css`; runtime
   `<ThemeProvider primary theme="system|light|dark">` rendering an inline `<style>` (SSR-safe).
-- **Persistence**: `useTheme().setTheme()` sets/removes `data-theme`, stores `lds-theme` in
+- **Persistence**: `useTheme().setTheme()` sets/removes `data-theme`, stores `vds-theme` in
   localStorage; `<ThemeScript />` / `themeScript` blocking head script (static, CSP hash documented);
   `storage="cookie"` + `getThemeFromCookie()` option.
 - **Styling**: plain CSS + custom properties in `@layer lds.reset, lds.tokens, lds.components`;
@@ -98,8 +98,8 @@ apps/storybook   apps/examples/{vite,next}
 .changeset/  .github/workflows/{ci.yml,release.yml}  turbo.json  pnpm-workspace.yaml
 ```
 AGENTS.md invariants: roles only in components (Stylelint bans hex/rgb/hsl in `packages/react`);
-fallback under every gradient; text never gradient; never text on `--lds-brand`; public API change
-needs a changeset; class prefix `lds-`, no hashing. Component definition of done: story in both
+fallback under every gradient; text never gradient; never text on `--vds-brand`; public API change
+needs a changeset; class prefix `vds-`, no hashing. Component definition of done: story in both
 themes × 3 sample primaries, axe test, keyboard test, docs entry, changeset.
 
 ## Milestones
@@ -113,10 +113,10 @@ so the next release is `0.1.0-beta.0`; `1.0.0` waits for feedback on the beta. A
    LICENSE (MIT).
 2. **Color engine**: generatePalette, contrast solver, roles, gradients, shadows, CSS writer, CLI.
    Matrix tests: bases `#6B49E9 #C8A2C8 #0000FF #FFFF00 #808080 #767676 #000000` × 2 themes —
-   determinism, gamut, monotonic lightness, contrast (incl. hover/active stops), `--lds-brand` exact.
+   determinism, gamut, monotonic lightness, contrast (incl. hover/active stops), `--vds-brand` exact.
 3. **Theme runtime**: default CSS, data-theme + system, ThemeProvider/useTheme/ThemeScript, cookie
    option, scoped themes, Storybook toolbar. Playwright: toggle changes computed `background-image`
-   on `body` and `.lds-button`, fallback present.
+   on `body` and `.vds-button`, fallback present.
 4. **M1 + M2**: Typography, Box/Stack, Icon slot; Button (`intent` primary|info|danger|success|
    secondary, `variant` solid-gradient|outlined|plain, `size` sm|md|lg, `loading`, start/end
    icons), IconButton, Input, Textarea, Checkbox, Radio (incl. cards), Switch, Select, Slider.
@@ -130,8 +130,8 @@ so the next release is `0.1.0-beta.0`; `1.0.0` waits for feedback on the beta. A
 Each component is checked against `docs/design/mockup-a.html` with `design_check`, both themes.
 
 ## Defaults for still-open questions (change before starting if wrong)
-- Package names `violet-kit` + `violet-tokens`, CSS prefix `--lds-` / `.lds-`.
+- Package names `violet-kit` + `violet-tokens`, CSS prefix `--vds-` / `.vds-`.
 - License MIT. React only for now. React Aria Components. Storybook on GitHub Pages.
-- Contrast-first for mid-luminance brands (exact color kept in `--lds-brand`).
+- Contrast-first for mid-luminance brands (exact color kept in `--vds-brand`).
 - Gradient hue direction and light-scale monotonicity follow the mockup's generator (step 9 = base
   only when monotonic and contrast allow).

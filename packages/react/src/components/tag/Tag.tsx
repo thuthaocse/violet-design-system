@@ -22,9 +22,9 @@ export interface TagGroupProps<T extends object> extends Omit<AriaTagGroupProps,
 /** Labels that can be removed (pass `onRemove`) or navigated with arrow keys. */
 export function TagGroup<T extends object>({ label, children, items, className, ...rest }: TagGroupProps<T>) {
   return (
-    <AriaTagGroup {...rest} className={cx("lds-tag-group", className)}>
-      {label && <Label className="lds-field__label">{label}</Label>}
-      <TagList className="lds-tag-group__list" {...(items === undefined ? {} : { items })}>
+    <AriaTagGroup {...rest} className={cx("vds-tag-group", className)}>
+      {label && <Label className="vds-field__label">{label}</Label>}
+      <TagList className="vds-tag-group__list" {...(items === undefined ? {} : { items })}>
         {children}
       </TagList>
     </AriaTagGroup>
@@ -40,12 +40,12 @@ export interface TagProps extends Omit<AriaTagProps, "children" | "className"> {
 export function Tag({ children, textValue, className, ...rest }: TagProps) {
   const text = textValue ?? (typeof children === "string" ? children : undefined);
   return (
-    <AriaTag {...rest} {...(text === undefined ? {} : { textValue: text })} className={cx("lds-tag", className)}>
+    <AriaTag {...rest} {...(text === undefined ? {} : { textValue: text })} className={cx("vds-tag", className)}>
       {({ allowsRemoving }) => (
         <>
-          <span className="lds-tag__label" title={text}>{children}</span>
+          <span className="vds-tag__label" title={text}>{children}</span>
           {allowsRemoving && (
-            <AriaButton slot="remove" className="lds-tag__remove">
+            <AriaButton slot="remove" className="vds-tag__remove">
               <CloseIcon />
             </AriaButton>
           )}

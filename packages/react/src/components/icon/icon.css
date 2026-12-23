@@ -1,11 +1,11 @@
-.lds-icon { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; }
-.lds-icon[data-size="sm"] { inline-size: var(--lds-icon-sm); block-size: var(--lds-icon-sm); }
-.lds-icon[data-size="lg"] { inline-size: var(--lds-icon-lg); block-size: var(--lds-icon-lg); }
+.vds-icon { inline-size: var(--vds-icon-md); block-size: var(--vds-icon-md); flex: none; }
+.vds-icon[data-size="sm"] { inline-size: var(--vds-icon-sm); block-size: var(--vds-icon-sm); }
+.vds-icon[data-size="lg"] { inline-size: var(--vds-icon-lg); block-size: var(--vds-icon-lg); }
 
-.lds-spinner { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; fill: none; stroke: currentcolor; stroke-width: 2.5; stroke-linecap: round; }
-.lds-spinner__track { opacity: 0.3; }
+.vds-spinner { inline-size: var(--vds-icon-md); block-size: var(--vds-icon-md); flex: none; fill: none; stroke: currentcolor; stroke-width: 2.5; stroke-linecap: round; }
+.vds-spinner__track { opacity: 0.3; }
 @media (prefers-reduced-motion: no-preference) {
-  .lds-spinner { animation: lds-spin 800ms linear infinite; }
+  .vds-spinner { animation: vds-spin 800ms linear infinite; }
 }
-@keyframes lds-spin { to { rotate: 360deg; } }
-.lds-status-icon { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes vds-spin { to { rotate: 360deg; } }
+.vds-status-icon { inline-size: var(--vds-icon-md); block-size: var(--vds-icon-md); flex: none; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

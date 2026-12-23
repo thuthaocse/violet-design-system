@@ -17,7 +17,7 @@ export interface IconProps {
 export function Icon({ children, size = "md", label, className }: IconProps) {
   if (!isValidElement(children)) return null;
   const props: Record<string, unknown> = {
-    className: cx("lds-icon", children.props.className, className),
+    className: cx("vds-icon", children.props.className, className),
     "data-size": size,
     focusable: "false",
     ...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true }),

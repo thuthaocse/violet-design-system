@@ -30,8 +30,8 @@ export interface TableProps extends Omit<AriaTableProps, "className"> {
  */
 export function Table({ className, ...rest }: TableProps) {
   return (
-    <div className={cx("lds-table-frame", className)}>
-      <AriaTable {...rest} className="lds-table" />
+    <div className={cx("vds-table-frame", className)}>
+      <AriaTable {...rest} className="vds-table" />
     </div>
   );
 }
@@ -40,10 +40,10 @@ export function Table({ className, ...rest }: TableProps) {
 export function TableHeader<T extends object>({ columns, children, ...rest }: Omit<AriaTableHeaderProps<T>, "className">) {
   const { selectionBehavior, selectionMode } = useTableOptions();
   return (
-    <AriaTableHeader {...rest} className="lds-table__header">
+    <AriaTableHeader {...rest} className="vds-table__header">
       {selectionBehavior === "toggle" && (
-        <AriaColumn className="lds-table__column" data-selection="">
-          {selectionMode === "multiple" ? <Checkbox slot="selection" /> : <span className="lds-visually-hidden">Selection</span>}
+        <AriaColumn className="vds-table__column" data-selection="">
+          {selectionMode === "multiple" ? <Checkbox slot="selection" /> : <span className="vds-visually-hidden">Selection</span>}
         </AriaColumn>
       )}
       <Collection {...(columns === undefined ? {} : { items: columns })}>{children}</Collection>
@@ -59,12 +59,12 @@ export interface ColumnProps extends Omit<AriaColumnProps, "className" | "childr
 
 export function Column({ children, align = "start", ...rest }: ColumnProps) {
   return (
-    <AriaColumn {...rest} className="lds-table__column" data-align={align}>
+    <AriaColumn {...rest} className="vds-table__column" data-align={align}>
       {({ allowsSorting, sortDirection }) => (
-        <span className="lds-table__column-content">
+        <span className="vds-table__column-content">
           {children}
           {allowsSorting && (
-            <svg className="lds-table__sort" data-direction={sortDirection ?? "none"} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <svg className="vds-table__sort" data-direction={sortDirection ?? "none"} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d={sortDirection === "ascending" ? "m7 14 5-5 5 5" : sortDirection === "descending" ? "m7 10 5 5 5-5" : "m7 15 5 5 5-5M7 9l5-5 5 5"} />
             </svg>
           )}
@@ -75,16 +75,16 @@ export function Column({ children, align = "start", ...rest }: ColumnProps) {
 }
 
 export function TableBody<T extends object>(props: Omit<AriaTableBodyProps<T>, "className">) {
-  return <AriaTableBody {...props} className="lds-table__body" />;
+  return <AriaTableBody {...props} className="vds-table__body" />;
 }
 
 /** One row. Adds its selection checkbox when the table allows selection. */
 export function Row<T extends object>({ columns, children, ...rest }: Omit<AriaRowProps<T>, "className">) {
   const { selectionBehavior } = useTableOptions();
   return (
-    <AriaRow {...rest} className="lds-table__row">
+    <AriaRow {...rest} className="vds-table__row">
       {selectionBehavior === "toggle" && (
-        <AriaCell className="lds-table__cell" data-selection="">
+        <AriaCell className="vds-table__cell" data-selection="">
           <Checkbox slot="selection" />
         </AriaCell>
       )}
@@ -98,5 +98,5 @@ export interface CellProps extends Omit<AriaCellProps, "className"> {
 }
 
 export function Cell({ align = "start", ...rest }: CellProps) {
-  return <AriaCell {...rest} className="lds-table__cell" data-align={align} />;
+  return <AriaCell {...rest} className="vds-table__cell" data-align={align} />;
 }

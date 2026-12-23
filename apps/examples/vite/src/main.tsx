@@ -1,5 +1,5 @@
 import "violet-kit/styles.css";
-// Generated from lilac.config.json by `lilac-tokens`; imported after styles.css so its colors win.
+// Generated from violet.config.json by `violet-tokens`; imported after styles.css so its colors win.
 import "./theme.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

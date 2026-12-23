@@ -18,7 +18,7 @@ export function Badge({ intent = "primary", variant = "subtle", dot = true, clas
   return (
     <span
       {...rest}
-      className={cx("lds-badge", className)}
+      className={cx("vds-badge", className)}
       data-intent={intent}
       data-variant={variant}
       data-dot={dot && variant === "subtle" ? "" : undefined}

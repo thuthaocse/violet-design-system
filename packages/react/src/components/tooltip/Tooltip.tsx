@@ -20,8 +20,8 @@ export function Tooltip({ content, children, placement = "top", ...rest }: Toolt
   return (
     <TooltipTrigger {...rest}>
       {children}
-      <AriaTooltip className="lds-tooltip" placement={placement} offset={8}>
-        <OverlayArrow className="lds-tooltip__arrow">
+      <AriaTooltip className="vds-tooltip" placement={placement} offset={8}>
+        <OverlayArrow className="vds-tooltip__arrow">
           <svg width={10} height={6} viewBox="0 0 10 6" aria-hidden="true">
             <path d="M0 0 5 6 10 0z" />
           </svg>

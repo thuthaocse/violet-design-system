@@ -22,17 +22,17 @@ export interface SelectProps<T extends object> extends FieldProps, Omit<AriaSele
 /** Pick one option from a list. Closed it looks like a field; open it lists options on a raised surface. */
 export function Select<T extends object>({ label, description, errorMessage, children, items, className, ...rest }: SelectProps<T>) {
   return (
-    <AriaSelect {...rest} className={cx("lds-field", "lds-select", className)}>
+    <AriaSelect {...rest} className={cx("vds-field", "vds-select", className)}>
       <FieldParts label={label} description={description} errorMessage={errorMessage}>
-        <AriaButton className="lds-control lds-select__trigger">
-          <SelectValue className="lds-select__value" />
+        <AriaButton className="vds-control vds-select__trigger">
+          <SelectValue className="vds-select__value" />
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="m6 9 6 6 6-6" />
           </svg>
         </AriaButton>
       </FieldParts>
-      <Popover className="lds-popover lds-select__popover" offset={6}>
-        <ListBox className="lds-listbox" {...(items === undefined ? {} : { items })}>
+      <Popover className="vds-popover vds-select__popover" offset={6}>
+        <ListBox className="vds-listbox" {...(items === undefined ? {} : { items })}>
           {children}
         </ListBox>
       </Popover>
@@ -47,10 +47,10 @@ export function SelectItem({ children, textValue, ...rest }: SelectItemProps) {
   // Typeahead and the closed trigger need plain text; string children provide it.
   const text = textValue ?? (typeof children === "string" ? children : undefined);
   return (
-    <ListBoxItem {...rest} {...(text === undefined ? {} : { textValue: text })} className="lds-listbox__item">
+    <ListBoxItem {...rest} {...(text === undefined ? {} : { textValue: text })} className="vds-listbox__item">
       {({ isSelected }) => (
         <>
-          <span className="lds-listbox__label">{children}</span>
+          <span className="vds-listbox__label">{children}</span>
           {isSelected && (
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M20 6 9 17l-5-5" />

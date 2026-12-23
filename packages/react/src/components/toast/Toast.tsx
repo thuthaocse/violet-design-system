@@ -36,16 +36,16 @@ export function toast({ timeout, ...content }: ToastOptions): () => void {
 /** Renders the toasts. Put it once near the root; F6 moves focus into it. */
 export function Toaster() {
   return (
-    <ToastRegion queue={queue} className="lds-toast-region">
+    <ToastRegion queue={queue} className="vds-toast-region">
       {({ toast: queued }) => (
-        <AriaToast toast={queued} className="lds-toast" data-intent={queued.content.intent ?? "primary"}>
+        <AriaToast toast={queued} className="vds-toast" data-intent={queued.content.intent ?? "primary"}>
           <StatusIcon intent={queued.content.intent ?? "primary"} />
-          <ToastContent className="lds-toast__content">
-            <Text slot="title" className="lds-toast__title">{queued.content.title}</Text>
-            {queued.content.description && <Text slot="description" className="lds-toast__text">{queued.content.description}</Text>}
+          <ToastContent className="vds-toast__content">
+            <Text slot="title" className="vds-toast__title">{queued.content.title}</Text>
+            {queued.content.description && <Text slot="description" className="vds-toast__text">{queued.content.description}</Text>}
             {queued.content.action && (
               <AriaButton
-                className="lds-button"
+                className="vds-button"
                 data-variant="outlined"
                 data-size="sm"
                 data-intent={queued.content.intent === "danger" ? "danger" : "primary"}

@@ -18,9 +18,9 @@ export interface RadioGroupProps extends FieldProps, Omit<AriaRadioGroupProps, "
 /** One choice out of a few visible options. Arrow keys move between options. */
 export function RadioGroup({ label, description, errorMessage, appearance = "default", children, className, ...rest }: RadioGroupProps) {
   return (
-    <AriaRadioGroup {...rest} className={cx("lds-field", "lds-radio-group", className)} data-appearance={appearance}>
+    <AriaRadioGroup {...rest} className={cx("vds-field", "vds-radio-group", className)} data-appearance={appearance}>
       <FieldParts label={label} description={description} errorMessage={errorMessage}>
-        <div className="lds-radio-group__options">{children}</div>
+        <div className="vds-radio-group__options">{children}</div>
       </FieldParts>
     </AriaRadioGroup>
   );
@@ -33,9 +33,9 @@ export interface RadioProps extends Omit<AriaRadioProps, "children" | "className
 
 export function Radio({ children, className, ...rest }: RadioProps) {
   return (
-    <AriaRadio {...rest} className={cx("lds-check", className)} data-type="radio">
-      <span className="lds-check__box" aria-hidden="true" />
-      <span className="lds-check__label">{children}</span>
+    <AriaRadio {...rest} className={cx("vds-check", className)} data-type="radio">
+      <span className="vds-check__box" aria-hidden="true" />
+      <span className="vds-check__label">{children}</span>
     </AriaRadio>
   );
 }

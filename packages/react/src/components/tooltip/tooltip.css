@@ -1,9 +1,9 @@
-.lds-tooltip {
-  max-inline-size: 280px; padding: var(--lds-space-1) var(--lds-space-2); border-radius: var(--lds-radius-sm);
-  background-color: var(--lds-inverse); background-image: var(--lds-gradient-inverse); color: var(--lds-on-inverse);
-  font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); box-shadow: var(--lds-shadow-1);
+.vds-tooltip {
+  max-inline-size: 280px; padding: var(--vds-space-1) var(--vds-space-2); border-radius: var(--vds-radius-sm);
+  background-color: var(--vds-inverse); background-image: var(--vds-gradient-inverse); color: var(--vds-on-inverse);
+  font-size: var(--vds-text-sm); line-height: var(--vds-leading-sm); box-shadow: var(--vds-shadow-1);
 }
-.lds-tooltip__arrow svg { display: block; fill: var(--lds-inverse); }
-.lds-tooltip[data-placement="bottom"] .lds-tooltip__arrow svg { rotate: 180deg; }
-.lds-tooltip[data-placement="right"] .lds-tooltip__arrow svg { rotate: 90deg; }
-.lds-tooltip[data-placement="left"] .lds-tooltip__arrow svg { rotate: -90deg; }
+.vds-tooltip__arrow svg { display: block; fill: var(--vds-inverse); }
+.vds-tooltip[data-placement="bottom"] .vds-tooltip__arrow svg { rotate: 180deg; }
+.vds-tooltip[data-placement="right"] .vds-tooltip__arrow svg { rotate: 90deg; }
+.vds-tooltip[data-placement="left"] .vds-tooltip__arrow svg { rotate: -90deg; }

@@ -3,11 +3,11 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { DEFAULT_PRIMARY, DEFAULT_PRIMARY_NAME, createTheme } from "./emit-css.js";
 
-const CONFIG_FILE = "lilac.config.json";
+const CONFIG_FILE = "violet.config.json";
 
-const USAGE = `Usage: lilac-tokens [--config <file>] [--primary <hex>] [--name <name>] [--out <file>]
+const USAGE = `Usage: violet-tokens [--config <file>] [--primary <hex>] [--name <name>] [--out <file>]
 
-Writes the Lilac token CSS for one base color.
+Writes the Violet token CSS for one base color.
   --config   JSON file with { "primary": "#…" } (default ./${CONFIG_FILE} when it exists)
   --primary  Base color, e.g. "#6B49E9"; overrides the config (default ${DEFAULT_PRIMARY})
   --name     data-primary name for the scoped blocks (default ${DEFAULT_PRIMARY_NAME})
@@ -52,6 +52,6 @@ function main(argv: string[]): number {
 try {
   process.exitCode = main(process.argv.slice(2));
 } catch (error) {
-  process.stderr.write(`lilac-tokens: ${error instanceof Error ? error.message : String(error)}\n${USAGE}`);
+  process.stderr.write(`violet-tokens: ${error instanceof Error ? error.message : String(error)}\n${USAGE}`);
   process.exitCode = 1;
 }

@@ -46,7 +46,7 @@ const NEUTRAL_LIGHTNESS: Record<Theme, readonly number[]> = {
   light: [0.984, 0.969, 0.951, 0.924, 0.899, 0.881, 0.819, 0.74, 0.599, 0.551, 0.481, 0.238],
 };
 
-/** Neutral hue and chroma: the warm gray of the Lilac app (`#262624`), the same for every primary. */
+/** Neutral hue and chroma: a warm gray (dark page `#262624`), the same for every primary. */
 const NEUTRAL_TINT = { c: 0.0036, h: 106.6 };
 
 function toStep(color: Oklch): Step {

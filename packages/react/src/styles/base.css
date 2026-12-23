@@ -3,88 +3,88 @@
 /* Non-color tokens. Color roles come from violet-tokens (generated, same layer). */
 @layer lds.tokens {
   :root {
-    --lds-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --lds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --lds-text-xs: 12px; --lds-text-sm: 14px; --lds-text-md: 16px; --lds-text-lg: 18px; --lds-text-xl: 24px; --lds-text-2xl: 32px;
-    --lds-leading-xs: 16px; --lds-leading-sm: 20px; --lds-leading-md: 24px; --lds-leading-lg: 28px; --lds-leading-xl: 32px; --lds-leading-2xl: 40px;
-    --lds-weight-regular: 400; --lds-weight-medium: 500; --lds-weight-semibold: 600; --lds-weight-bold: 700;
-    --lds-space-0: 0; --lds-space-1: 4px; --lds-space-2: 8px; --lds-space-3: 12px; --lds-space-4: 16px; --lds-space-5: 20px;
-    --lds-space-6: 24px; --lds-space-8: 32px; --lds-space-10: 40px; --lds-space-12: 48px; --lds-space-16: 64px;
-    --lds-radius-xs: 4px; --lds-radius-sm: 6px; --lds-radius-md: 10px; --lds-radius-lg: 14px; --lds-radius-pill: 999px;
-    --lds-border-width: 1px; --lds-focus-width: 2px; --lds-focus-offset: 2px;
-    --lds-size-sm: 44px; --lds-size-md: 48px; --lds-size-lg: 56px;
-    --lds-icon-sm: 16px; --lds-icon-md: 20px; --lds-icon-lg: 24px;
-    --lds-duration-fast: 120ms; --lds-duration: 200ms; --lds-ease: cubic-bezier(0.2, 0, 0, 1);
+    --vds-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --vds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --vds-text-xs: 12px; --vds-text-sm: 14px; --vds-text-md: 16px; --vds-text-lg: 18px; --vds-text-xl: 24px; --vds-text-2xl: 32px;
+    --vds-leading-xs: 16px; --vds-leading-sm: 20px; --vds-leading-md: 24px; --vds-leading-lg: 28px; --vds-leading-xl: 32px; --vds-leading-2xl: 40px;
+    --vds-weight-regular: 400; --vds-weight-medium: 500; --vds-weight-semibold: 600; --vds-weight-bold: 700;
+    --vds-space-0: 0; --vds-space-1: 4px; --vds-space-2: 8px; --vds-space-3: 12px; --vds-space-4: 16px; --vds-space-5: 20px;
+    --vds-space-6: 24px; --vds-space-8: 32px; --vds-space-10: 40px; --vds-space-12: 48px; --vds-space-16: 64px;
+    --vds-radius-xs: 4px; --vds-radius-sm: 6px; --vds-radius-md: 10px; --vds-radius-lg: 14px; --vds-radius-pill: 999px;
+    --vds-border-width: 1px; --vds-focus-width: 2px; --vds-focus-offset: 2px;
+    --vds-size-sm: 44px; --vds-size-md: 48px; --vds-size-lg: 56px;
+    --vds-icon-sm: 16px; --vds-icon-md: 20px; --vds-icon-lg: 24px;
+    --vds-duration-fast: 120ms; --vds-duration: 200ms; --vds-ease: cubic-bezier(0.2, 0, 0, 1);
   }
 }
 
 @layer lds.reset {
   *, *::before, *::after { box-sizing: border-box; }
   html {
-    font-family: var(--lds-font-sans);
-    font-size: var(--lds-text-md);
-    line-height: var(--lds-leading-md);
-    color: var(--lds-text);
-    background-color: var(--lds-bg);
-    background-image: var(--lds-gradient-page);
+    font-family: var(--vds-font-sans);
+    font-size: var(--vds-text-md);
+    line-height: var(--vds-leading-md);
+    color: var(--vds-text);
+    background-color: var(--vds-bg);
+    background-image: var(--vds-gradient-page);
     background-attachment: fixed;
   }
   body { margin: 0; }
-  [data-theme] { color: var(--lds-text); }
+  [data-theme] { color: var(--vds-text); }
   button, input, select, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+  :focus-visible { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
 }
 
 @layer lds.components {
   /* Intent → local --i-* variables. Components that take `intent` read only these; primary is the default. */
-  :where(.lds-button, .lds-badge, .lds-alert, .lds-toast, .lds-progress), [data-intent="primary"] {
-    --i-solid: var(--lds-primary); --i-solid-hover: var(--lds-primary-hover); --i-solid-active: var(--lds-primary-active);
-    --i-grad: var(--lds-gradient-primary); --i-grad-hover: var(--lds-gradient-primary-hover); --i-grad-active: var(--lds-gradient-primary-active);
-    --i-shadow: var(--lds-shadow-primary); --i-shadow-hover: var(--lds-shadow-primary-hover); --i-on: var(--lds-on-primary);
-    --i-subtle: var(--lds-primary-subtle-bg); --i-subtle-hover: var(--lds-primary-subtle-hover);
-    --i-grad-subtle: var(--lds-gradient-primary-subtle); --i-grad-subtle-hover: var(--lds-gradient-primary-subtle-hover);
-    --i-border: var(--lds-primary-border); --i-text: var(--lds-primary-text);
+  :where(.vds-button, .vds-badge, .vds-alert, .vds-toast, .vds-progress), [data-intent="primary"] {
+    --i-solid: var(--vds-primary); --i-solid-hover: var(--vds-primary-hover); --i-solid-active: var(--vds-primary-active);
+    --i-grad: var(--vds-gradient-primary); --i-grad-hover: var(--vds-gradient-primary-hover); --i-grad-active: var(--vds-gradient-primary-active);
+    --i-shadow: var(--vds-shadow-primary); --i-shadow-hover: var(--vds-shadow-primary-hover); --i-on: var(--vds-on-primary);
+    --i-subtle: var(--vds-primary-subtle-bg); --i-subtle-hover: var(--vds-primary-subtle-hover);
+    --i-grad-subtle: var(--vds-gradient-primary-subtle); --i-grad-subtle-hover: var(--vds-gradient-primary-subtle-hover);
+    --i-border: var(--vds-primary-border); --i-text: var(--vds-primary-text);
   }
   [data-intent="info"] {
-    --i-solid: var(--lds-info); --i-solid-hover: var(--lds-info-hover); --i-solid-active: var(--lds-info-active);
-    --i-grad: var(--lds-gradient-info); --i-grad-hover: var(--lds-gradient-info-hover); --i-grad-active: var(--lds-gradient-info-active);
-    --i-shadow: var(--lds-shadow-info); --i-shadow-hover: var(--lds-shadow-info-hover); --i-on: var(--lds-on-info);
-    --i-subtle: var(--lds-info-subtle-bg); --i-subtle-hover: var(--lds-info-subtle-hover);
-    --i-grad-subtle: var(--lds-gradient-info-subtle); --i-grad-subtle-hover: var(--lds-gradient-info-subtle-hover);
-    --i-border: var(--lds-info-border); --i-text: var(--lds-info-text);
+    --i-solid: var(--vds-info); --i-solid-hover: var(--vds-info-hover); --i-solid-active: var(--vds-info-active);
+    --i-grad: var(--vds-gradient-info); --i-grad-hover: var(--vds-gradient-info-hover); --i-grad-active: var(--vds-gradient-info-active);
+    --i-shadow: var(--vds-shadow-info); --i-shadow-hover: var(--vds-shadow-info-hover); --i-on: var(--vds-on-info);
+    --i-subtle: var(--vds-info-subtle-bg); --i-subtle-hover: var(--vds-info-subtle-hover);
+    --i-grad-subtle: var(--vds-gradient-info-subtle); --i-grad-subtle-hover: var(--vds-gradient-info-subtle-hover);
+    --i-border: var(--vds-info-border); --i-text: var(--vds-info-text);
   }
   [data-intent="success"] {
-    --i-solid: var(--lds-success); --i-solid-hover: var(--lds-success-hover); --i-solid-active: var(--lds-success-active);
-    --i-grad: var(--lds-gradient-success); --i-grad-hover: var(--lds-gradient-success-hover); --i-grad-active: var(--lds-gradient-success-active);
-    --i-shadow: var(--lds-shadow-success); --i-shadow-hover: var(--lds-shadow-success-hover); --i-on: var(--lds-on-success);
-    --i-subtle: var(--lds-success-subtle-bg); --i-subtle-hover: var(--lds-success-subtle-hover);
-    --i-grad-subtle: var(--lds-gradient-success-subtle); --i-grad-subtle-hover: var(--lds-gradient-success-subtle-hover);
-    --i-border: var(--lds-success-border); --i-text: var(--lds-success-text);
+    --i-solid: var(--vds-success); --i-solid-hover: var(--vds-success-hover); --i-solid-active: var(--vds-success-active);
+    --i-grad: var(--vds-gradient-success); --i-grad-hover: var(--vds-gradient-success-hover); --i-grad-active: var(--vds-gradient-success-active);
+    --i-shadow: var(--vds-shadow-success); --i-shadow-hover: var(--vds-shadow-success-hover); --i-on: var(--vds-on-success);
+    --i-subtle: var(--vds-success-subtle-bg); --i-subtle-hover: var(--vds-success-subtle-hover);
+    --i-grad-subtle: var(--vds-gradient-success-subtle); --i-grad-subtle-hover: var(--vds-gradient-success-subtle-hover);
+    --i-border: var(--vds-success-border); --i-text: var(--vds-success-text);
   }
   [data-intent="warning"] {
-    --i-solid: var(--lds-warning); --i-solid-hover: var(--lds-warning-hover); --i-solid-active: var(--lds-warning-active);
-    --i-grad: var(--lds-gradient-warning); --i-grad-hover: var(--lds-gradient-warning-hover); --i-grad-active: var(--lds-gradient-warning-active);
-    --i-shadow: var(--lds-shadow-warning); --i-shadow-hover: var(--lds-shadow-warning-hover); --i-on: var(--lds-on-warning);
-    --i-subtle: var(--lds-warning-subtle-bg); --i-subtle-hover: var(--lds-warning-subtle-hover);
-    --i-grad-subtle: var(--lds-gradient-warning-subtle); --i-grad-subtle-hover: var(--lds-gradient-warning-subtle-hover);
-    --i-border: var(--lds-warning-border); --i-text: var(--lds-warning-text);
+    --i-solid: var(--vds-warning); --i-solid-hover: var(--vds-warning-hover); --i-solid-active: var(--vds-warning-active);
+    --i-grad: var(--vds-gradient-warning); --i-grad-hover: var(--vds-gradient-warning-hover); --i-grad-active: var(--vds-gradient-warning-active);
+    --i-shadow: var(--vds-shadow-warning); --i-shadow-hover: var(--vds-shadow-warning-hover); --i-on: var(--vds-on-warning);
+    --i-subtle: var(--vds-warning-subtle-bg); --i-subtle-hover: var(--vds-warning-subtle-hover);
+    --i-grad-subtle: var(--vds-gradient-warning-subtle); --i-grad-subtle-hover: var(--vds-gradient-warning-subtle-hover);
+    --i-border: var(--vds-warning-border); --i-text: var(--vds-warning-text);
   }
   [data-intent="danger"] {
-    --i-solid: var(--lds-danger); --i-solid-hover: var(--lds-danger-hover); --i-solid-active: var(--lds-danger-active);
-    --i-grad: var(--lds-gradient-danger); --i-grad-hover: var(--lds-gradient-danger-hover); --i-grad-active: var(--lds-gradient-danger-active);
-    --i-shadow: var(--lds-shadow-danger); --i-shadow-hover: var(--lds-shadow-danger-hover); --i-on: var(--lds-on-danger);
-    --i-subtle: var(--lds-danger-subtle-bg); --i-subtle-hover: var(--lds-danger-subtle-hover);
-    --i-grad-subtle: var(--lds-gradient-danger-subtle); --i-grad-subtle-hover: var(--lds-gradient-danger-subtle-hover);
-    --i-border: var(--lds-danger-border); --i-text: var(--lds-danger-text);
+    --i-solid: var(--vds-danger); --i-solid-hover: var(--vds-danger-hover); --i-solid-active: var(--vds-danger-active);
+    --i-grad: var(--vds-gradient-danger); --i-grad-hover: var(--vds-gradient-danger-hover); --i-grad-active: var(--vds-gradient-danger-active);
+    --i-shadow: var(--vds-shadow-danger); --i-shadow-hover: var(--vds-shadow-danger-hover); --i-on: var(--vds-on-danger);
+    --i-subtle: var(--vds-danger-subtle-bg); --i-subtle-hover: var(--vds-danger-subtle-hover);
+    --i-grad-subtle: var(--vds-gradient-danger-subtle); --i-grad-subtle-hover: var(--vds-gradient-danger-subtle-hover);
+    --i-border: var(--vds-danger-border); --i-text: var(--vds-danger-text);
   }
   [data-intent="secondary"] {
-    --i-solid: var(--lds-surface-2); --i-solid-hover: var(--lds-surface-3); --i-solid-active: var(--lds-surface-4);
-    --i-grad: var(--lds-gradient-button); --i-grad-hover: var(--lds-gradient-button-hover); --i-grad-active: var(--lds-gradient-button-active);
-    --i-shadow: var(--lds-shadow-inset); --i-shadow-hover: var(--lds-shadow-inset); --i-on: var(--lds-text);
-    --i-subtle: var(--lds-field); --i-subtle-hover: var(--lds-surface-2);
-    --i-grad-subtle: var(--lds-gradient-field); --i-grad-subtle-hover: var(--lds-gradient-button);
-    --i-border: var(--lds-line-strong); --i-text: var(--lds-text);
+    --i-solid: var(--vds-surface-2); --i-solid-hover: var(--vds-surface-3); --i-solid-active: var(--vds-surface-4);
+    --i-grad: var(--vds-gradient-button); --i-grad-hover: var(--vds-gradient-button-hover); --i-grad-active: var(--vds-gradient-button-active);
+    --i-shadow: var(--vds-shadow-inset); --i-shadow-hover: var(--vds-shadow-inset); --i-on: var(--vds-text);
+    --i-subtle: var(--vds-field); --i-subtle-hover: var(--vds-surface-2);
+    --i-grad-subtle: var(--vds-gradient-field); --i-grad-subtle-hover: var(--vds-gradient-button);
+    --i-border: var(--vds-line-strong); --i-text: var(--vds-text);
   }
 
-  .lds-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vds-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

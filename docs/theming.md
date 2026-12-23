@@ -17,16 +17,16 @@ its own `data-theme`. Switching changes backgrounds and gradients, not only text
 
 All three paths call the same pure `createTheme({ primary })`:
 
-1. **Zero config** — import the prebuilt `styles.css` (Lilac `#6B49E9`).
-2. **Config file** — put `{ "primary": "#C8A2C8" }` in `lilac.config.json`, then
-   `npx lilac-tokens --out theme.css` (`--config <file>` reads another file; `--primary` overrides
+1. **Zero config** — import the prebuilt `styles.css` (Violet `#6B49E9`).
+2. **Config file** — put `{ "primary": "#C8A2C8" }` in `violet.config.json`, then
+   `npx violet-tokens --out theme.css` (`--config <file>` reads another file; `--primary` overrides
    it). Import `theme.css` after `violet-kit/styles.css`. See [Vite](./frameworks/vite.md).
 3. **Runtime** — `<ThemeProvider primary="#C8A2C8" defaultTheme="system">` renders an SSR-safe
    inline `<style>` generated during render. See [Next.js](./frameworks/next.md).
 
 ## Persistence
 
-`useTheme().setTheme()` sets or removes `data-theme` and stores `lds-theme` in localStorage.
+`useTheme().setTheme()` sets or removes `data-theme` and stores `vds-theme` in localStorage.
 `<ThemeScript />` (from `violet-kit` or the hook-free `violet-kit/server`) is a blocking head script
 so pages paint the stored theme first; in Next.js add `suppressHydrationWarning` to `<html>`. The
 raw text is exported as `themeScript` for non-React pages. `storage="cookie"` with
@@ -34,5 +34,5 @@ raw text is exported as `themeScript` for non-React pages. `storage="cookie"` wi
 
 ## Contrast first
 
-If the chosen primary cannot carry readable text, `--lds-primary` and the gradient stops move in
-lightness until they pass; the exact input stays available as `--lds-brand` for non-text use.
+If the chosen primary cannot carry readable text, `--vds-primary` and the gradient stops move in
+lightness until they pass; the exact input stays available as `--vds-brand` for non-text use.

@@ -15,17 +15,17 @@ export interface ProgressProps extends Omit<AriaProgressBarProps, "children" | "
 /** Progress of one task, with the value always shown as text. */
 export function Progress({ label, intent = "primary", description, className, ...rest }: ProgressProps) {
   return (
-    <AriaProgressBar {...rest} className={cx("lds-progress", className)} data-intent={intent}>
+    <AriaProgressBar {...rest} className={cx("vds-progress", className)} data-intent={intent}>
       {({ percentage, valueText, isIndeterminate }) => (
         <>
-          <div className="lds-progress__head">
+          <div className="vds-progress__head">
             <Label>{label}</Label>
-            {!isIndeterminate && <span className="lds-progress__value">{valueText}</span>}
+            {!isIndeterminate && <span className="vds-progress__value">{valueText}</span>}
           </div>
-          <div className="lds-progress__track">
-            <div className="lds-progress__fill" style={isIndeterminate ? undefined : { inlineSize: `${percentage ?? 0}%` }} />
+          <div className="vds-progress__track">
+            <div className="vds-progress__fill" style={isIndeterminate ? undefined : { inlineSize: `${percentage ?? 0}%` }} />
           </div>
-          {description && <p className="lds-progress__description">{description}</p>}
+          {description && <p className="vds-progress__description">{description}</p>}
         </>
       )}
     </AriaProgressBar>

@@ -16,7 +16,7 @@ export const Default: Story = {
       </TabList>
       <TabPanel id="overview">Intent sets the color; variant sets the weight.</TabPanel>
       <TabPanel id="props">intent, variant, size, loading, startIcon, endIcon.</TabPanel>
-      <TabPanel id="tokens">--lds-gradient-primary, --lds-shadow-primary, --lds-on-primary.</TabPanel>
+      <TabPanel id="tokens">--vds-gradient-primary, --vds-shadow-primary, --vds-on-primary.</TabPanel>
       <TabPanel id="history">No history yet.</TabPanel>
     </Tabs>
   ),

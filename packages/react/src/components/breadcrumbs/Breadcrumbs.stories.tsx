@@ -9,7 +9,7 @@ export const Default: Story = {
   render: () => (
     <Breadcrumbs>
       <Breadcrumb href="#workspace">Workspace</Breadcrumb>
-      <Breadcrumb href="#repo">lilac-design-system</Breadcrumb>
+      <Breadcrumb href="#repo">violet-design-system</Breadcrumb>
       <Breadcrumb href="#components">Components</Breadcrumb>
       <Breadcrumb>Button</Breadcrumb>
     </Breadcrumbs>

@@ -20,12 +20,12 @@ export interface StepperProps {
 /** Progress through a fixed sequence. Display only; it does not navigate. */
 export function Stepper({ steps, current, label = "Progress", orientation = "horizontal", className }: StepperProps) {
   return (
-    <ol aria-label={label} className={cx("lds-stepper", className)} data-orientation={orientation}>
+    <ol aria-label={label} className={cx("vds-stepper", className)} data-orientation={orientation}>
       {steps.map((step, index) => {
         const state = index < current ? "complete" : index === current ? "current" : "upcoming";
         return (
-          <li key={index} className="lds-stepper__step" data-state={state} {...(state === "current" ? { "aria-current": "step" as const } : {})}>
-            <span className="lds-stepper__marker" aria-hidden="true">
+          <li key={index} className="vds-stepper__step" data-state={state} {...(state === "current" ? { "aria-current": "step" as const } : {})}>
+            <span className="vds-stepper__marker" aria-hidden="true">
               {state === "complete" ? (
                 <svg viewBox="0 0 24 24" focusable="false">
                   <path d="M20 6 9 17l-5-5" />
@@ -34,12 +34,12 @@ export function Stepper({ steps, current, label = "Progress", orientation = "hor
                 index + 1
               )}
             </span>
-            <span className="lds-stepper__text">
-              <span className="lds-stepper__label">
+            <span className="vds-stepper__text">
+              <span className="vds-stepper__label">
                 {step.label}
-                {state === "complete" && <span className="lds-visually-hidden">, done</span>}
+                {state === "complete" && <span className="vds-visually-hidden">, done</span>}
               </span>
-              {step.description && <span className="lds-stepper__description">{step.description}</span>}
+              {step.description && <span className="vds-stepper__description">{step.description}</span>}
             </span>
           </li>
         );

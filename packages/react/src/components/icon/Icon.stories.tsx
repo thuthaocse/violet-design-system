@@ -10,7 +10,7 @@ type Story = StoryObj<typeof Icon>;
 
 export const Sizes: Story = {
   render: () => (
-    <Stack direction="row" gap={4} align="center" style={{ color: "var(--lds-primary-text)" }}>
+    <Stack direction="row" gap={4} align="center" style={{ color: "var(--vds-primary-text)" }}>
       <Icon size="sm">{PaletteIcon}</Icon>
       <Icon size="md">{PaletteIcon}</Icon>
       <Icon size="lg">{PaletteIcon}</Icon>

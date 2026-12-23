@@ -16,7 +16,7 @@ export interface AccordionProps extends Omit<DisclosureGroupProps, "className"> 
 
 /** A stack of `Collapse` sections. More than one can be open unless `allowsMultipleExpanded={false}`. */
 export function Accordion({ allowsMultipleExpanded = true, className, ...rest }: AccordionProps) {
-  return <DisclosureGroup {...rest} allowsMultipleExpanded={allowsMultipleExpanded} className={cx("lds-accordion", className)} />;
+  return <DisclosureGroup {...rest} allowsMultipleExpanded={allowsMultipleExpanded} className={cx("vds-accordion", className)} />;
 }
 
 export interface CollapseProps extends Omit<DisclosureProps, "className" | "children"> {
@@ -31,16 +31,16 @@ export interface CollapseProps extends Omit<DisclosureProps, "className" | "chil
 /** A section whose content shows on demand. Works alone or inside `Accordion`. */
 export function Collapse({ title, children, headingLevel = 3, className, ...rest }: CollapseProps) {
   return (
-    <Disclosure {...rest} className={cx("lds-collapse", className)}>
-      <Heading level={headingLevel} className="lds-collapse__heading">
-        <AriaButton slot="trigger" className="lds-collapse__trigger">
+    <Disclosure {...rest} className={cx("vds-collapse", className)}>
+      <Heading level={headingLevel} className="vds-collapse__heading">
+        <AriaButton slot="trigger" className="vds-collapse__trigger">
           <span>{title}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="m6 9 6 6 6-6" />
           </svg>
         </AriaButton>
       </Heading>
-      <DisclosurePanel className="lds-collapse__panel">{children}</DisclosurePanel>
+      <DisclosurePanel className="vds-collapse__panel">{children}</DisclosurePanel>
     </Disclosure>
   );
 }

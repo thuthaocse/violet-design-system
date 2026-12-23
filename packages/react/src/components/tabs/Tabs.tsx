@@ -14,20 +14,20 @@ type Classed<P> = Omit<P, "className"> & { className?: string };
 
 /** Switches between views of the same content. Arrow keys move between tabs. */
 export function Tabs({ className, ...rest }: Classed<AriaTabsProps>) {
-  return <AriaTabs {...rest} className={cx("lds-tabs", className)} />;
+  return <AriaTabs {...rest} className={cx("vds-tabs", className)} />;
 }
 
 /** Holds the `Tab`s. Needs `aria-label`. Scrolls sideways when tabs don't fit. */
 export function TabList<T extends object>({ className, ...rest }: Classed<AriaTabListProps<T>>) {
-  return <AriaTabList {...rest} className={cx("lds-tabs__list", className)} />;
+  return <AriaTabList {...rest} className={cx("vds-tabs__list", className)} />;
 }
 
 export function Tab({ className, ...rest }: Classed<AriaTabProps>) {
-  return <AriaTab {...rest} className={cx("lds-tabs__tab", className)} />;
+  return <AriaTab {...rest} className={cx("vds-tabs__tab", className)} />;
 }
 
 export function TabPanel({ className, ...rest }: Classed<AriaTabPanelProps>) {
-  return <AriaTabPanel {...rest} className={cx("lds-tabs__panel", className)} />;
+  return <AriaTabPanel {...rest} className={cx("vds-tabs__panel", className)} />;
 }
 
 export type { AriaTabsProps as TabsProps, AriaTabProps as TabProps, AriaTabPanelProps as TabPanelProps };

@@ -15,14 +15,14 @@ export interface FieldProps {
 export function FieldParts({ label, description, errorMessage, children }: FieldProps & { children: ReactNode }) {
   return (
     <>
-      <Label className="lds-field__label">{label}</Label>
+      <Label className="vds-field__label">{label}</Label>
       {children}
       {description && (
-        <Text slot="description" className="lds-field__description">
+        <Text slot="description" className="vds-field__description">
           {description}
         </Text>
       )}
-      <FieldError className="lds-field__error">
+      <FieldError className="vds-field__error">
         {({ validationErrors }) => (
           <>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
