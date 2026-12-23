@@ -1,6 +1,6 @@
 {
   "name": "violet-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gradient React components for the Violet design system, recolored from one base color",
   "license": "MIT",
   "type": "module",

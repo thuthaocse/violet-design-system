@@ -1,5 +1,11 @@
 # violet-tokens
 
+## 0.1.1
+
+### Patch Changes
+
+- 462d921: Finish the rename from Lilac to Violet. CSS custom properties and classes change from `--lds-*` / `.lds-*` to `--vds-*` / `.vds-*`, the stored theme key from `lds-theme` to `vds-theme`, the CLI from `lilac-tokens` to `violet-tokens`, its config file from `lilac.config.json` to `violet.config.json`, and the default `data-primary` name from `lilac` to `violet`. Update any CSS overrides that target the old names.
+
 ## 0.1.0
 
 ### Minor Changes
