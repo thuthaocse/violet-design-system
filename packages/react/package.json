@@ -1,5 +1,5 @@
 {
-  "name": "@lilac/ui",
+  "name": "violet-ui",
   "version": "0.0.0",
   "description": "Gradient React components for the Lilac design system, recolored from one base color",
   "license": "MIT",
@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "@lilac/tokens": "workspace:*",
+    "violet-tokens": "workspace:*",
     "react-aria-components": "^1.23.0"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Lilac library (framework-agnostic, e.g. @lilac/tokens)",
+  "display": "Lilac library (framework-agnostic, e.g. violet-tokens)",
   "extends": "./base.json",
   "compilerOptions": {
     "declaration": true,

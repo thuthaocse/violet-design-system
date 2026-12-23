@@ -1,6 +1,6 @@
-import "@lilac/ui/styles.css";
-import { ThemeProvider } from "@lilac/ui";
-import { ThemeScript } from "@lilac/ui/server";
+import "violet-ui/styles.css";
+import { ThemeProvider } from "violet-ui";
+import { ThemeScript } from "violet-ui/server";
 import type { ReactNode } from "react";
 
 export const metadata = { title: "Lilac + Next.js" };

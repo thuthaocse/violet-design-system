@@ -15,7 +15,7 @@ All custom properties use the `--lds-` prefix. Components consume roles, never r
 | selected / focus border | `#B79CF0` |
 
 The contrast solver may move an outer stop so `on-primary` keeps ≥ 4.6:1; for Lilac the bottom stop
-becomes `#8058EE` in the mockup and `#7F58EE` from `@lilac/tokens` (one byte of rounding apart, see
+becomes `#8058EE` in the mockup and `#7F58EE` from `violet-tokens` (one byte of rounding apart, see
 `docs/design/contrast-report.txt`). `--lds-brand` always keeps the input.
 
 ## Palette

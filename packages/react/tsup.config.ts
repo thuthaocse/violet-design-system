@@ -5,7 +5,7 @@ const shared = {
   dts: true,
   sourcemap: true,
   target: "es2022",
-  external: ["react", "react-dom", "react/jsx-runtime", "@lilac/tokens", "react-aria-components"],
+  external: ["react", "react-dom", "react/jsx-runtime", "violet-tokens", "react-aria-components"],
 };
 
 // No `clean`: both builds run in parallel and one would delete the other's output; `pnpm build` clears dist first.

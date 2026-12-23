@@ -1,4 +1,4 @@
-import "@lilac/ui/styles.css";
+import "violet-ui/styles.css";
 import type { Preview } from "@storybook/react-vite";
 import { useLayoutEffect } from "react";
 

@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Stack, Switch, Text } from "@lilac/ui";
+import { Button, Checkbox, Input, Stack, Switch, Text } from "violet-ui";
 import { ThemePicker } from "./ThemePicker";
 
 export default function Page() {

@@ -20,9 +20,6 @@ importers:
 
   apps/examples/next:
     dependencies:
-      '@lilac/ui':
-        specifier: workspace:*
-        version: link:../../../packages/react
       next:
         specifier: ^16.5.3
         version: 16.5.3(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -32,6 +29,9 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
+      violet-ui:
+        specifier: workspace:*
+        version: link:../../../packages/react
     devDependencies:
       '@types/node':
         specifier: ^22.10.2
@@ -48,30 +48,30 @@ importers:
 
   apps/examples/smoke:
     devDependencies:
-      '@lilac/tokens':
-        specifier: workspace:*
-        version: link:../../../packages/tokens
-      '@lilac/ui':
-        specifier: workspace:*
-        version: link:../../../packages/react
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.66.1
+      violet-tokens:
+        specifier: workspace:*
+        version: link:../../../packages/tokens
+      violet-ui:
+        specifier: workspace:*
+        version: link:../../../packages/react
 
   apps/examples/vite:
     dependencies:
-      '@lilac/tokens':
-        specifier: workspace:*
-        version: link:../../../packages/tokens
-      '@lilac/ui':
-        specifier: workspace:*
-        version: link:../../../packages/react
       react:
         specifier: ^19.0.0
         version: 19.3.1
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
+      violet-tokens:
+        specifier: workspace:*
+        version: link:../../../packages/tokens
+      violet-ui:
+        specifier: workspace:*
+        version: link:../../../packages/react
     devDependencies:
       '@types/react':
         specifier: ^19.0.2
@@ -88,15 +88,15 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@lilac/ui':
-        specifier: workspace:*
-        version: link:../../packages/react
       react:
         specifier: ^19.0.0
         version: 19.3.1
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
+      violet-ui:
+        specifier: workspace:*
+        version: link:../../packages/react
     devDependencies:
       '@storybook/addon-a11y':
         specifier: ^11.1.0
@@ -143,12 +143,12 @@ importers:
       '@internationalized/date':
         specifier: ^3.12.4
         version: 3.12.4
-      '@lilac/tokens':
-        specifier: workspace:*
-        version: link:../tokens
       react-aria-components:
         specifier: ^1.23.0
         version: 1.23.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      violet-tokens:
+        specifier: workspace:*
+        version: link:../tokens
     devDependencies:
       '@lilac/config-eslint':
         specifier: workspace:*

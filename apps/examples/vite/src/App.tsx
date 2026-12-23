@@ -9,7 +9,7 @@ import {
   Text,
   ThemeProvider,
   useTheme,
-} from "@lilac/ui";
+} from "violet-ui";
 
 function ThemePicker() {
   const { theme, setTheme } = useTheme();

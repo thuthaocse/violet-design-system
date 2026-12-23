@@ -130,7 +130,7 @@ so the next release is `0.1.0-beta.0`; `1.0.0` waits for feedback on the beta. A
 Each component is checked against `docs/design/mockup-a.html` with `design_check`, both themes.
 
 ## Defaults for still-open questions (change before starting if wrong)
-- Package names `@lilac/ui` + `@lilac/tokens`, CSS prefix `--lds-` / `.lds-`.
+- Package names `violet-ui` + `violet-tokens`, CSS prefix `--lds-` / `.lds-`.
 - License MIT. React only for now. React Aria Components. Storybook on GitHub Pages.
 - Contrast-first for mid-luminance brands (exact color kept in `--lds-brand`).
 - Gradient hue direction and light-scale monotonicity follow the mockup's generator (step 9 = base

@@ -25,7 +25,7 @@ function ReleaseForm() {
       </Breadcrumbs>
       <Stepper current={status === "published" ? 3 : 1} steps={[{ label: "Changesets" }, { label: "Release details" }, { label: "Publish" }]} />
       {status === "published" ? (
-        <Alert intent="success" title="@lilac/ui 0.1.0-beta.0 is on npm" actions={<Button size="sm" variant="outlined" onPress={() => setStatus("editing")}>Start another release</Button>}>
+        <Alert intent="success" title="violet-ui 0.1.0-beta.0 is on npm" actions={<Button size="sm" variant="outlined" onPress={() => setStatus("editing")}>Start another release</Button>}>
           Published from CI with provenance.
         </Alert>
       ) : (

@@ -11,7 +11,7 @@ light are both first-class. The whole palette derives from one configurable `pri
 | `packages/config-ts` | Shared tsconfig bases (`base`, `library`, `react-library`) |
 | `packages/config-eslint` | Shared ESLint flat config |
 | `packages/tokens` | Color engine, contrast solver, roles, gradients, CSS writer, CLI (milestone 2) |
-| `packages/react` | `@lilac/ui` components and theme runtime (milestones 3–4) |
+| `packages/react` | `violet-ui` components and theme runtime (milestones 3–4) |
 | `apps/storybook`, `apps/examples/{vite,next}` | Docs and packaging smoke apps |
 | `docs/` | Guides; `docs/design/` holds the approved mockup and contrast report |
 | `.agents/rules/` | Rules every change must follow — read the ones for the area you touch |

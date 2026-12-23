@@ -7,8 +7,8 @@
     "smoke": "node prepare.mjs && playwright test"
   },
   "devDependencies": {
-    "@lilac/tokens": "workspace:*",
-    "@lilac/ui": "workspace:*",
+    "violet-tokens": "workspace:*",
+    "violet-ui": "workspace:*",
     "@playwright/test": "^1.49.1"
   }
 }

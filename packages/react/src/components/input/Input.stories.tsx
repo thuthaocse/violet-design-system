@@ -20,8 +20,8 @@ export const States: Story = {
     <Stack gap={6}>
       <Input label="Primary color" defaultValue="#6B49E9" description="Filled." />
       <Input label="Primary color" defaultValue="#6B49E" isInvalid errorMessage="Use 6 hex digits, like #6B49E9." />
-      <Input label="Package name" defaultValue="@lilac/ui" isDisabled description="Set when the package was first published." />
-      <Input label="Package name" defaultValue="@lilac/ui" isReadOnly description="Read only." />
+      <Input label="Package name" defaultValue="violet-ui" isDisabled description="Set when the package was first published." />
+      <Input label="Package name" defaultValue="violet-ui" isReadOnly description="Read only." />
     </Stack>
   ),
 };

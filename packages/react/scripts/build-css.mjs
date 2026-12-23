@@ -2,7 +2,7 @@
 // component stylesheet. Components stay in source order so later parts can refine earlier ones.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { emitCss } from "@lilac/tokens";
+import { emitCss } from "violet-tokens";
 import { transform } from "lightningcss";
 
 const root = new URL("..", import.meta.url).pathname;

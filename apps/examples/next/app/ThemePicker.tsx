@@ -1,6 +1,6 @@
 "use client";
 
-import { Radio, RadioGroup, useTheme } from "@lilac/ui";
+import { Radio, RadioGroup, useTheme } from "violet-ui";
 
 export function ThemePicker() {
   const { theme, setTheme } = useTheme();

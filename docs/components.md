@@ -3,8 +3,8 @@
 Install and import the stylesheet once:
 
 ```tsx
-import "@lilac/ui/styles.css";
-import { Button, ThemeProvider } from "@lilac/ui";
+import "violet-ui/styles.css";
+import { Button, ThemeProvider } from "violet-ui";
 
 <ThemeProvider primary="#6B49E9">
   <Button>Publish</Button>

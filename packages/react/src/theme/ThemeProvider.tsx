@@ -1,4 +1,4 @@
-import { DEFAULT_PRIMARY, createTheme } from "@lilac/tokens";
+import { DEFAULT_PRIMARY, createTheme } from "violet-tokens";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   applyTheme,
@@ -27,7 +27,7 @@ export interface ThemeProviderProps {
   children?: ReactNode;
   /**
    * One base color; every color role is generated from it. Omit it to keep the prebuilt
-   * default Lilac palette from `@lilac/ui/styles.css`.
+   * default Lilac palette from `violet-ui/styles.css`.
    */
   primary?: string;
   /** Theme used until the person picks one. Defaults to `system`. */

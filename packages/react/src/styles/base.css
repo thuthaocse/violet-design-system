@@ -1,6 +1,6 @@
 @layer lds.reset, lds.tokens, lds.components;
 
-/* Non-color tokens. Color roles come from @lilac/tokens (generated, same layer). */
+/* Non-color tokens. Color roles come from violet-tokens (generated, same layer). */
 @layer lds.tokens {
   :root {
     --lds-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

@@ -7,7 +7,7 @@
     "build": "storybook build --quiet -o storybook-static"
   },
   "dependencies": {
-    "@lilac/ui": "workspace:*",
+    "violet-ui": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
