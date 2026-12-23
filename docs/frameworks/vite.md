@@ -1,0 +1,44 @@
+# Vite
+
+Working app: [`apps/examples/vite`](../../apps/examples/vite). It sets its color in a config file.
+
+```sh
+npm i @lilac/ui @lilac/tokens react react-dom
+```
+
+1. Put the base color in `lilac.config.json`:
+
+   ```json
+   { "primary": "#0F766E" }
+   ```
+
+2. Generate `theme.css` before `dev` and `build` (add `src/theme.css` to `.gitignore`):
+
+   ```json
+   "scripts": {
+     "dev": "lilac-tokens --out src/theme.css && vite",
+     "build": "lilac-tokens --out src/theme.css && vite build"
+   }
+   ```
+
+3. Import the stylesheets, then `theme.css` so its colors win:
+
+   ```ts
+   import "@lilac/ui/styles.css";
+   import "./theme.css";
+   ```
+
+4. Run the theme script before first paint, so a stored light/dark choice never flashes the
+   other theme. In `vite.config.ts`:
+
+   ```ts
+   import { themeScript } from "@lilac/ui/server";
+
+   plugins: [
+     react(),
+     { name: "lilac-theme-script", transformIndexHtml: () => [{ tag: "script", children: themeScript, injectTo: "head-prepend" }] },
+   ],
+   ```
+
+5. Wrap the app in `<ThemeProvider>` (no `primary`; the colors come from `theme.css`) and call
+   `useTheme().setTheme("light" | "dark" | "system")` from your theme control.

@@ -17,6 +17,10 @@
     },
     "e2e": {
       "dependsOn": ["build"]
+    },
+    "smoke": {
+      "dependsOn": ["^build"],
+      "cache": false
     }
   }
 }

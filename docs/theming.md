@@ -18,10 +18,11 @@ its own `data-theme`. Switching changes backgrounds and gradients, not only text
 All three paths call the same pure `createTheme({ primary })`:
 
 1. **Zero config** — import the prebuilt `styles.css` (Lilac `#6B49E9`).
-2. **Config file** — `lilac.config.json` + CLI writes `theme.css`. Today the `@lilac/tokens` CLI
-   takes the color directly: `npx lilac-tokens --primary "#C8A2C8" --out theme.css`.
+2. **Config file** — put `{ "primary": "#C8A2C8" }` in `lilac.config.json`, then
+   `npx lilac-tokens --out theme.css` (`--config <file>` reads another file; `--primary` overrides
+   it). Import `theme.css` after `@lilac/ui/styles.css`. See [Vite](./frameworks/vite.md).
 3. **Runtime** — `<ThemeProvider primary="#C8A2C8" defaultTheme="system">` renders an SSR-safe
-   inline `<style>` generated during render.
+   inline `<style>` generated during render. See [Next.js](./frameworks/next.md).
 
 ## Persistence
 

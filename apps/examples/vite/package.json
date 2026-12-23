@@ -1,0 +1,23 @@
+{
+  "name": "@lilac/example-vite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "theme": "lilac-tokens --out src/theme.css",
+    "dev": "lilac-tokens --out src/theme.css && vite",
+    "build": "lilac-tokens --out src/theme.css && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lilac/tokens": "workspace:*",
+    "@lilac/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5"
+  }
+}

@@ -36,3 +36,5 @@ jobs:
         run: |
           pnpm --filter @lilac/ui exec playwright install --with-deps chromium
           pnpm turbo run e2e
+      - name: Example apps from packed tarballs
+        run: pnpm turbo run smoke

@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { DEFAULT_PRIMARY, DEFAULT_PRIMARY_NAME, createTheme } from "./emit-css.js";
 
-const USAGE = `Usage: lilac-tokens [--primary <hex>] [--name <name>] [--out <file>]
+const CONFIG_FILE = "lilac.config.json";
+
+const USAGE = `Usage: lilac-tokens [--config <file>] [--primary <hex>] [--name <name>] [--out <file>]
 
 Writes the Lilac token CSS for one base color.
-  --primary  Base color, e.g. "#6B49E9" (default ${DEFAULT_PRIMARY})
+  --config   JSON file with { "primary": "#…" } (default ./${CONFIG_FILE} when it exists)
+  --primary  Base color, e.g. "#6B49E9"; overrides the config (default ${DEFAULT_PRIMARY})
   --name     data-primary name for the scoped blocks (default ${DEFAULT_PRIMARY_NAME})
   --out      File to write; prints to stdout when omitted
 `;
@@ -15,7 +18,8 @@ function main(argv: string[]): number {
   const { values } = parseArgs({
     args: argv,
     options: {
-      primary: { type: "string", default: DEFAULT_PRIMARY },
+      config: { type: "string" },
+      primary: { type: "string" },
       name: { type: "string", default: DEFAULT_PRIMARY_NAME },
       out: { type: "string" },
       help: { type: "boolean", short: "h" },
@@ -25,7 +29,17 @@ function main(argv: string[]): number {
     process.stdout.write(USAGE);
     return 0;
   }
-  const css = createTheme({ primary: values.primary, name: values.name });
+  const configPath = values.config ?? (existsSync(CONFIG_FILE) ? CONFIG_FILE : undefined);
+  const config: unknown = configPath ? JSON.parse(readFileSync(configPath, "utf8")) : {};
+  if (typeof config !== "object" || config === null || Array.isArray(config)) {
+    throw new TypeError(`${configPath} must hold a JSON object like { "primary": "#6B49E9" }`);
+  }
+  const configPrimary = "primary" in config ? config.primary : undefined;
+  if (configPrimary !== undefined && typeof configPrimary !== "string") {
+    throw new TypeError(`"primary" in ${configPath} must be a hex string like "#6B49E9"`);
+  }
+  const primary = values.primary ?? configPrimary ?? DEFAULT_PRIMARY;
+  const css = createTheme({ primary, name: values.name });
   if (values.out) {
     writeFileSync(values.out, css);
     process.stderr.write(`Wrote ${values.out} (${css.length} bytes)\n`);

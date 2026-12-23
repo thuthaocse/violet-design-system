@@ -104,9 +104,10 @@ themes × 3 sample primaries, axe test, keyboard test, docs entry, changeset.
 
 ## Milestones
 
-**Status (23 Dec 2026):** milestones 1–4 are done: scaffold, color engine (`packages/tokens`), theme
-runtime and the M1–M2 components (`packages/react`, Storybook in `apps/storybook`). Next:
-milestone 5 (Vite and Next example apps from packed tarballs, `0.1.0-beta`), then 6 (M3–M5).
+**Status (23 Dec 2026):** milestones 1–5 are done: scaffold, color engine (`packages/tokens`), theme
+runtime, the M1–M2 components (`packages/react`, Storybook in `apps/storybook`), and the Vite and
+Next examples smoke-tested from packed tarballs (`apps/examples`). Changesets is in `beta` pre mode,
+so the next release is `0.1.0-beta.0`. Next: milestone 6 (M3–M5).
 
 1. **Scaffold**: monorepo, config packages, AGENTS.md, rules, skills, CI skeleton, Changesets,
    LICENSE (MIT).

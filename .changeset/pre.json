@@ -1,0 +1,11 @@
+{
+  "mode": "pre",
+  "tag": "beta",
+  "initialVersions": {
+    "@lilac/config-eslint": "0.0.0",
+    "@lilac/config-ts": "0.0.0",
+    "@lilac/ui": "0.0.0",
+    "@lilac/tokens": "0.0.0"
+  },
+  "changesets": []
+}

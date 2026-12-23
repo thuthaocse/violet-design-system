@@ -1,0 +1,14 @@
+{
+  "name": "@lilac/examples-smoke",
+  "private": true,
+  "type": "module",
+  "description": "Installs the packed @lilac/* tarballs into copies of the example apps, builds them and checks them in a browser",
+  "scripts": {
+    "smoke": "node prepare.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@lilac/tokens": "workspace:*",
+    "@lilac/ui": "workspace:*",
+    "@playwright/test": "^1.49.1"
+  }
+}
