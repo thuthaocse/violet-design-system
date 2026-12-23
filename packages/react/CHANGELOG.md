@@ -1,0 +1,19 @@
+# violet-ui
+
+## 0.1.0
+
+### Minor Changes
+
+- 9960b5d: Publish as `violet-ui` and `violet-tokens` (the `@lilac` npm scope belongs to another account). Imports change from `@lilac/ui` to `violet-ui` and from `@lilac/tokens` to `violet-tokens`; CSS names (`--lds-*`, `lds-`) and the `lilac-tokens` command stay the same.
+- 0780158: Add the remaining components: `Card`, `Badge`, `TagGroup`/`Tag`, `Alert`, `Progress`, `Loader`, `Skeleton`, `Tooltip`, `toast()`/`Toaster`, `Tabs`, `SegmentedControl`, `Breadcrumbs`, `Pagination`, `Menu`, `Popover`, `Dialog`, `Drawer`, `Accordion`/`Collapse`, `Stepper`, `Table` and `Calendar`/`DatePicker`. `Checkbox` children are now optional, for table selection. `@internationalized/date` is a dependency for date values.
+- a09d286: Add `violet-ui`: the theme runtime (`ThemeProvider` with a runtime `primary`, `useTheme`, `ThemeScript`/`themeScript`, localStorage or cookie persistence, `getThemeFromCookie` from `violet-ui/server`), the prebuilt `violet-ui/styles.css`, and the first components — `Text`, `Box`, `Stack`, `Icon`, `Button`, `IconButton`, `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`/`Radio`, `Switch` and `Slider`.
+- 327cd78: Neutrals are now a fixed warm gray for every primary, and the dark page background is the Lilac app's `#262624` (rail `#1F1E1D`). `generateNeutral()` no longer takes a color.
+
+### Patch Changes
+
+- Updated dependencies [09b5872]
+- Updated dependencies [9960b5d]
+- Updated dependencies [6cc2d7c]
+- Updated dependencies [3090b50]
+- Updated dependencies [327cd78]
+  - violet-tokens@0.1.0

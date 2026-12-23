@@ -1,6 +1,6 @@
 {
   "name": "violet-tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "OKLCH color engine for the Lilac design system: palettes, contrast solver, roles, gradients and CSS",
   "license": "MIT",
   "type": "module",
