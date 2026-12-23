@@ -28,11 +28,22 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@types/node": "^22.10.2",
     "@violet/config-eslint": "workspace:*",
     "@violet/config-ts": "workspace:*",
-    "@types/node": "^22.10.2",
     "eslint": "^9.17.0",
     "typescript": "^5.7.2",
     "vitest": "^3.2.4"
-  }
+  },
+  "keywords": [
+    "design-tokens",
+    "oklch",
+    "color",
+    "palette",
+    "contrast",
+    "theme",
+    "css-variables",
+    "dark-mode"
+  ],
+  "homepage": "https://www.npmjs.com/package/violet-tokens"
 }

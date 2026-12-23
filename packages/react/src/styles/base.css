@@ -1,7 +1,7 @@
-@layer lds.reset, lds.tokens, lds.components;
+@layer vds.reset, vds.tokens, vds.components;
 
 /* Non-color tokens. Color roles come from violet-tokens (generated, same layer). */
-@layer lds.tokens {
+@layer vds.tokens {
   :root {
     --vds-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --vds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -18,7 +18,7 @@
   }
 }
 
-@layer lds.reset {
+@layer vds.reset {
   *, *::before, *::after { box-sizing: border-box; }
   html {
     font-family: var(--vds-font-sans);
@@ -35,7 +35,7 @@
   :focus-visible { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
 }
 
-@layer lds.components {
+@layer vds.components {
   /* Intent → local --i-* variables. Components that take `intent` read only these; primary is the default. */
   :where(.vds-button, .vds-badge, .vds-alert, .vds-toast, .vds-progress), [data-intent="primary"] {
     --i-solid: var(--vds-primary); --i-solid-hover: var(--vds-primary-hover); --i-solid-active: var(--vds-primary-active);

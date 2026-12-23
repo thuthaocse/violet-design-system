@@ -78,7 +78,7 @@ Neutral gradients mix 6–10% primary. Every gradient has a solid fallback role.
   `[data-theme="light"][data-primary="<name>"]`, and the same light media block. A scoped subtree
   sets both `data-theme` and `data-primary` on one element.
 
-Everything sits in `@layer lds.tokens`. CLI:
+Everything sits in `@layer vds.tokens`. CLI:
 
 ```sh
 npx violet-tokens --primary "#6B49E9" --name violet --out theme.css   # stdout without --out

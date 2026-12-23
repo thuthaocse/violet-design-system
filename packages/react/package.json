@@ -35,12 +35,10 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "violet-tokens": "workspace:*",
-    "react-aria-components": "^1.23.0"
+    "react-aria-components": "^1.23.0",
+    "violet-tokens": "workspace:*"
   },
   "devDependencies": {
-    "@violet/config-eslint": "workspace:*",
-    "@violet/config-ts": "workspace:*",
     "@playwright/test": "^1.49.1",
     "@storybook/react-vite": "^11.1.0",
     "@testing-library/dom": "^10.4.0",
@@ -50,6 +48,8 @@
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@violet/config-eslint": "workspace:*",
+    "@violet/config-ts": "workspace:*",
     "eslint": "^9.17.0",
     "jest-axe": "^10.0.0",
     "jsdom": "^25.0.1",
@@ -60,5 +60,16 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "vitest": "^3.2.4"
-  }
+  },
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "gradient",
+    "theme",
+    "dark-mode",
+    "react-aria",
+    "accessibility"
+  ],
+  "homepage": "https://www.npmjs.com/package/violet-kit"
 }

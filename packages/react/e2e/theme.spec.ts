@@ -4,7 +4,7 @@ import { themeScript } from "../src/theme/storage.js";
 
 // Runs against the built stylesheet: `pnpm build` first.
 const styles = readFileSync(new URL("../dist/styles.css", import.meta.url), "utf8");
-const ORIGIN = "http://lds.test/";
+const ORIGIN = "http://vds.test/";
 
 async function open(page: Page, { script = true } = {}) {
   await page.route(`${ORIGIN}**`, (route) =>

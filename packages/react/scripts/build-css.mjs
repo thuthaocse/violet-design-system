@@ -16,7 +16,7 @@ const parts = [
     .flatMap((entry) =>
       readdirSync(join(componentsDir, entry.name))
         .filter((file) => file.endsWith(".css"))
-        .map((file) => `@layer lds.components {\n${readFileSync(join(componentsDir, entry.name, file), "utf8")}\n}`),
+        .map((file) => `@layer vds.components {\n${readFileSync(join(componentsDir, entry.name, file), "utf8")}\n}`),
     ),
 ];
 

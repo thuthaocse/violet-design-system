@@ -76,7 +76,7 @@ AGENTS.md, rules, skills and docs that keep it clean.
 - **Persistence**: `useTheme().setTheme()` sets/removes `data-theme`, stores `vds-theme` in
   localStorage; `<ThemeScript />` / `themeScript` blocking head script (static, CSP hash documented);
   `storage="cookie"` + `getThemeFromCookie()` option.
-- **Styling**: plain CSS + custom properties in `@layer lds.reset, lds.tokens, lds.components`;
+- **Styling**: plain CSS + custom properties in `@layer vds.reset, vds.tokens, vds.components`;
   logical properties; `prefers-reduced-motion`; no `!important`; variants via `data-*`.
 - **Behavior/a11y**: React Aria Components. React ≥ 18 peer.
 - **Build**: pnpm workspaces + Turborepo; tsup for JS/types, Lightning CSS for CSS.

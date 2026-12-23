@@ -38,7 +38,7 @@ pnpm changeset          # describe a public change
    primary gradient stop (rest, hover, active) ≥ 4.5:1, focus ring vs background ≥ 3:1.
 6. Class prefix `vds-`, custom-property prefix `--vds-`, no hashed class names.
 7. Any public API change needs a changeset.
-8. Plain CSS in `@layer lds.reset, lds.tokens, lds.components`; logical properties; no
+8. Plain CSS in `@layer vds.reset, vds.tokens, vds.components`; logical properties; no
    `!important`; variants via `data-*`; honor `prefers-reduced-motion`.
 
 ## Definition of done (component)

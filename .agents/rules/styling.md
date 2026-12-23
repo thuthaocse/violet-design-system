@@ -1,6 +1,6 @@
 # Rule: styling
 
-- Plain CSS with custom properties, in `@layer lds.reset, lds.tokens, lds.components`.
+- Plain CSS with custom properties, in `@layer vds.reset, vds.tokens, vds.components`.
 - Components reference roles only (`var(--vds-*)`). No color literals in `packages/react`.
 - Every gradient pairs with a solid fallback:
   ```css
