@@ -1,0 +1,25 @@
+{
+  "name": "lilac-design-system",
+  "private": true,
+  "description": "Lilac gradient design system monorepo",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "turbo run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.11",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  }
+}

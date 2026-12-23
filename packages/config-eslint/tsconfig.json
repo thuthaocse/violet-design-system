@@ -1,0 +1,9 @@
+{
+  "extends": "@lilac/config-ts/base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "types": ["node"]
+  },
+  "include": ["*.js"]
+}

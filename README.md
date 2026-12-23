@@ -1,0 +1,26 @@
+# lilac-design-system
+
+A React design system where every surface uses a gradient and the whole palette, in dark and
+light themes, comes from one base color. The default base is Lilac `#6B49E9`.
+
+- Spec: [`docs/PRD.md`](docs/PRD.md)
+- Visual reference: [`docs/design/mockup-a.html`](docs/design/mockup-a.html)
+- Agent and contributor rules: [`AGENTS.md`](AGENTS.md), [`docs/contributing.md`](docs/contributing.md)
+
+## Packages
+
+| Package | What it is |
+|---|---|
+| `@lilac/tokens` | OKLCH color engine, contrast solver, CSS writer and `lilac-tokens` CLI |
+| `@lilac/config-ts`, `@lilac/config-eslint` | Shared TypeScript and ESLint config |
+
+## Commands
+
+```sh
+pnpm install
+pnpm build
+pnpm test
+pnpm lint
+pnpm typecheck
+pnpm changeset
+```
