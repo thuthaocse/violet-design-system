@@ -13,8 +13,8 @@ import {
   type Theme,
 } from "../src/index.js";
 
-/** The plan's matrix: Violet (default), Orchid (light base), Blue (out-of-gamut-adjacent), and edge cases. */
-const BASES = ["#6B49E9", "#C8A2C8", "#0000FF", "#FFFF00", "#808080", "#767676", "#000000"] as const;
+/** Samples Violet (default), Orchid (light base) and Orange, then edge cases: pure blue, yellow, grays, black. */
+const BASES = ["#6B49E9", "#C8A2C8", "#F97316", "#0000FF", "#FFFF00", "#808080", "#767676", "#000000"] as const;
 const NAME = "sample";
 
 function declarations(css: string, selector: string): Record<string, string> {
@@ -86,6 +86,17 @@ describe.each(BASES)("primary %s", (base) => {
 
     it("emits --vds-brand equal to the input in every block", () => {
       for (const roles of blocks) expect(roles.brand).toBe(base);
+    });
+
+    it("keeps text and muted text at least 4.5:1 on every stop of the page gradient", () => {
+      for (const roles of blocks) {
+        const stops = hexes(roles["gradient-page"]);
+        expect(stops.length).toBeGreaterThanOrEqual(3);
+        for (const stop of [...stops, roles.bg as string]) {
+          expect(contrast(roles.text as string, stop), `text on ${stop}`).toBeGreaterThanOrEqual(4.5);
+          expect(contrast(roles.muted as string, stop), `muted on ${stop}`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
     });
 
     it("keeps the gradient in the base's hue family", () => {

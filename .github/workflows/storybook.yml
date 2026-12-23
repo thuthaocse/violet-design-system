@@ -1,11 +1,10 @@
 name: Storybook
 
-# Builds Storybook and deploys it to Vercel (project "violet-storybook"), so the link always shows
-# main. Needs the repository secret VERCEL_TOKEN; without it the deploy step is skipped.
+# Builds Storybook and deploys it to Vercel (project "violet-storybook") on every push to main, so
+# https://violet-storybook.vercel.app always shows main. Needs the repository secret VERCEL_TOKEN.
 on:
   push:
     branches: [main]
-    paths: ["packages/**", "apps/storybook/**", "pnpm-lock.yaml", ".github/workflows/storybook.yml"]
   workflow_dispatch:
 
 permissions:

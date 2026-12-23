@@ -28,7 +28,7 @@ test("toggling data-theme swaps page and button gradients without reload, over s
   await open(page);
   const darkPage = await paint(page, "body");
   const darkButton = await paint(page, ".vds-button");
-  expect(darkPage.image).toContain("linear-gradient");
+  expect(darkPage.image).toMatch(/(linear|radial)-gradient/);
   expect(darkButton.image).toContain("linear-gradient");
 
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
@@ -62,6 +62,6 @@ test("a stored choice opposite to the OS paints on first load, before any app sc
 test("data-primary recolors the button gradient", async ({ page }) => {
   await open(page);
   const violet = await paint(page, ".vds-button");
-  await page.evaluate(() => document.documentElement.setAttribute("data-primary", "blue"));
+  await page.evaluate(() => document.documentElement.setAttribute("data-primary", "orange"));
   expect((await paint(page, ".vds-button")).image).not.toBe(violet.image);
 });

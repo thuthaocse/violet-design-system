@@ -45,5 +45,13 @@
     "css-variables",
     "dark-mode"
   ],
-  "homepage": "https://www.npmjs.com/package/violet-tokens"
+  "homepage": "https://violet-storybook.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thuthaocse/violet-design-system.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/thuthaocse/violet-design-system/issues"
+  }
 }

@@ -11,7 +11,7 @@ first-class themes. The whole palette derives from one configurable base color. 
 AGENTS.md, rules, skills and docs that keep it clean.
 
 ## Approved visual direction (from the mockup)
-- Default primary (Violet): `#6B49E9`. Sample recolors: Orchid `#C8A2C8`, Blue `#0000FF`.
+- Default primary (Violet): `#6B49E9`. Sample recolors: Orchid `#C8A2C8`, Orange `#F97316`.
 - Primary gradient: vertical (180deg), darker top → base at 45% → lighter bottom. Reference stops for
   Violet: `#5E42E2` → `#6B49E9` → `#865FF5`; the contrast solver may move an outer stop (Violet bottom
   becomes `#8058EE` so white text keeps ≥ 4.5:1).
@@ -112,7 +112,7 @@ after their setup moved into `docs/frameworks/`; Storybook is the reference.
 1. **Scaffold**: monorepo, config packages, AGENTS.md, rules, skills, CI skeleton, Changesets,
    LICENSE (MIT).
 2. **Color engine**: generatePalette, contrast solver, roles, gradients, shadows, CSS writer, CLI.
-   Matrix tests: bases `#6B49E9 #C8A2C8 #0000FF #FFFF00 #808080 #767676 #000000` × 2 themes —
+   Matrix tests: bases `#6B49E9 #C8A2C8 #F97316 #0000FF #FFFF00 #808080 #767676 #000000` × 2 themes —
    determinism, gamut, monotonic lightness, contrast (incl. hover/active stops), `--vds-brand` exact.
 3. **Theme runtime**: default CSS, data-theme + system, ThemeProvider/useTheme/ThemeScript, cookie
    option, scoped themes, Storybook toolbar. Playwright: toggle changes computed `background-image`

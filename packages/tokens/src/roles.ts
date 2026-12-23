@@ -107,8 +107,9 @@ export function primaryRoles(input: string, theme: Theme): Roles {
     line: hexAt(n, 6),
     "line-strong": hexAt(n, 9),
     code,
-    // A faint primary tint keeps the page a gradient while the solid stays the reference gray.
-    "gradient-page": `linear-gradient(170deg, ${tint(bg, dark ? 0.04 : 0.08)}, ${bg} 50%, ${tint(bg, dark ? 0.03 : 0.06)})`,
+    // A glow of the primary at the top of the page that fades into the warm gray; the solid
+    // fallback stays the reference gray, and text keeps 4.5:1 on every stop (tested).
+    "gradient-page": `radial-gradient(130% 80% at 50% 0%, ${tint(bg, dark ? 0.2 : 0.12)}, ${tint(bg, dark ? 0.07 : 0.05)} 45%, ${bg} 80%)`,
     "gradient-rail": twoStopGradient(tint(rail, 0.08), rail),
     "gradient-surface": twoStopGradient(tint(surface, 0.06), surface, 180, "70%"),
     "gradient-button": twoStopGradient(tint(s2, 0.06), s2),

@@ -16,7 +16,7 @@ const preview: Preview = {
         items: [
           { value: "violet", title: "Violet #6B49E9" },
           { value: "orchid", title: "Orchid #C8A2C8" },
-          { value: "blue", title: "Blue #0000FF" },
+          { value: "orange", title: "Orange #F97316" },
         ],
         dynamicTitle: true,
       },
