@@ -1,64 +1,68 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Stack } from "../stack/Stack.js";
-import { ThemeMatrix } from "../../stories/ThemeMatrix.js";
-import { Button, IconButton } from "./Button.js";
+import { Text } from "../text/Text.js";
+import { ArrowIcon, PlusIcon, UploadIcon } from "../../stories/icons.js";
+import { Button } from "./Button.js";
 
-const plus = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>;
 const intents = ["primary", "info", "danger", "success", "secondary"] as const;
 const variants = ["solid-gradient", "outlined", "plain"] as const;
+const labels = { primary: "Publish", info: "Details", danger: "Delete", success: "Approve", secondary: "Cancel" };
 
 const meta: Meta<typeof Button> = {
-  title: "Actions/Button",
+  title: "Components/Button",
   component: Button,
-  args: { children: "Publish", intent: "primary", variant: "solid-gradient", size: "md", loading: false },
-  argTypes: { intent: { control: "inline-radio", options: intents }, variant: { control: "inline-radio", options: variants } },
+  args: { children: "Publish", intent: "primary", variant: "solid-gradient", size: "md", loading: false, isDisabled: false },
+  argTypes: {
+    intent: { control: "inline-radio", options: intents },
+    variant: { control: "inline-radio", options: variants },
+    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Button>;
 
-export const Playground: Story = {};
+export const Default: Story = {};
 
 export const IntentsAndVariants: Story = {
   render: () => (
     <Stack gap={3}>
       {intents.map((intent) => (
-        <Stack key={intent} direction="row" gap={3} wrap>
-          {variants.map((variant) => (
-            <Button key={variant} intent={intent} variant={variant}>
-              {intent === "danger" ? "Delete" : intent === "secondary" ? "Cancel" : "Publish"}
-            </Button>
-          ))}
+        <Stack key={intent} direction="row" gap={3} wrap align="center">
+          <Text size="sm" tone="muted" mono style={{ inlineSize: 96 }}>{intent}</Text>
+          {variants.map((variant) => <Button key={variant} intent={intent} variant={variant}>{labels[intent]}</Button>)}
         </Stack>
       ))}
     </Stack>
   ),
 };
 
-export const States: Story = {
+export const Sizes: Story = {
   render: () => (
-    <Stack direction="row" gap={3} wrap align="center">
-      <Button>Publish</Button>
-      <Button isDisabled>Publish</Button>
-      <Button loading>Publishing…</Button>
-      <Button intent="danger" loading>Deleting…</Button>
-      <Button size="sm" startIcon={plus}>New theme</Button>
-      <Button startIcon={plus}>New theme</Button>
-      <Button size="lg" startIcon={plus}>New theme</Button>
-      <IconButton aria-label="Add theme">{plus}</IconButton>
-      <IconButton aria-label="Add theme" intent="primary" shape="round">{plus}</IconButton>
+    <Stack direction="row" gap={3} align="center" wrap>
+      <Button size="sm" startIcon={PlusIcon}>New theme</Button>
+      <Button size="md" startIcon={PlusIcon}>New theme</Button>
+      <Button size="lg" startIcon={PlusIcon}>New theme</Button>
     </Stack>
   ),
 };
 
-export const Matrix: Story = {
+export const States: Story = {
   render: () => (
-    <ThemeMatrix>
-      <Stack direction="row" gap={2} wrap>
-        <Button size="sm">Publish</Button>
-        <Button size="sm" variant="outlined">Preview</Button>
-        <Button size="sm" intent="secondary">Cancel</Button>
-        <Button size="sm" isDisabled>Publish</Button>
-      </Stack>
-    </ThemeMatrix>
+    <Stack direction="row" gap={3} align="center" wrap>
+      <Button>Publish</Button>
+      <Button isDisabled>Publish</Button>
+      <Button loading>Publishing…</Button>
+      <Button intent="danger" loading>Deleting…</Button>
+      <Button intent="secondary" isDisabled>Cancel</Button>
+    </Stack>
+  ),
+};
+
+export const WithIcons: Story = {
+  render: () => (
+    <Stack direction="row" gap={3} wrap>
+      <Button startIcon={UploadIcon}>Publish</Button>
+      <Button intent="secondary" endIcon={ArrowIcon}>Next step</Button>
+    </Stack>
   ),
 };

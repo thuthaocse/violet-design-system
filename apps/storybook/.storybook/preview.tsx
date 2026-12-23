@@ -23,7 +23,11 @@ const preview: Preview = {
     },
   },
   initialGlobals: { theme: "dark", primary: "lilac" },
-  parameters: { layout: "padded", a11y: { test: "error" } },
+  parameters: {
+    layout: "padded",
+    a11y: { test: "error" },
+    options: { storySort: { order: ["Components", "Use cases", ["Theme matrix", "*"]] } },
+  },
   decorators: [
     (Story, { globals }) => {
       // Same attributes an app sets; the prebuilt styles.css carries all three sample primaries.
