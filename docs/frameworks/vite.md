@@ -1,6 +1,6 @@
 # Vite
 
-Working app: [`apps/examples/vite`](../../apps/examples/vite). It sets its color in a config file.
+This setup sets the color in a config file.
 
 ```sh
 npm i violet-kit violet-tokens react react-dom

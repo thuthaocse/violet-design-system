@@ -46,9 +46,3 @@ pnpm typecheck
 pnpm changeset
 ```
 
-## Example apps
-
-- [`apps/examples/vite`](apps/examples/vite): color from `violet.config.json` ([guide](docs/frameworks/vite.md))
-- [`apps/examples/next`](apps/examples/next): color from `<ThemeProvider primary>` ([guide](docs/frameworks/next.md))
-- `pnpm turbo run smoke` installs the packed tarballs into fresh copies of both, builds them and
-  checks recoloring, theme switching and first paint in a browser.

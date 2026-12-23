@@ -1,6 +1,6 @@
 # Next.js (App Router)
 
-Working app: [`apps/examples/next`](../../apps/examples/next). It sets its color at runtime.
+This setup sets the color at runtime.
 
 ```sh
 npm i violet-kit react react-dom

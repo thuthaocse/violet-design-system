@@ -12,7 +12,7 @@ light are both first-class. The whole palette derives from one configurable `pri
 | `packages/config-eslint` | Shared ESLint flat config |
 | `packages/tokens` | Color engine, contrast solver, roles, gradients, CSS writer, CLI (milestone 2) |
 | `packages/react` | `violet-kit` components and theme runtime (milestones 3–4) |
-| `apps/storybook`, `apps/examples/{vite,next}` | Docs and packaging smoke apps |
+| `apps/storybook` | Storybook: every component and use case, in both themes |
 | `docs/` | Guides; `docs/design/` holds the approved mockup and contrast report |
 | `.agents/rules/` | Rules every change must follow — read the ones for the area you touch |
 | `.agents/skills/` | Step-by-step procedures: `add-component`, `add-token`, `theme-check`, `release` |

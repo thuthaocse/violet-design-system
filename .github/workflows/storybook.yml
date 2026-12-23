@@ -1,0 +1,41 @@
+name: Storybook
+
+# Builds Storybook and deploys it to Vercel (project "violet-storybook"), so the link always shows
+# main. Needs the repository secret VERCEL_TOKEN; without it the deploy step is skipped.
+on:
+  push:
+    branches: [main]
+    paths: ["packages/**", "apps/storybook/**", "pnpm-lock.yaml", ".github/workflows/storybook.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storybook
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build --filter=@violet/storybook
+      - name: Deploy to Vercel
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          # The folder name becomes the Vercel project name on the first deploy.
+          mkdir -p "$RUNNER_TEMP/violet-storybook"
+          cp -R apps/storybook/storybook-static/. "$RUNNER_TEMP/violet-storybook/"
+          cd "$RUNNER_TEMP/violet-storybook"
+          url=$(npx --yes vercel@69 deploy --prod --yes --token "$VERCEL_TOKEN")
+          echo "Storybook: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url"
