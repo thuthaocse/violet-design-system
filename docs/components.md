@@ -1,0 +1,45 @@
+# Components
+
+Install and import the stylesheet once:
+
+```tsx
+import "@lilac/ui/styles.css";
+import { Button, ThemeProvider } from "@lilac/ui";
+
+<ThemeProvider primary="#6B49E9">
+  <Button>Publish</Button>
+</ThemeProvider>;
+```
+
+Every component has a stable `lds-<name>` class, states as `data-*` attributes (React Aria's
+`data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-invalid`,
+`data-selected`) and variants as `data-intent` / `data-variant` / `data-size`. Override with any
+CSS that targets those; never rely on generated class names.
+
+Storybook (`pnpm --filter @lilac/storybook dev`) shows each one in both themes × the three sample
+primaries, with Theme and Primary in the toolbar.
+
+## Foundations (M1)
+
+| Component | Props | Notes |
+| --- | --- | --- |
+| `Text` | `as`, `size` xs–2xl, `tone` default/muted, `weight`, `mono` | Headings: `<Text as="h2" size="xl">` |
+| `Box` | `as`, `padding`, `paddingInline`, `paddingBlock` (4 px steps), `surface` | `surface` paints the gradient panel |
+| `Stack` | `gap`, `direction`, `align`, `justify`, `wrap` | Flex layout on the spacing scale |
+| `Icon` | `size` sm/md/lg, `label` | Any SVG; decorative unless `label` is set |
+
+## Actions and inputs (M2)
+
+| Component | Props | Notes |
+| --- | --- | --- |
+| `Button` | `intent` primary/info/danger/success/secondary, `variant` solid-gradient/outlined/plain, `size` sm/md/lg (44/48/56 px), `loading`, `startIcon`, `endIcon` | Solid variants glow; `loading` keeps the label and ignores presses |
+| `IconButton` | `aria-label` (required), `shape` square/round, plus Button props | Defaults to the neutral `secondary` intent |
+| `Input` | `label`, `description`, `errorMessage`, `startIcon`, `endSlot`, React Aria `TextField` props | Shows `validate` / native messages when no `errorMessage` is given |
+| `Textarea` | Input props + `maxLength`, `rows` | Live `n / max` counter |
+| `Select`, `SelectItem` | `label`, `description`, `errorMessage`, `items`, React Aria `Select` props | Selected option shows a check |
+| `Checkbox` | React Aria `Checkbox` props | Supports `isIndeterminate`, `isInvalid` |
+| `RadioGroup`, `Radio` | `label`, `appearance` default/cards | Arrow keys move the selection |
+| `Switch` | React Aria `Switch` props | For settings that apply at once |
+| `Slider` | `label`, `formatOptions`, React Aria `Slider` props | The value is always shown as text |
+
+M3–M5 (display, navigation, overlays, data) follow the same rules; see `docs/PRD.md`.

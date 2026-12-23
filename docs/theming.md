@@ -20,14 +20,16 @@ All three paths call the same pure `createTheme({ primary })`:
 1. **Zero config** — import the prebuilt `styles.css` (Lilac `#6B49E9`).
 2. **Config file** — `lilac.config.json` + CLI writes `theme.css`. Today the `@lilac/tokens` CLI
    takes the color directly: `npx lilac-tokens --primary "#C8A2C8" --out theme.css`.
-3. **Runtime** — `<ThemeProvider primary="#C8A2C8" theme="system">` renders an SSR-safe inline
-   `<style>`.
+3. **Runtime** — `<ThemeProvider primary="#C8A2C8" defaultTheme="system">` renders an SSR-safe
+   inline `<style>` generated during render.
 
 ## Persistence
 
 `useTheme().setTheme()` sets or removes `data-theme` and stores `lds-theme` in localStorage.
-`<ThemeScript />` is a blocking head script so SSR pages paint the chosen theme first. A
-`storage="cookie"` option with `getThemeFromCookie()` supports server-rendered theme choice.
+`<ThemeScript />` (from `@lilac/ui` or the hook-free `@lilac/ui/server`) is a blocking head script
+so pages paint the stored theme first; in Next.js add `suppressHydrationWarning` to `<html>`. The
+raw text is exported as `themeScript` for non-React pages. `storage="cookie"` with
+`getThemeFromCookie(request.headers.get("cookie"))` lets the server render `data-theme` itself.
 
 ## Contrast first
 

@@ -1,0 +1,64 @@
+.lds-stack { display: flex; flex-direction: column; min-inline-size: 0; }
+.lds-stack[data-direction="row"] { flex-direction: row; }
+.lds-stack[data-wrap] { flex-wrap: wrap; }
+.lds-stack[data-align="start"] { align-items: flex-start; }
+.lds-stack[data-align="center"] { align-items: center; }
+.lds-stack[data-align="end"] { align-items: flex-end; }
+.lds-stack[data-align="stretch"] { align-items: stretch; }
+.lds-stack[data-align="baseline"] { align-items: baseline; }
+.lds-stack[data-justify="start"] { justify-content: flex-start; }
+.lds-stack[data-justify="center"] { justify-content: center; }
+.lds-stack[data-justify="end"] { justify-content: flex-end; }
+.lds-stack[data-justify="between"] { justify-content: space-between; }
+.lds-stack[data-gap="0"] { gap: var(--lds-space-0); }
+.lds-stack[data-gap="1"] { gap: var(--lds-space-1); }
+.lds-stack[data-gap="2"] { gap: var(--lds-space-2); }
+.lds-stack[data-gap="3"] { gap: var(--lds-space-3); }
+.lds-stack[data-gap="4"] { gap: var(--lds-space-4); }
+.lds-stack[data-gap="5"] { gap: var(--lds-space-5); }
+.lds-stack[data-gap="6"] { gap: var(--lds-space-6); }
+.lds-stack[data-gap="8"] { gap: var(--lds-space-8); }
+.lds-stack[data-gap="10"] { gap: var(--lds-space-10); }
+.lds-stack[data-gap="12"] { gap: var(--lds-space-12); }
+.lds-stack[data-gap="16"] { gap: var(--lds-space-16); }
+
+.lds-box { min-inline-size: 0; }
+.lds-box[data-surface] {
+  border: var(--lds-border-width) solid var(--lds-line);
+  border-radius: var(--lds-radius-lg);
+  background-color: var(--lds-surface);
+  background-image: var(--lds-gradient-surface);
+}
+.lds-box[data-p="0"] { padding: var(--lds-space-0); }
+.lds-box[data-p="1"] { padding: var(--lds-space-1); }
+.lds-box[data-p="2"] { padding: var(--lds-space-2); }
+.lds-box[data-p="3"] { padding: var(--lds-space-3); }
+.lds-box[data-p="4"] { padding: var(--lds-space-4); }
+.lds-box[data-p="5"] { padding: var(--lds-space-5); }
+.lds-box[data-p="6"] { padding: var(--lds-space-6); }
+.lds-box[data-p="8"] { padding: var(--lds-space-8); }
+.lds-box[data-p="10"] { padding: var(--lds-space-10); }
+.lds-box[data-p="12"] { padding: var(--lds-space-12); }
+.lds-box[data-p="16"] { padding: var(--lds-space-16); }
+.lds-box[data-px="0"] { padding-inline: var(--lds-space-0); }
+.lds-box[data-px="1"] { padding-inline: var(--lds-space-1); }
+.lds-box[data-px="2"] { padding-inline: var(--lds-space-2); }
+.lds-box[data-px="3"] { padding-inline: var(--lds-space-3); }
+.lds-box[data-px="4"] { padding-inline: var(--lds-space-4); }
+.lds-box[data-px="5"] { padding-inline: var(--lds-space-5); }
+.lds-box[data-px="6"] { padding-inline: var(--lds-space-6); }
+.lds-box[data-px="8"] { padding-inline: var(--lds-space-8); }
+.lds-box[data-px="10"] { padding-inline: var(--lds-space-10); }
+.lds-box[data-px="12"] { padding-inline: var(--lds-space-12); }
+.lds-box[data-px="16"] { padding-inline: var(--lds-space-16); }
+.lds-box[data-py="0"] { padding-block: var(--lds-space-0); }
+.lds-box[data-py="1"] { padding-block: var(--lds-space-1); }
+.lds-box[data-py="2"] { padding-block: var(--lds-space-2); }
+.lds-box[data-py="3"] { padding-block: var(--lds-space-3); }
+.lds-box[data-py="4"] { padding-block: var(--lds-space-4); }
+.lds-box[data-py="5"] { padding-block: var(--lds-space-5); }
+.lds-box[data-py="6"] { padding-block: var(--lds-space-6); }
+.lds-box[data-py="8"] { padding-block: var(--lds-space-8); }
+.lds-box[data-py="10"] { padding-block: var(--lds-space-10); }
+.lds-box[data-py="12"] { padding-block: var(--lds-space-12); }
+.lds-box[data-py="16"] { padding-block: var(--lds-space-16); }

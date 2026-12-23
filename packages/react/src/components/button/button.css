@@ -1,0 +1,83 @@
+/* Intent → local variables; every variant reads only these. */
+.lds-button, .lds-button[data-intent="primary"] {
+  --i-solid: var(--lds-primary); --i-solid-hover: var(--lds-primary-hover); --i-solid-active: var(--lds-primary-active);
+  --i-grad: var(--lds-gradient-primary); --i-grad-hover: var(--lds-gradient-primary-hover); --i-grad-active: var(--lds-gradient-primary-active);
+  --i-shadow: var(--lds-shadow-primary); --i-shadow-hover: var(--lds-shadow-primary-hover); --i-on: var(--lds-on-primary);
+  --i-subtle: var(--lds-primary-subtle-bg); --i-subtle-hover: var(--lds-primary-subtle-hover);
+  --i-grad-subtle: var(--lds-gradient-primary-subtle); --i-grad-subtle-hover: var(--lds-gradient-primary-subtle-hover);
+  --i-border: var(--lds-primary-border); --i-text: var(--lds-primary-text);
+}
+.lds-button[data-intent="info"] {
+  --i-solid: var(--lds-info); --i-solid-hover: var(--lds-info-hover); --i-solid-active: var(--lds-info-active);
+  --i-grad: var(--lds-gradient-info); --i-grad-hover: var(--lds-gradient-info-hover); --i-grad-active: var(--lds-gradient-info-active);
+  --i-shadow: var(--lds-shadow-info); --i-shadow-hover: var(--lds-shadow-info-hover); --i-on: var(--lds-on-info);
+  --i-subtle: var(--lds-info-subtle-bg); --i-subtle-hover: var(--lds-info-subtle-hover);
+  --i-grad-subtle: var(--lds-gradient-info-subtle); --i-grad-subtle-hover: var(--lds-gradient-info-subtle-hover);
+  --i-border: var(--lds-info-border); --i-text: var(--lds-info-text);
+}
+.lds-button[data-intent="success"] {
+  --i-solid: var(--lds-success); --i-solid-hover: var(--lds-success-hover); --i-solid-active: var(--lds-success-active);
+  --i-grad: var(--lds-gradient-success); --i-grad-hover: var(--lds-gradient-success-hover); --i-grad-active: var(--lds-gradient-success-active);
+  --i-shadow: var(--lds-shadow-success); --i-shadow-hover: var(--lds-shadow-success-hover); --i-on: var(--lds-on-success);
+  --i-subtle: var(--lds-success-subtle-bg); --i-subtle-hover: var(--lds-success-subtle-hover);
+  --i-grad-subtle: var(--lds-gradient-success-subtle); --i-grad-subtle-hover: var(--lds-gradient-success-subtle-hover);
+  --i-border: var(--lds-success-border); --i-text: var(--lds-success-text);
+}
+.lds-button[data-intent="danger"] {
+  --i-solid: var(--lds-danger); --i-solid-hover: var(--lds-danger-hover); --i-solid-active: var(--lds-danger-active);
+  --i-grad: var(--lds-gradient-danger); --i-grad-hover: var(--lds-gradient-danger-hover); --i-grad-active: var(--lds-gradient-danger-active);
+  --i-shadow: var(--lds-shadow-danger); --i-shadow-hover: var(--lds-shadow-danger-hover); --i-on: var(--lds-on-danger);
+  --i-subtle: var(--lds-danger-subtle-bg); --i-subtle-hover: var(--lds-danger-subtle-hover);
+  --i-grad-subtle: var(--lds-gradient-danger-subtle); --i-grad-subtle-hover: var(--lds-gradient-danger-subtle-hover);
+  --i-border: var(--lds-danger-border); --i-text: var(--lds-danger-text);
+}
+.lds-button[data-intent="secondary"] {
+  --i-solid: var(--lds-surface-2); --i-solid-hover: var(--lds-surface-3); --i-solid-active: var(--lds-surface-4);
+  --i-grad: var(--lds-gradient-button); --i-grad-hover: var(--lds-gradient-button-hover); --i-grad-active: var(--lds-gradient-button-active);
+  --i-shadow: var(--lds-shadow-inset); --i-shadow-hover: var(--lds-shadow-inset); --i-on: var(--lds-text);
+  --i-subtle: var(--lds-field); --i-subtle-hover: var(--lds-surface-2);
+  --i-grad-subtle: var(--lds-gradient-field); --i-grad-subtle-hover: var(--lds-gradient-button);
+  --i-border: var(--lds-line-strong); --i-text: var(--lds-text);
+}
+
+.lds-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-space-2);
+  min-block-size: var(--lds-size-md); padding-inline: var(--lds-space-5);
+  border: var(--lds-border-width) solid transparent; border-radius: var(--lds-radius-md);
+  font-size: var(--lds-text-md); line-height: var(--lds-leading-md); font-weight: var(--lds-weight-semibold);
+  white-space: nowrap; cursor: pointer; outline: none;
+  color: var(--i-on); background-color: var(--i-solid); background-image: var(--i-grad); box-shadow: var(--i-shadow);
+}
+.lds-button[data-hovered] { background-color: var(--i-solid-hover); background-image: var(--i-grad-hover); box-shadow: var(--i-shadow-hover); }
+.lds-button[data-pressed] { background-color: var(--i-solid-active); background-image: var(--i-grad-active); }
+.lds-button[data-intent="secondary"] { border-color: var(--lds-line); }
+.lds-button[data-focus-visible] { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+
+.lds-button[data-variant="outlined"] { color: var(--i-text); background-color: var(--i-subtle); background-image: var(--i-grad-subtle); border-color: var(--i-border); box-shadow: none; }
+.lds-button[data-variant="outlined"][data-hovered] { background-color: var(--i-subtle-hover); background-image: var(--i-grad-subtle-hover); }
+.lds-button[data-variant="outlined"][data-pressed] { border-color: var(--i-text); }
+.lds-button[data-variant="plain"] { color: var(--i-text); background-color: transparent; background-image: none; border-color: transparent; box-shadow: none; }
+.lds-button[data-variant="plain"][data-hovered] { background-color: var(--i-subtle); background-image: var(--i-grad-subtle); }
+.lds-button[data-variant="plain"][data-pressed] { background-color: var(--i-subtle-hover); background-image: var(--i-grad-subtle-hover); }
+
+.lds-button[data-disabled] {
+  cursor: not-allowed; color: var(--lds-muted); box-shadow: none;
+  background-color: var(--lds-surface-2); background-image: var(--lds-gradient-button); border-color: var(--lds-line);
+}
+.lds-button[data-variant="plain"][data-disabled] { background-color: transparent; background-image: none; border-color: transparent; }
+.lds-button[data-pending] { cursor: progress; }
+
+.lds-button[data-size="sm"] { min-block-size: var(--lds-size-sm); padding-inline: var(--lds-space-4); font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); gap: var(--lds-space-1); }
+.lds-button[data-size="lg"] { min-block-size: var(--lds-size-lg); padding-inline: var(--lds-space-6); font-size: var(--lds-text-lg); line-height: var(--lds-leading-lg); }
+.lds-button > svg { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; }
+.lds-button[data-size="sm"] > svg { inline-size: var(--lds-icon-sm); block-size: var(--lds-icon-sm); }
+.lds-button[data-size="lg"] > svg { inline-size: var(--lds-icon-lg); block-size: var(--lds-icon-lg); }
+
+.lds-button[data-icon-only] { padding-inline: 0; inline-size: var(--lds-size-md); }
+.lds-button[data-icon-only][data-size="sm"] { inline-size: var(--lds-size-sm); }
+.lds-button[data-icon-only][data-size="lg"] { inline-size: var(--lds-size-lg); }
+.lds-button[data-shape="round"] { border-radius: var(--lds-radius-pill); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lds-button { transition: background-color var(--lds-duration-fast) var(--lds-ease), border-color var(--lds-duration-fast) var(--lds-ease), box-shadow var(--lds-duration-fast) var(--lds-ease); }
+}

@@ -1,0 +1,10 @@
+.lds-icon { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; }
+.lds-icon[data-size="sm"] { inline-size: var(--lds-icon-sm); block-size: var(--lds-icon-sm); }
+.lds-icon[data-size="lg"] { inline-size: var(--lds-icon-lg); block-size: var(--lds-icon-lg); }
+
+.lds-spinner { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; fill: none; stroke: currentcolor; stroke-width: 2.5; stroke-linecap: round; }
+.lds-spinner__track { opacity: 0.3; }
+@media (prefers-reduced-motion: no-preference) {
+  .lds-spinner { animation: lds-spin 800ms linear infinite; }
+}
+@keyframes lds-spin { to { rotate: 360deg; } }

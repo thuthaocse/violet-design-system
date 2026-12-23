@@ -10,8 +10,8 @@ first-class. One config value, `primary` (default Lilac `#6B49E9`), derives the 
 | --- | --- | --- |
 | `@lilac/config-ts` | ready (private) | Shared tsconfig bases |
 | `@lilac/config-eslint` | ready (private) | Shared ESLint flat config |
-| `@lilac/tokens` | milestone 2 | Color engine, contrast solver, CSS writer, CLI |
-| `@lilac/ui` | milestones 3–4 | React components and theme runtime |
+| `@lilac/tokens` | ready (unpublished) | Color engine, contrast solver, CSS writer, CLI |
+| `@lilac/ui` | theme runtime + M1–M2 components (unpublished) | React components and theme runtime |
 
 ## Design reference
 

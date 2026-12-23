@@ -1,0 +1,12 @@
+.lds-text { margin: 0; color: var(--lds-text); font-size: var(--lds-text-md); line-height: var(--lds-leading-md); }
+.lds-text[data-size="xs"] { font-size: var(--lds-text-xs); line-height: var(--lds-leading-xs); }
+.lds-text[data-size="sm"] { font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); }
+.lds-text[data-size="lg"] { font-size: var(--lds-text-lg); line-height: var(--lds-leading-lg); font-weight: var(--lds-weight-semibold); }
+.lds-text[data-size="xl"] { font-size: var(--lds-text-xl); line-height: var(--lds-leading-xl); font-weight: var(--lds-weight-semibold); }
+.lds-text[data-size="2xl"] { font-size: var(--lds-text-2xl); line-height: var(--lds-leading-2xl); font-weight: var(--lds-weight-bold); letter-spacing: -0.01em; }
+.lds-text[data-tone="muted"] { color: var(--lds-muted); }
+.lds-text[data-weight="regular"] { font-weight: var(--lds-weight-regular); }
+.lds-text[data-weight="medium"] { font-weight: var(--lds-weight-medium); }
+.lds-text[data-weight="semibold"] { font-weight: var(--lds-weight-semibold); }
+.lds-text[data-weight="bold"] { font-weight: var(--lds-weight-bold); }
+.lds-text[data-mono] { font-family: var(--lds-font-mono); }

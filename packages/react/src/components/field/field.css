@@ -1,0 +1,35 @@
+.lds-field { display: flex; flex-direction: column; gap: var(--lds-space-2); min-inline-size: 0; }
+.lds-field__label { font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); font-weight: var(--lds-weight-semibold); color: var(--lds-text); }
+.lds-field__description { font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); color: var(--lds-muted); }
+.lds-field[data-invalid] .lds-field__description { display: none; }
+.lds-field__error { display: flex; gap: var(--lds-space-2); align-items: flex-start; font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); color: var(--lds-danger-text); }
+.lds-field__error svg { inline-size: var(--lds-icon-sm); block-size: var(--lds-icon-sm); flex: none; margin-block-start: 2px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; }
+
+/* The bordered control box shared by Input, Textarea and the Select trigger. */
+.lds-control {
+  position: relative; display: flex; align-items: center; gap: var(--lds-space-2);
+  min-block-size: var(--lds-size-md); padding-inline: var(--lds-space-4);
+  border: var(--lds-border-width) solid var(--lds-line-strong); border-radius: var(--lds-radius-md);
+  background-color: var(--lds-field); background-image: var(--lds-gradient-field); color: var(--lds-text);
+}
+.lds-control > svg { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; color: var(--lds-muted); }
+.lds-control:hover { border-color: var(--lds-primary-text); }
+.lds-control:focus-within, .lds-control[data-focus-visible], .lds-control[data-open] {
+  border-color: var(--lds-focus); box-shadow: 0 0 0 3px var(--lds-focus-halo); outline: none;
+}
+.lds-field[data-invalid] .lds-control { border-color: var(--lds-danger-text); }
+.lds-field[data-invalid] .lds-control:focus-within { box-shadow: 0 0 0 3px var(--lds-danger-subtle-hover); }
+.lds-field[data-disabled] .lds-control {
+  cursor: not-allowed; color: var(--lds-muted); border-color: var(--lds-line);
+  background-color: var(--lds-surface-2); background-image: var(--lds-gradient-button);
+}
+.lds-control__input {
+  flex: 1; min-inline-size: 0; min-block-size: var(--lds-size-sm); border: 0; padding: 0; background: none; outline: none;
+  font-size: var(--lds-text-md); line-height: var(--lds-leading-md); color: inherit;
+}
+.lds-control__input::placeholder { color: var(--lds-muted); opacity: 1; }
+.lds-control__input[data-disabled] { cursor: not-allowed; }
+.lds-control[data-multiline] { flex-direction: column; align-items: stretch; gap: var(--lds-space-1); padding-block: var(--lds-space-3); }
+.lds-control[data-multiline] .lds-control__input { resize: vertical; min-block-size: 96px; }
+.lds-control__count { align-self: flex-end; font-size: var(--lds-text-xs); line-height: var(--lds-leading-xs); color: var(--lds-muted); font-variant-numeric: tabular-nums; }
+.lds-control > .lds-button { margin-inline-end: calc(-1 * var(--lds-space-3)); }

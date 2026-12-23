@@ -104,9 +104,9 @@ themes × 3 sample primaries, axe test, keyboard test, docs entry, changeset.
 
 ## Milestones
 
-**Status (23 Dec 2026):** milestones 1 (scaffold) and 2 (color engine, 89 matrix tests passing in
-`packages/tokens`) are in the repo. Start at milestone 3; recheck milestone 2 against the approved
-direction above (default `#6B49E9`, vertical gradient, glow shadows, warm-gray neutrals).
+**Status (23 Dec 2026):** milestones 1–4 are done: scaffold, color engine (`packages/tokens`), theme
+runtime and the M1–M2 components (`packages/react`, Storybook in `apps/storybook`). Next:
+milestone 5 (Vite and Next example apps from packed tarballs, `0.1.0-beta`), then 6 (M3–M5).
 
 1. **Scaffold**: monorepo, config packages, AGENTS.md, rules, skills, CI skeleton, Changesets,
    LICENSE (MIT).
