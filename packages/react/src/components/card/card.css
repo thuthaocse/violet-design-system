@@ -1,0 +1,12 @@
+.lds-card {
+  display: flex; flex-direction: column; gap: var(--lds-space-3); min-inline-size: 0;
+  padding: var(--lds-space-5); color: var(--lds-text); text-decoration: none;
+  border: var(--lds-border-width) solid var(--lds-line); border-radius: var(--lds-radius-lg);
+  background-color: var(--lds-surface); background-image: var(--lds-gradient-surface);
+}
+.lds-card[data-elevation="raised"] { box-shadow: var(--lds-shadow-2); }
+.lds-card[data-interactive]:hover { border-color: var(--lds-primary-text); }
+.lds-card[data-interactive]:focus-visible { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+@media (prefers-reduced-motion: no-preference) {
+  .lds-card[data-interactive] { transition: border-color var(--lds-duration-fast) var(--lds-ease); }
+}

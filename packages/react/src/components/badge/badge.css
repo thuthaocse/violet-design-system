@@ -1,0 +1,9 @@
+.lds-badge {
+  display: inline-flex; align-items: center; gap: var(--lds-space-1); min-block-size: 24px; padding-inline: var(--lds-space-2);
+  border: var(--lds-border-width) solid var(--i-border); border-radius: var(--lds-radius-pill);
+  font-size: var(--lds-text-xs); line-height: var(--lds-leading-xs); font-weight: var(--lds-weight-semibold);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: var(--i-text); background-color: var(--i-subtle); background-image: var(--i-grad-subtle);
+}
+.lds-badge[data-dot]::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: var(--lds-radius-pill); background-color: currentcolor; }
+.lds-badge[data-variant="solid"] { border-color: transparent; color: var(--i-on); background-color: var(--i-solid); background-image: var(--i-grad); }

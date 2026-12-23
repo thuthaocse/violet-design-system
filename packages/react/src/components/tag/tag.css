@@ -1,0 +1,21 @@
+.lds-tag-group { display: flex; flex-direction: column; gap: var(--lds-space-2); }
+.lds-tag-group__list { display: flex; flex-wrap: wrap; gap: var(--lds-space-2); outline: none; }
+.lds-tag {
+  display: inline-flex; align-items: center; gap: var(--lds-space-1); max-inline-size: 100%; min-block-size: 32px;
+  padding-inline: var(--lds-space-3); border: var(--lds-border-width) solid var(--lds-primary-border); border-radius: var(--lds-radius-pill);
+  background-color: var(--lds-primary-subtle-bg); background-image: var(--lds-gradient-primary-subtle);
+  font-size: var(--lds-text-sm); line-height: var(--lds-leading-sm); color: var(--lds-text); outline: none; cursor: default;
+}
+.lds-tag[data-allows-removing] { padding-inline-end: var(--lds-space-1); }
+.lds-tag[data-focus-visible] { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+.lds-tag[data-selected] { border-color: var(--lds-selected-border); background-color: var(--lds-selected-bg); background-image: var(--lds-gradient-selected); }
+.lds-tag[data-disabled] { color: var(--lds-muted); }
+.lds-tag__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 200px; }
+/* The visible circle is 24 px; the hit area reaches 32 px, the tag's full height. */
+.lds-tag__remove {
+  display: grid; place-items: center; inline-size: 32px; block-size: 32px; margin-block: -1px; padding: 0;
+  border: 0; border-radius: var(--lds-radius-pill); background: none; color: var(--lds-text); cursor: pointer; outline: none;
+}
+.lds-tag__remove svg { inline-size: var(--lds-icon-sm); block-size: var(--lds-icon-sm); padding: 4px; box-sizing: content-box; border-radius: var(--lds-radius-pill); }
+.lds-tag__remove[data-hovered] svg { background-color: var(--lds-primary-subtle-hover); }
+.lds-tag__remove[data-focus-visible] svg { outline: var(--lds-focus-width) solid var(--lds-focus); }

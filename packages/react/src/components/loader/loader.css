@@ -1,0 +1,14 @@
+.lds-loader { display: inline-flex; align-items: center; gap: var(--lds-space-3); color: var(--lds-primary-text); }
+.lds-loader__label { color: var(--lds-text); }
+.lds-skeleton {
+  display: block; inline-size: 100%; block-size: var(--lds-leading-md); border-radius: var(--lds-radius-sm);
+  background-color: var(--lds-surface-2);
+  background-image: linear-gradient(90deg, var(--lds-surface-2), var(--lds-surface-4), var(--lds-surface-2));
+  background-size: 200% 100%;
+}
+.lds-skeleton[data-shape="pill"] { border-radius: var(--lds-radius-pill); }
+.lds-skeleton[data-shape="circle"] { border-radius: var(--lds-radius-pill); aspect-ratio: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .lds-skeleton { animation: lds-shimmer 1.6s linear infinite; }
+}
+@keyframes lds-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }

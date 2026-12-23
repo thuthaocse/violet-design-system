@@ -8,3 +8,4 @@
   .lds-spinner { animation: lds-spin 800ms linear infinite; }
 }
 @keyframes lds-spin { to { rotate: 360deg; } }
+.lds-status-icon { inline-size: var(--lds-icon-md); block-size: var(--lds-icon-md); flex: none; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
