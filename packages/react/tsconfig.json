@@ -1,0 +1,7 @@
+{
+  "extends": "@lilac/config-ts/react-library.json",
+  "compilerOptions": {
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["src", "test", "e2e", "scripts", "*.config.ts"]
+}

@@ -1,0 +1,67 @@
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { themeScript } from "../src/theme/storage.js";
+
+// Runs against the built stylesheet: `pnpm build` first.
+const styles = readFileSync(new URL("../dist/styles.css", import.meta.url), "utf8");
+const ORIGIN = "http://lds.test/";
+
+async function open(page: Page, { script = true } = {}) {
+  await page.route(`${ORIGIN}**`, (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><html><head>${script ? `<script>${themeScript}</script>` : ""}<style>${styles}</style></head>
+        <body><button class="lds-button" data-intent="primary" data-variant="solid-gradient">Publish</button></body></html>`,
+    }),
+  );
+  await page.goto(ORIGIN);
+}
+
+const paint = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((el) => {
+    const style = getComputedStyle(el === document.body ? document.documentElement : el);
+    return { image: style.backgroundImage, color: style.backgroundColor };
+  });
+
+test("toggling data-theme swaps page and button gradients without reload, over solid fallbacks", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await open(page);
+  const darkPage = await paint(page, "body");
+  const darkButton = await paint(page, ".lds-button");
+  expect(darkPage.image).toContain("linear-gradient");
+  expect(darkButton.image).toContain("linear-gradient");
+
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+  const lightPage = await paint(page, "body");
+  expect(lightPage.image).not.toBe(darkPage.image);
+  expect(lightPage.color).not.toBe(darkPage.color);
+  for (const { color } of [darkPage, darkButton, lightPage]) expect(color).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+test("with no stored choice the OS color scheme decides", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await open(page);
+  const system = await paint(page, "body");
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+  expect((await paint(page, "body")).color).toBe(system.color);
+});
+
+test("a stored choice opposite to the OS paints on first load, before any app script", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.setAttribute("data-theme", "light");
+  });
+  const light = await paint(page, "body");
+  await page.evaluate(() => localStorage.setItem("lds-theme", "light"));
+  await page.reload();
+  expect(await page.evaluate(() => document.documentElement.getAttribute("data-theme"))).toBe("light");
+  expect((await paint(page, "body")).color).toBe(light.color);
+});
+
+test("data-primary recolors the button gradient", async ({ page }) => {
+  await open(page);
+  const lilac = await paint(page, ".lds-button");
+  await page.evaluate(() => document.documentElement.setAttribute("data-primary", "blue"));
+  expect((await paint(page, ".lds-button")).image).not.toBe(lilac.image);
+});

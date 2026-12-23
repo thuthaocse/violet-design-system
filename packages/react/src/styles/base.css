@@ -1,0 +1,40 @@
+@layer lds.reset, lds.tokens, lds.components;
+
+/* Non-color tokens. Color roles come from @lilac/tokens (generated, same layer). */
+@layer lds.tokens {
+  :root {
+    --lds-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --lds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --lds-text-xs: 12px; --lds-text-sm: 14px; --lds-text-md: 16px; --lds-text-lg: 18px; --lds-text-xl: 24px; --lds-text-2xl: 32px;
+    --lds-leading-xs: 16px; --lds-leading-sm: 20px; --lds-leading-md: 24px; --lds-leading-lg: 28px; --lds-leading-xl: 32px; --lds-leading-2xl: 40px;
+    --lds-weight-regular: 400; --lds-weight-medium: 500; --lds-weight-semibold: 600; --lds-weight-bold: 700;
+    --lds-space-0: 0; --lds-space-1: 4px; --lds-space-2: 8px; --lds-space-3: 12px; --lds-space-4: 16px; --lds-space-5: 20px;
+    --lds-space-6: 24px; --lds-space-8: 32px; --lds-space-10: 40px; --lds-space-12: 48px; --lds-space-16: 64px;
+    --lds-radius-xs: 4px; --lds-radius-sm: 6px; --lds-radius-md: 10px; --lds-radius-lg: 14px; --lds-radius-pill: 999px;
+    --lds-border-width: 1px; --lds-focus-width: 2px; --lds-focus-offset: 2px;
+    --lds-size-sm: 44px; --lds-size-md: 48px; --lds-size-lg: 56px;
+    --lds-icon-sm: 16px; --lds-icon-md: 20px; --lds-icon-lg: 24px;
+    --lds-duration-fast: 120ms; --lds-duration: 200ms; --lds-ease: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@layer lds.reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-family: var(--lds-font-sans);
+    font-size: var(--lds-text-md);
+    line-height: var(--lds-leading-md);
+    color: var(--lds-text);
+    background-color: var(--lds-bg);
+    background-image: var(--lds-gradient-page);
+    background-attachment: fixed;
+  }
+  body { margin: 0; }
+  [data-theme] { color: var(--lds-text); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: var(--lds-focus-width) solid var(--lds-focus); outline-offset: var(--lds-focus-offset); }
+}
+
+@layer lds.components {
+  .lds-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
