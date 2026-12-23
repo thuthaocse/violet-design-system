@@ -6,7 +6,8 @@
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
   "exports": {
     ".": {
@@ -15,7 +16,7 @@
     }
   },
   "bin": {
-    "lilac-tokens": "./dist/cli.js"
+    "lilac-tokens": "./bin/lilac-tokens.js"
   },
   "engines": {
     "node": ">=20"
