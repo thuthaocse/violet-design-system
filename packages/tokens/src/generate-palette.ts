@@ -46,8 +46,8 @@ const NEUTRAL_LIGHTNESS: Record<Theme, readonly number[]> = {
   light: [0.984, 0.969, 0.951, 0.924, 0.899, 0.881, 0.819, 0.74, 0.599, 0.551, 0.481, 0.238],
 };
 
-/** Neutral chroma: a faint tint of the base hue, zero for gray bases. */
-const NEUTRAL_TINT = { max: 0.006, share: 0.05 };
+/** Neutral hue and chroma: the warm gray of the Lilac app (`#262624`), the same for every primary. */
+const NEUTRAL_TINT = { c: 0.0036, h: 106.6 };
 
 function toStep(color: Oklch): Step {
   const oklch = clipChroma(color);
@@ -73,10 +73,8 @@ export function generatePalette(input: string): Palette {
   return { base, dark: scaleFor(base, "dark"), light: scaleFor(base, "light") };
 }
 
-/** 12-step neutral scale per theme: gray tinted with the base hue. */
-export function generateNeutral(input: string): Record<Theme, Step[]> {
-  const seed = hexToOklch(normalizeHex(input));
-  const c = Math.min(NEUTRAL_TINT.max, seed.c * NEUTRAL_TINT.share);
-  const build = (theme: Theme) => NEUTRAL_LIGHTNESS[theme].map((l) => toStep({ l, c, h: seed.h }));
+/** 12-step warm-gray neutral scale per theme. It does not depend on the primary color. */
+export function generateNeutral(): Record<Theme, Step[]> {
+  const build = (theme: Theme) => NEUTRAL_LIGHTNESS[theme].map((l) => toStep({ l, c: NEUTRAL_TINT.c, h: NEUTRAL_TINT.h }));
   return { dark: build("dark"), light: build("light") };
 }

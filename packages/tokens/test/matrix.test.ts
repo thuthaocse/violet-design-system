@@ -49,7 +49,7 @@ describe.each(BASES)("primary %s", (base) => {
 
   describe.each(THEMES)("%s theme", (theme) => {
     const { steps } = generatePalette(base)[theme];
-    const neutral = generateNeutral(base)[theme];
+    const neutral = generateNeutral()[theme];
     const blocks = blocksFor(css, theme);
 
     it("keeps every scale step in the sRGB gamut, emitted without clamping", () => {

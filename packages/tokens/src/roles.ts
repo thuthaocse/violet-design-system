@@ -62,20 +62,21 @@ export function intentRoles(intent: Intent, base: string, theme: Theme): Roles {
 
 /**
  * Every role derived from the primary color in one theme: `brand`, the primary intent, focus and
- * selection, neutral app surfaces (tinted with the primary hue), their gradients, shadows, and the
+ * selection, warm-gray app surfaces, their gradients (tinted with the primary), shadows, and the
  * raw `p-1…12` / `n-1…12` scales. `brand` is the input color unchanged — never put text on it.
  */
 export function primaryRoles(input: string, theme: Theme): Roles {
   const brand = normalizeHex(input);
   const { steps } = generatePalette(brand)[theme];
-  const n = generateNeutral(brand)[theme];
+  const n = generateNeutral()[theme];
   const intent = intentRoles("primary", brand, theme);
   const primary = intent.primary as string;
   const dark = theme === "dark";
   const tint = (hex: string, amount: number) => mix(hex, primary, amount);
-  const bg = hexAt(n, 1);
-  const rail = dark ? oklchToHex(shift(hexToOklch(bg), -0.03)) : hexAt(n, 2);
-  const surface = dark ? hexAt(n, 2) : oklchToHex(shift(hexToOklch(bg), 0.012));
+  // Dark: the page is the Lilac app's #262624 (n-2); the rail sits one step darker (n-1, #1F1E1D).
+  const bg = dark ? hexAt(n, 2) : hexAt(n, 1);
+  const rail = dark ? hexAt(n, 1) : hexAt(n, 2);
+  const surface = oklchToHex(shift(hexToOklch(bg), dark ? 0.016 : 0.012));
   const [s2, s3, s4] = [hexAt(n, 3), hexAt(n, 4), hexAt(n, 5)];
   const code = hexAt(n, 3);
   const inverse = hexAt(n, 12);
@@ -106,7 +107,8 @@ export function primaryRoles(input: string, theme: Theme): Roles {
     line: hexAt(n, 6),
     "line-strong": hexAt(n, 9),
     code,
-    "gradient-page": `linear-gradient(170deg, ${tint(bg, 0.08)}, ${bg} 50%, ${tint(bg, 0.06)})`,
+    // A faint primary tint keeps the page a gradient while the solid stays the reference gray.
+    "gradient-page": `linear-gradient(170deg, ${tint(bg, dark ? 0.04 : 0.08)}, ${bg} 50%, ${tint(bg, dark ? 0.03 : 0.06)})`,
     "gradient-rail": twoStopGradient(tint(rail, 0.08), rail),
     "gradient-surface": twoStopGradient(tint(surface, 0.06), surface, 180, "70%"),
     "gradient-button": twoStopGradient(tint(s2, 0.06), s2),

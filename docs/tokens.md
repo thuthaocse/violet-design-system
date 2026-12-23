@@ -32,8 +32,8 @@ reaches 4.6:1; otherwise step 9 is the table lightness at the input's hue (a lig
 | Dark L | .17 | .20 | .24 | .28 | .32 | .36 | .40 | .44 | .60 | .70 | .82 | .94 |
 | Light L | .99 | .975 | .95 | .92 | .89 | .85 | .80 | .73 | .56 | .44 | .41 | .26 |
 
-Neutrals (`generateNeutral`) are gray tinted with the primary hue (chroma ≤ 0.006, none for gray
-bases). Status scales come from seeds: info `#0D74CE`, success `#18794E`, warning `#FFC53D`, danger
+Neutrals (`generateNeutral()`) are a fixed warm gray (OKLCH chroma 0.0036, hue 106.6), the same for
+every primary; the dark page is `#262624` and the rail `#1F1E1D`. Gradients add the primary tint. Status scales come from seeds: info `#0D74CE`, success `#18794E`, warning `#FFC53D`, danger
 `#CD2B31`.
 
 ## Contrast solver
