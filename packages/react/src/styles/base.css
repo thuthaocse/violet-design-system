@@ -14,12 +14,32 @@
     --vds-border-width: 1px; --vds-focus-width: 2px; --vds-focus-offset: 2px;
     --vds-size-sm: 44px; --vds-size-md: 48px; --vds-size-lg: 56px;
     --vds-icon-sm: 16px; --vds-icon-md: 20px; --vds-icon-lg: 24px;
+    --vds-scrollbar-size: 8px;
     --vds-duration-fast: 120ms; --vds-duration: 200ms; --vds-ease: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@layer vds.tokens {
+  /* On every theme root too, so a scoped light or dark subtree gets its own scrollbar color. */
+  :root, [data-theme] {
+    --vds-scrollbar-thumb: color-mix(in srgb, var(--vds-muted) 30%, transparent);
+    --vds-scrollbar-thumb-hover: color-mix(in srgb, var(--vds-muted) 55%, transparent);
   }
 }
 
 @layer vds.reset {
   *, *::before, *::after { box-sizing: border-box; }
+  /* Thin, translucent scrollbars on a clear track, everywhere (page, dialogs, menus, tables, tabs). */
+  * { scrollbar-width: thin; scrollbar-color: var(--vds-scrollbar-thumb) transparent; }
+  *:hover { scrollbar-color: var(--vds-scrollbar-thumb-hover) transparent; }
+  /* Safari, which has no scrollbar-color yet. */
+  ::-webkit-scrollbar { inline-size: var(--vds-scrollbar-size); block-size: var(--vds-scrollbar-size); background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent; border-radius: var(--vds-radius-pill);
+    background-color: var(--vds-scrollbar-thumb); background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--vds-scrollbar-thumb-hover); }
+  ::-webkit-scrollbar-corner { background: transparent; }
   html {
     font-family: var(--vds-font-sans);
     font-size: var(--vds-text-md);
