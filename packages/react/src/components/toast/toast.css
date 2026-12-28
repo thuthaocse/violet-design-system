@@ -17,3 +17,9 @@
 .vds-toast__text { font-size: var(--vds-text-sm); line-height: var(--vds-leading-sm); color: var(--vds-muted); }
 .vds-toast__content > .vds-button { margin-block-start: var(--vds-space-2); }
 .vds-toast > .vds-button { margin: calc(-1 * var(--vds-space-3)); }
+.vds-toast { --slide: calc(100% + var(--vds-space-4)); }
+.vds-toast:dir(rtl) { --slide: calc(-100% - var(--vds-space-4)); }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-toast { animation: vds-slide-in var(--vds-duration-slow) var(--vds-ease), vds-fade-in var(--vds-duration) var(--vds-ease); }
+  .vds-toast[data-exiting] { animation: vds-slide-out var(--vds-duration) var(--vds-ease) forwards, vds-fade-out var(--vds-duration) var(--vds-ease) forwards; }
+}

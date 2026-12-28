@@ -88,3 +88,16 @@ npx violet-tokens --primary "#6B49E9" --name violet --out theme.css   # stdout w
 
 Radii xs 4, sm 6, md 10, lg 14, pill. Spacing 4 px base. Targets sm 44, md 48, lg 56 px.
 Font: system stack, configurable.
+
+## Motion
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--vds-duration-fast` | `120ms` | Hover and color changes, menus and tooltips closing |
+| `--vds-duration` | `200ms` | Presses, menus opening, dialogs closing |
+| `--vds-duration-slow` | `320ms` | Dialogs, drawers and toasts opening, sliding indicators |
+| `--vds-ease` | `cubic-bezier(0.2, 0, 0, 1)` | Default |
+| `--vds-ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Light overshoot for presses, checks, switches and overlays |
+
+Override them on `:root` to retime every component. With `prefers-reduced-motion: reduce` none of
+this motion runs.

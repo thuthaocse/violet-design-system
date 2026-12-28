@@ -9,6 +9,9 @@
 .vds-menu__item[data-intent="danger"], .vds-menu__item[data-intent="danger"] > svg { color: var(--vds-danger-text); }
 .vds-menu__item[data-intent="danger"][data-focused] { background-color: var(--vds-danger-subtle-bg); background-image: var(--vds-gradient-danger-subtle); }
 .vds-menu__item[data-disabled] { color: var(--vds-muted); cursor: not-allowed; background: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-menu__item { transition: background-color var(--vds-duration-fast) var(--vds-ease); }
+}
 .vds-menu__label { flex: 1; }
 .vds-menu__shortcut { font-family: var(--vds-font-mono); font-size: var(--vds-text-sm); color: var(--vds-muted); }
 .vds-menu__separator { block-size: 1px; margin-block: var(--vds-space-1); border: 0; background-color: var(--vds-line); }

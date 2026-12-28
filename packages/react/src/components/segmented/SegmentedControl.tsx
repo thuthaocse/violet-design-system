@@ -7,6 +7,7 @@ import {
   type ToggleButtonProps,
 } from "react-aria-components";
 import { cx } from "../../utils/cx.js";
+import { GlidingIndicator } from "../../utils/GlidingIndicator.js";
 
 export interface SegmentedControlProps
   extends Omit<ToggleButtonGroupProps, "className" | "selectionMode" | "selectedKeys" | "defaultSelectedKeys" | "onSelectionChange" | "disallowEmptySelection"> {
@@ -48,6 +49,15 @@ export interface SegmentedItemProps extends Omit<ToggleButtonProps, "className" 
   className?: string;
 }
 
-export function SegmentedItem({ className, ...rest }: SegmentedItemProps) {
-  return <ToggleButton {...rest} className={cx("vds-segmented__item", className)} />;
+export function SegmentedItem({ children, className, ...rest }: SegmentedItemProps) {
+  return (
+    <ToggleButton {...rest} className={cx("vds-segmented__item", className)}>
+      {({ isSelected }) => (
+        <>
+          <GlidingIndicator isSelected={isSelected} className="vds-segmented__indicator" />
+          {children}
+        </>
+      )}
+    </ToggleButton>
+  );
 }

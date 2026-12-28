@@ -33,3 +33,7 @@
 .vds-control[data-multiline] .vds-control__input { resize: vertical; min-block-size: 96px; }
 .vds-control__count { align-self: flex-end; font-size: var(--vds-text-xs); line-height: var(--vds-leading-xs); color: var(--vds-muted); font-variant-numeric: tabular-nums; }
 .vds-control > .vds-button { margin-inline-end: calc(-1 * var(--vds-space-3)); }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-control { transition: border-color var(--vds-duration-fast) var(--vds-ease), box-shadow var(--vds-duration) var(--vds-ease); }
+  .vds-field__error { animation: vds-rise-in var(--vds-duration) var(--vds-ease); }
+}

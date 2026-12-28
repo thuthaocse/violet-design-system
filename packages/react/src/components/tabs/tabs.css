@@ -7,11 +7,19 @@
 }
 .vds-tabs__tab[data-hovered] { background-color: var(--vds-surface-2); background-image: var(--vds-gradient-button); }
 .vds-tabs__tab[data-selected] { color: var(--vds-primary-text); font-weight: var(--vds-weight-semibold); }
-.vds-tabs__tab[data-selected]::after {
-  content: ""; position: absolute; inset-inline: var(--vds-space-2); inset-block-end: 0; block-size: 3px; border-radius: var(--vds-radius-pill);
+.vds-tabs__indicator {
+  position: absolute; inset-inline-start: var(--vds-space-2); inset-block-end: 0; inline-size: calc(100% - 2 * var(--vds-space-2)); block-size: 3px;
+  border-radius: var(--vds-radius-pill);
   background-color: var(--vds-primary); background-image: var(--vds-gradient-primary);
 }
 .vds-tabs__tab[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: -2px; }
 .vds-tabs__tab[data-disabled] { color: var(--vds-muted); cursor: not-allowed; background: none; }
 .vds-tabs__panel { padding-block-start: var(--vds-space-4); outline: none; }
 .vds-tabs__panel[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-tabs__tab { transition: color var(--vds-duration) var(--vds-ease), background-color var(--vds-duration-fast) var(--vds-ease); }
+  /* No spring: an overshoot past the last tab would flash the list's scrollbar. */
+  .vds-tabs__indicator { transition: translate var(--vds-duration-slow) var(--vds-ease), inline-size var(--vds-duration-slow) var(--vds-ease); }
+  /* A panel left while still entering must go at once, or two panels show together. */
+  .vds-tabs__panel[data-entering]:not([data-exiting]) { animation: vds-rise-in var(--vds-duration) var(--vds-ease); }
+}

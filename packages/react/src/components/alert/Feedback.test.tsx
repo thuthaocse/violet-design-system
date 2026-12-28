@@ -109,6 +109,29 @@ describe("toast", () => {
     expect(screen.queryByText("Theme saved")).toBeNull();
   });
 
+  it("stays until its exit animation ends, and its action cannot run again meanwhile", async () => {
+    let finish = () => {};
+    const finished = new Promise<void>((resolve) => (finish = resolve));
+    const proto = Element.prototype as { getAnimations?: unknown };
+    proto.getAnimations = function (this: Element) {
+      return this.hasAttribute("data-exiting") ? [{ finished }] : [];
+    };
+    try {
+      const onAction = vi.fn();
+      render(<Toaster />);
+      act(() => void toast({ title: "Session archived", action: { label: "Undo", onAction } }));
+      const undo = screen.getByRole("button", { name: "Undo" });
+      await userEvent.click(undo);
+      await userEvent.click(undo);
+      expect(screen.getByText("Session archived")).toBeTruthy();
+      expect(onAction).toHaveBeenCalledOnce();
+      await act(async () => finish());
+      expect(screen.queryByText("Session archived")).toBeNull();
+    } finally {
+      delete proto.getAnimations;
+    }
+  });
+
   it("the returned function closes the toast", () => {
     render(<Toaster />);
     let close = () => {};

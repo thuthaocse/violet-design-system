@@ -59,6 +59,38 @@ test("a stored choice opposite to the OS paints on first load, before any app sc
   expect((await paint(page, "body")).color).toBe(light.color);
 });
 
+test("components move only when the person has not asked for reduced motion", async ({ page }) => {
+  await open(page);
+  const moving = () =>
+    page.evaluate(() => {
+      document.body.innerHTML = `
+        <button class="vds-button">Save</button><div class="vds-toast"></div><div class="vds-toast" data-exiting></div>
+        <div class="vds-popover" data-entering></div><div class="vds-tooltip" data-exiting></div>
+        <div class="vds-dialog" data-entering></div><div class="vds-drawer" data-exiting></div>
+        <div class="vds-tabs__indicator"></div><div class="vds-segmented__indicator"></div><div class="vds-collapse__panel"></div>`;
+      return [...document.body.children].map((el) => {
+        const { animationName, transitionDuration } = getComputedStyle(el);
+        return animationName !== "none" || transitionDuration !== "0s";
+      });
+    });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await moving()).toEqual(Array(10).fill(true));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await moving()).toEqual(Array(10).fill(false));
+});
+
+test("a pressed button keeps its full hit area while it shrinks", async ({ page }) => {
+  await open(page);
+  const hit = await page.locator(".vds-button").evaluate((el: HTMLElement) => {
+    el.style.inlineSize = "600px";
+    const { left, top, height } = el.getBoundingClientRect();
+    el.setAttribute("data-pressed", "true");
+    for (const animation of el.getAnimations()) animation.finish();
+    return { shrunk: el.getBoundingClientRect().left > left + 5, stillHit: document.elementFromPoint(left + 1, top + height / 2) === el };
+  });
+  expect(hit).toEqual({ shrunk: true, stillHit: true });
+});
+
 test("data-primary recolors the button gradient", async ({ page }) => {
   await open(page);
   const violet = await paint(page, ".vds-button");

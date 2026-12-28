@@ -7,4 +7,8 @@
 .vds-breadcrumbs__link[data-hovered] { text-decoration-thickness: 2px; }
 .vds-breadcrumbs__link[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
 .vds-breadcrumbs__current { display: inline-flex; align-items: center; min-block-size: var(--vds-size-sm); color: var(--vds-text); font-weight: var(--vds-weight-semibold); }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-breadcrumbs__link { transition: text-underline-offset var(--vds-duration) var(--vds-ease-spring); }
+  .vds-breadcrumbs__link[data-hovered] { text-underline-offset: 5px; }
+}
 .vds-breadcrumbs__separator { inline-size: var(--vds-icon-sm); block-size: var(--vds-icon-sm); flex: none; fill: none; stroke: var(--vds-muted); stroke-width: 2; stroke-linecap: round; }

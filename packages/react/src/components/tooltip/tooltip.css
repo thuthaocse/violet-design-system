@@ -7,3 +7,8 @@
 .vds-tooltip[data-placement="bottom"] .vds-tooltip__arrow svg { rotate: 180deg; }
 .vds-tooltip[data-placement="right"] .vds-tooltip__arrow svg { rotate: 90deg; }
 .vds-tooltip[data-placement="left"] .vds-tooltip__arrow svg { rotate: -90deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-tooltip { transform-origin: var(--trigger-anchor-point, center); }
+  .vds-tooltip[data-entering] { animation: vds-pop-in var(--vds-duration) var(--vds-ease-spring); }
+  .vds-tooltip[data-exiting] { animation: vds-pop-out var(--vds-duration-fast) var(--vds-ease) forwards; }
+}

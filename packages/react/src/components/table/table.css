@@ -23,5 +23,8 @@
 .vds-table__row[data-selected] { background-color: var(--vds-selected-bg); background-image: var(--vds-gradient-selected); }
 .vds-table__row[data-href], .vds-table__row[data-selection-mode] { cursor: pointer; }
 .vds-table__row[data-disabled] { color: var(--vds-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-table__row, .vds-table__column { transition: background-color var(--vds-duration-fast) var(--vds-ease); }
+}
 .vds-table__cell { padding: var(--vds-space-2) var(--vds-space-3); vertical-align: middle; outline: none; }
 .vds-table__body[data-empty] td { padding: var(--vds-space-8) var(--vds-space-3); text-align: start; color: var(--vds-muted); }
