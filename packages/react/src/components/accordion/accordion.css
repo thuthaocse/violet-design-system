@@ -14,8 +14,12 @@
 .vds-collapse__trigger svg { inline-size: var(--vds-icon-md); block-size: var(--vds-icon-md); flex: none; fill: none; stroke: var(--vds-muted); stroke-width: 2; stroke-linecap: round; }
 .vds-collapse[data-expanded] .vds-collapse__trigger svg { rotate: 180deg; }
 .vds-collapse[data-disabled] .vds-collapse__trigger { color: var(--vds-muted); cursor: not-allowed; }
-.vds-collapse__panel { color: var(--vds-muted); }
-.vds-collapse[data-expanded] .vds-collapse__panel { padding: 0 var(--vds-space-4) var(--vds-space-4); }
+/* React Aria sets the height variable: pixels while opening or closing, then auto. */
+.vds-collapse__panel { block-size: var(--disclosure-panel-height); overflow: clip; color: var(--vds-muted); }
+/* The top padding keeps the focus ring of a control on the first line inside the clip. */
+.vds-collapse__content { padding: var(--vds-space-1) var(--vds-space-4) var(--vds-space-4); }
 @media (prefers-reduced-motion: no-preference) {
-  .vds-collapse__trigger svg { transition: rotate var(--vds-duration) var(--vds-ease); }
+  .vds-collapse__trigger { transition: background-color var(--vds-duration-fast) var(--vds-ease); }
+  .vds-collapse__trigger svg { transition: rotate var(--vds-duration-slow) var(--vds-ease-spring); }
+  .vds-collapse__panel { transition: block-size var(--vds-duration) var(--vds-ease); }
 }

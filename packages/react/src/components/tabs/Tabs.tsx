@@ -1,4 +1,5 @@
 import {
+  composeRenderProps,
   Tab as AriaTab,
   TabList as AriaTabList,
   TabPanel as AriaTabPanel,
@@ -9,6 +10,7 @@ import {
   type TabsProps as AriaTabsProps,
 } from "react-aria-components";
 import { cx } from "../../utils/cx.js";
+import { GlidingIndicator } from "../../utils/GlidingIndicator.js";
 
 type Classed<P> = Omit<P, "className"> & { className?: string };
 
@@ -22,8 +24,17 @@ export function TabList<T extends object>({ className, ...rest }: Classed<AriaTa
   return <AriaTabList {...rest} className={cx("vds-tabs__list", className)} />;
 }
 
-export function Tab({ className, ...rest }: Classed<AriaTabProps>) {
-  return <AriaTab {...rest} className={cx("vds-tabs__tab", className)} />;
+export function Tab({ children, className, ...rest }: Classed<AriaTabProps>) {
+  return (
+    <AriaTab {...rest} className={cx("vds-tabs__tab", className)}>
+      {composeRenderProps(children, (content, { isSelected }) => (
+        <>
+          {content}
+          <GlidingIndicator isSelected={isSelected} className="vds-tabs__indicator" />
+        </>
+      ))}
+    </AriaTab>
+  );
 }
 
 export function TabPanel({ className, ...rest }: Classed<AriaTabPanelProps>) {

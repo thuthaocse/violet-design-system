@@ -17,6 +17,9 @@
 .vds-switch[data-disabled] .vds-switch__track { border-color: var(--vds-line); background-color: var(--vds-surface-2); background-image: var(--vds-gradient-button); box-shadow: none; }
 .vds-switch[data-disabled][data-selected] .vds-switch__track::after { background-color: var(--vds-muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .vds-switch__track { transition: background-color var(--vds-duration) var(--vds-ease); }
-  .vds-switch__track::after { transition: translate var(--vds-duration) var(--vds-ease); }
+  .vds-switch__track { transition: background-color var(--vds-duration) var(--vds-ease), border-color var(--vds-duration) var(--vds-ease), box-shadow var(--vds-duration) var(--vds-ease); }
+  .vds-switch__track::after {
+    transition: translate var(--vds-duration-slow) var(--vds-ease-spring), scale var(--vds-duration) var(--vds-ease-spring), background-color var(--vds-duration) var(--vds-ease);
+  }
+  .vds-switch[data-pressed] .vds-switch__track::after { scale: 0.86; }
 }

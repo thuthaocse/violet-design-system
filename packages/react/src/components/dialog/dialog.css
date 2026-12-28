@@ -19,6 +19,8 @@
   .vds-dialog .vds-modal-panel__footer > .vds-button { inline-size: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .vds-modal-overlay[data-entering] { animation: vds-fade var(--vds-duration) var(--vds-ease); }
+  .vds-modal-overlay[data-entering] { animation: vds-fade-in var(--vds-duration) var(--vds-ease); }
+  .vds-modal-overlay[data-exiting] { animation: vds-fade-out var(--vds-duration) var(--vds-ease) forwards; }
+  .vds-dialog[data-entering] { animation: vds-pop-in var(--vds-duration-slow) var(--vds-ease-spring); }
+  .vds-dialog[data-exiting] { animation: vds-pop-out var(--vds-duration) var(--vds-ease) forwards; }
 }
-@keyframes vds-fade { from { opacity: 0; } }

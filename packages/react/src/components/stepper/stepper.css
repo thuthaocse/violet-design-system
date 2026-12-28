@@ -21,6 +21,10 @@
   border-color: var(--vds-primary-text); color: var(--vds-primary-text);
   background-color: var(--vds-primary-subtle-bg); background-image: var(--vds-gradient-primary-subtle);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-stepper__marker { transition: border-color var(--vds-duration) var(--vds-ease), color var(--vds-duration) var(--vds-ease), box-shadow var(--vds-duration) var(--vds-ease); }
+  .vds-stepper__marker svg { animation: vds-pop-in var(--vds-duration-slow) var(--vds-ease-spring); }
+}
 .vds-stepper__text { display: flex; flex-direction: column; min-inline-size: 0; }
 .vds-stepper__label { font-weight: var(--vds-weight-semibold); color: var(--vds-text); }
 .vds-stepper__step[data-state="upcoming"] .vds-stepper__label { font-weight: var(--vds-weight-medium); color: var(--vds-muted); }

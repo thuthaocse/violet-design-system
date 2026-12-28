@@ -40,7 +40,9 @@ export function Collapse({ title, children, headingLevel = 3, className, ...rest
           </svg>
         </AriaButton>
       </Heading>
-      <DisclosurePanel className="vds-collapse__panel">{children}</DisclosurePanel>
+      <DisclosurePanel className="vds-collapse__panel">
+        <div className="vds-collapse__content">{children}</div>
+      </DisclosurePanel>
     </Disclosure>
   );
 }

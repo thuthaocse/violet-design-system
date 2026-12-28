@@ -12,6 +12,15 @@
   background-color: var(--vds-surface); background-image: var(--vds-gradient-surface); box-shadow: var(--vds-shadow-2);
   color: var(--vds-text); outline: none;
 }
+.vds-select[data-open] .vds-select__trigger > svg { rotate: 180deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-select__trigger > svg { transition: rotate var(--vds-duration-slow) var(--vds-ease-spring); }
+  /* Grows out of the trigger; React Aria sets the anchor point. */
+  .vds-popover { transform-origin: var(--trigger-anchor-point, center); }
+  .vds-popover[data-entering] { animation: vds-pop-in var(--vds-duration) var(--vds-ease-spring); }
+  .vds-popover[data-exiting] { animation: vds-pop-out var(--vds-duration-fast) var(--vds-ease) forwards; }
+  .vds-listbox__item { transition: background-color var(--vds-duration-fast) var(--vds-ease); }
+}
 .vds-listbox { display: flex; flex-direction: column; outline: none; max-block-size: inherit; overflow: auto; }
 .vds-listbox__item {
   display: flex; align-items: center; gap: var(--vds-space-3);

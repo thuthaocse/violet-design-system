@@ -24,7 +24,27 @@ export interface ToastOptions {
 type ToastContentValue = Omit<ToastOptions, "timeout">;
 
 // React Aria's toast API is still marked unstable; it stays behind `toast()` and `<Toaster>`.
-const queue = new ToastQueue<ToastContentValue>({ maxVisibleToasts: 5 });
+const queue = new ToastQueue<ToastContentValue>({
+  maxVisibleToasts: 5,
+  wrapUpdate: (update, action) => (action === "remove" ? updateAfterExit(update) : update()),
+});
+
+const isQueued = (key: string) => queue.visibleToasts.some((visible) => visible.key === key);
+
+/**
+ * React Aria unmounts a closed toast at once, so hold the re-render until its CSS exit animation
+ * ends. With none running (reduced motion, jsdom) the toast goes right away.
+ */
+function updateAfterExit(update: () => void) {
+  const exits: Promise<unknown>[] = [];
+  for (const element of document.querySelectorAll<HTMLElement>(".vds-toast[data-toast-key]")) {
+    if (isQueued(element.dataset.toastKey ?? "")) continue;
+    element.setAttribute("data-exiting", "true");
+    for (const animation of element.getAnimations?.() ?? []) exits.push(animation.finished);
+  }
+  if (exits.length === 0) update();
+  else void Promise.allSettled(exits).then(update);
+}
 
 /** Shows a brief result of an action. Returns a function that closes it. Needs one `<Toaster />` in the app. */
 export function toast({ timeout, ...content }: ToastOptions): () => void {
@@ -38,7 +58,7 @@ export function Toaster() {
   return (
     <ToastRegion queue={queue} className="vds-toast-region">
       {({ toast: queued }) => (
-        <AriaToast toast={queued} className="vds-toast" data-intent={queued.content.intent ?? "primary"}>
+        <AriaToast toast={queued} className="vds-toast" data-toast-key={queued.key} data-intent={queued.content.intent ?? "primary"}>
           <StatusIcon intent={queued.content.intent ?? "primary"} />
           <ToastContent className="vds-toast__content">
             <Text slot="title" className="vds-toast__title">{queued.content.title}</Text>
@@ -50,6 +70,8 @@ export function Toaster() {
                 data-size="sm"
                 data-intent={queued.content.intent === "danger" ? "danger" : "primary"}
                 onPress={() => {
+                  // Still on screen while it animates out; the action must not run twice.
+                  if (!isQueued(queued.key)) return;
                   queued.content.action?.onAction();
                   queue.close(queued.key);
                 }}

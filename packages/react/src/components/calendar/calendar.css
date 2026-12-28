@@ -2,7 +2,7 @@
 .vds-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: var(--vds-space-2); }
 .vds-calendar__title { order: 1; margin: 0; font-size: var(--vds-text-md); font-weight: var(--vds-weight-semibold); }
 .vds-calendar__nav {
-  display: grid; place-items: center; inline-size: var(--vds-size-sm); block-size: var(--vds-size-sm); padding: 0;
+  position: relative; display: grid; place-items: center; inline-size: var(--vds-size-sm); block-size: var(--vds-size-sm); padding: 0;
   border: 0; border-radius: var(--vds-radius-md); background: none; color: var(--vds-text); cursor: pointer; outline: none;
 }
 .vds-calendar__nav svg { inline-size: var(--vds-icon-md); block-size: var(--vds-icon-md); fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -13,7 +13,7 @@
 .vds-calendar__grid td { padding: 0; }
 .vds-calendar__weekday { block-size: 32px; font-size: var(--vds-text-xs); font-weight: var(--vds-weight-semibold); color: var(--vds-muted); }
 .vds-calendar__day {
-  display: grid; place-items: center; inline-size: var(--vds-size-sm); block-size: var(--vds-size-sm);
+  position: relative; display: grid; place-items: center; inline-size: var(--vds-size-sm); block-size: var(--vds-size-sm);
   border: var(--vds-border-width) solid transparent; border-radius: var(--vds-radius-md);
   font-size: var(--vds-text-sm); font-variant-numeric: tabular-nums; color: var(--vds-text); cursor: pointer; outline: none;
 }
@@ -27,6 +27,16 @@
 .vds-calendar__day[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
 .vds-calendar__day[data-disabled], .vds-calendar__day[data-unavailable] { color: var(--vds-muted); text-decoration: line-through; cursor: not-allowed; background: none; }
 .vds-calendar__day[data-invalid] { color: var(--vds-danger-text); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vds-calendar__nav, .vds-calendar__day {
+    transition: background-color var(--vds-duration-fast) var(--vds-ease), border-color var(--vds-duration-fast) var(--vds-ease),
+      box-shadow var(--vds-duration) var(--vds-ease), scale var(--vds-duration) var(--vds-ease-spring);
+  }
+  .vds-calendar__nav[data-pressed], .vds-calendar__day[data-pressed] { scale: 0.9; }
+  /* Full-size hit area while shrunk, as in button.css. */
+  .vds-calendar__nav[data-pressed]::before, .vds-calendar__day[data-pressed]::before { content: ""; position: absolute; inset: calc(-6% - 2px); }
+}
 
 .vds-date-picker__group { padding-inline-end: var(--vds-space-1); }
 .vds-date-picker__input { display: flex; flex: 1; align-items: center; min-inline-size: 0; font-variant-numeric: tabular-nums; }

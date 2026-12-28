@@ -19,3 +19,8 @@
 .vds-tag__remove svg { inline-size: var(--vds-icon-sm); block-size: var(--vds-icon-sm); padding: 4px; box-sizing: content-box; border-radius: var(--vds-radius-pill); }
 .vds-tag__remove[data-hovered] svg { background-color: var(--vds-primary-subtle-hover); }
 .vds-tag__remove[data-focus-visible] svg { outline: var(--vds-focus-width) solid var(--vds-focus); }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-tag { transition: background-color var(--vds-duration-fast) var(--vds-ease), border-color var(--vds-duration-fast) var(--vds-ease); }
+  .vds-tag__remove svg { transition: background-color var(--vds-duration-fast) var(--vds-ease), scale var(--vds-duration) var(--vds-ease-spring); }
+  .vds-tag__remove[data-pressed] svg { scale: 0.85; }
+}

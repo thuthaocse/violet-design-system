@@ -13,9 +13,10 @@
   justify-content: space-between; padding: var(--vds-space-4) var(--vds-space-5); border-block-start: var(--vds-border-width) solid var(--vds-line);
   background-color: var(--vds-rail); background-image: var(--vds-gradient-rail);
 }
+.vds-drawer, .vds-drawer[data-placement="start"]:dir(rtl) { --slide: 100%; }
+.vds-drawer[data-placement="start"], .vds-drawer:dir(rtl) { --slide: -100%; }
 @media (prefers-reduced-motion: no-preference) {
-  .vds-drawer[data-entering] { animation: vds-slide-in var(--vds-duration) var(--vds-ease); }
-  .vds-drawer[data-placement="start"][data-entering] { animation-name: vds-slide-in-start; }
+  /* No spring here: an overshoot would show a gap at the screen edge. */
+  .vds-drawer[data-entering] { animation: vds-slide-in var(--vds-duration-slow) var(--vds-ease); }
+  .vds-drawer[data-exiting] { animation: vds-slide-out var(--vds-duration) var(--vds-ease) forwards; }
 }
-@keyframes vds-slide-in { from { translate: 100% 0; } }
-@keyframes vds-slide-in-start { from { translate: -100% 0; } }

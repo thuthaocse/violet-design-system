@@ -15,7 +15,8 @@
     --vds-size-sm: 44px; --vds-size-md: 48px; --vds-size-lg: 56px;
     --vds-icon-sm: 16px; --vds-icon-md: 20px; --vds-icon-lg: 24px;
     --vds-scrollbar-size: 8px;
-    --vds-duration-fast: 120ms; --vds-duration: 200ms; --vds-ease: cubic-bezier(0.2, 0, 0, 1);
+    --vds-duration-fast: 120ms; --vds-duration: 200ms; --vds-duration-slow: 320ms;
+    --vds-ease: cubic-bezier(0.2, 0, 0, 1); --vds-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 
@@ -105,6 +106,16 @@
     --i-grad-subtle: var(--vds-gradient-field); --i-grad-subtle-hover: var(--vds-gradient-button);
     --i-border: var(--vds-line-strong); --i-text: var(--vds-text);
   }
+
+  /* Shared motion. Every use sits in a `prefers-reduced-motion: no-preference` block.
+     `--slide` is the off-screen inline offset of the sliding element. */
+  @keyframes vds-fade-in { from { opacity: 0; } }
+  @keyframes vds-fade-out { to { opacity: 0; } }
+  @keyframes vds-pop-in { from { opacity: 0; scale: 0.92; } }
+  @keyframes vds-pop-out { to { opacity: 0; scale: 0.96; } }
+  @keyframes vds-rise-in { from { opacity: 0; translate: 0 6px; } }
+  @keyframes vds-slide-in { from { translate: var(--slide) 0; } }
+  @keyframes vds-slide-out { to { translate: var(--slide) 0; } }
 
   .vds-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

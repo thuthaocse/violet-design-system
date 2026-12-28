@@ -1,20 +1,26 @@
 .vds-segmented {
-  align-self: flex-start;
+  align-self: flex-start; isolation: isolate;
   display: inline-flex; gap: var(--vds-space-1); max-inline-size: 100%; padding: var(--vds-space-1);
   border: var(--vds-border-width) solid var(--vds-line); border-radius: var(--vds-radius-md);
   background-color: var(--vds-surface-2); background-image: var(--vds-gradient-button);
 }
 .vds-segmented__item {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--vds-space-2);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--vds-space-2);
   min-block-size: var(--vds-size-sm); padding-inline: var(--vds-space-4); border: 0; border-radius: var(--vds-radius-sm);
   background: none; color: var(--vds-text); font-size: var(--vds-text-sm); font-weight: var(--vds-weight-medium);
   white-space: nowrap; cursor: pointer; outline: none;
 }
 .vds-segmented__item > svg { inline-size: var(--vds-icon-sm); block-size: var(--vds-icon-sm); }
 .vds-segmented__item[data-hovered] { background-color: var(--vds-surface-3); background-image: var(--vds-gradient-button-hover); }
-.vds-segmented__item[data-selected] {
-  color: var(--vds-on-primary); font-weight: var(--vds-weight-semibold);
+.vds-segmented__item[data-selected] { color: var(--vds-on-primary); font-weight: var(--vds-weight-semibold); background: none; }
+/* Below every label, so the pill passes behind the text when it glides to another item. */
+.vds-segmented__indicator {
+  position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; inline-size: 100%; border-radius: var(--vds-radius-sm);
   background-color: var(--vds-primary); background-image: var(--vds-gradient-primary); box-shadow: var(--vds-shadow-primary);
 }
 .vds-segmented__item[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
 .vds-segmented__item[data-disabled] { color: var(--vds-muted); cursor: not-allowed; }
+@media (prefers-reduced-motion: no-preference) {
+  .vds-segmented__item { transition: color var(--vds-duration) var(--vds-ease), background-color var(--vds-duration-fast) var(--vds-ease); }
+  .vds-segmented__indicator { transition: translate var(--vds-duration-slow) var(--vds-ease), inline-size var(--vds-duration-slow) var(--vds-ease); }
+}

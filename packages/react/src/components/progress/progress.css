@@ -11,6 +11,7 @@
 }
 .vds-progress:not([aria-valuenow]) .vds-progress__fill { inline-size: 40%; }
 @media (prefers-reduced-motion: no-preference) {
+  .vds-progress__fill { transition: inline-size var(--vds-duration-slow) var(--vds-ease); }
   .vds-progress:not([aria-valuenow]) .vds-progress__fill { animation: vds-progress-sweep 1.4s var(--vds-ease) infinite; }
 }
 @keyframes vds-progress-sweep { from { translate: -100% 0; } to { translate: 250% 0; } }

@@ -32,3 +32,18 @@
 .vds-radio-group[data-appearance="cards"] .vds-check[data-disabled] { background-color: transparent; background-image: none; box-shadow: none; }
 .vds-radio-group[data-appearance="cards"] .vds-check[data-focus-visible] { outline: var(--vds-focus-width) solid var(--vds-focus); outline-offset: var(--vds-focus-offset); }
 .vds-radio-group[data-appearance="cards"] .vds-check[data-focus-visible] .vds-check__box { outline: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vds-check__box {
+    transition: background-color var(--vds-duration-fast) var(--vds-ease), border-color var(--vds-duration-fast) var(--vds-ease),
+      box-shadow var(--vds-duration) var(--vds-ease), scale var(--vds-duration) var(--vds-ease-spring);
+  }
+  .vds-check[data-pressed] .vds-check__box { scale: 0.88; }
+  /* The mark springs in and fades out. */
+  .vds-check__box svg, .vds-check[data-type="radio"] .vds-check__box::after {
+    scale: 0.4; transition: opacity var(--vds-duration-fast) var(--vds-ease), scale var(--vds-duration-slow) var(--vds-ease-spring);
+  }
+  .vds-check[data-selected] .vds-check__box svg, .vds-check[data-indeterminate] .vds-check__box svg,
+  .vds-check[data-type="radio"][data-selected] .vds-check__box::after { scale: 1; }
+  .vds-radio-group[data-appearance="cards"] .vds-check { transition: background-color var(--vds-duration-fast) var(--vds-ease), border-color var(--vds-duration-fast) var(--vds-ease); }
+}
